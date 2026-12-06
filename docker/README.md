@@ -1,33 +1,24 @@
 # Docker Installation
 
-This directory contains the Dockerfiles used to build and release the official images, as well as a `docker-compose.yml` to configure environment variables and other settings.
-
-If you are looking to use these Docker images to deploy your own instance of BCH Explorer, note that they only containerize BCH Explorer's frontend and backend. You will still need to deploy and configure Bitcoin Cash Node and an Electrum Server separately, along with any other utilities specific to your use case (e.g., a reverse proxy, etc). Such configuration is mostly beyond the scope of the BCH Explorer project, so please only proceed if you know what you're doing.
-
-See a video guide of this installation method by k3tan [on BitcoinTV.com](https://bitcointv.com/w/8fpAx6rf5CQ16mMhospwjg).
-
-Jump to a section in this doc:
+Docker Compose runs the BCH Explorer frontend, backend, and MariaDB. Provide a
+synced Bitcoin Cash Node (BCHN) and, for address lookups, an Electrum server such
+as [Fulcrum](https://github.com/cculianu/Fulcrum).
 
 - [Building images](#building-images)
-- [Configure with Bitcoin Cash Node Only](#configure-with-bitcoin-cash-node-only)
-- [Configure with Bitcoin Cash Node + Electrum Server](#configure-with-bitcoin-cash-node--electrum-server)
-- [Further Configuration](#further-configuration)
+- [Database and persistent storage](#database-and-persistent-storage)
+- [Configure Bitcoin Cash Node](#configure-bitcoin-cash-node)
+- [Configure Electrum](#configure-electrum)
+- [Start the explorer](#start-the-explorer)
+- [Further configuration](#further-configuration)
 
 ## Building images
 
-Each component has one Dockerfile and one final runtime stage. Normal builds compile
-from source. CI selects `BUILD_INPUT=artifacts` and supplies the already validated
-output through the `build-artifacts` named context, skipping the source builder.
-Both paths share the runtime configuration, user and entrypoint, including the
-backend healthcheck.
-
-Run these commands from the repository root using Docker BuildKit. `--load` makes
-the resulting images available in the local Docker image store:
+Run these commands from the repository root to build both images from source.
+`--load` imports them into Docker’s local image store.
 
 ```bash
 ./docker/init.sh
 
-# Normal source builds (the default).
 docker buildx build --load \
   --build-context backend=./backend \
   --build-context rustgbt=./rust \
@@ -36,9 +27,9 @@ docker buildx build --load \
 docker buildx build --load -t bch-frontend ./frontend
 ```
 
-For CI packaging, download both validation jobs' artifact archives and extract them
-at the repository root, preserving symbolic links (for example, with `unzip`). The
-extracted output must be at `backend/package` and `frontend/dist/explorer/browser`:
+To package existing CI output, extract the `validate-build-backend` and
+`validate-build-frontend` artifacts at the repository root, preserving symlinks.
+Run `./docker/init.sh` from the root before building the images with those artifacts.
 
 ```bash
 docker buildx build --load \
@@ -64,13 +55,11 @@ the repository root, first run `cd docker`.
 The bundled database uses TCP on the private Compose network. Set
 `DATABASE_PASSWORD` and `DATABASE_ROOT_PASSWORD` in a local `.env` file beside
 `docker-compose.yml` before deployment. The application password is shared by
-both services; the root password is separate. The defaults are examples only.
+the backend and database; the root password is separate.
 Changing these variables does not change passwords in an existing database.
 
-The sample pins MariaDB 11.8 LTS, compatible with the published backend's
-initial schema migrations. Do not point this image at a data directory created
-by a newer MariaDB version; keep your existing server version and use a tested
-backup/restore migration when changing database versions.
+Compose pins MariaDB 11.8. Use a data directory from a compatible MariaDB version.
+Back up the database before changing versions.
 
 The MariaDB entrypoint prepares `./mysql/data` ownership before running as its
 own database user. The backend runs as UID/GID 1000, so prepare its cache directory
@@ -80,164 +69,182 @@ from this directory before starting the stack:
 sudo install -d -o 1000 -g 1000 data
 ```
 
-For an external database accessed through a Unix socket, keep your existing
-`DATABASE_SOCKET`, database name, username and password settings, and mount the
-socket directory into the backend at the configured path. The backend user must
-have permission to access the socket. The bundled database and its TCP wait
-command are unnecessary in that setup; override the backend command with
-`./start.sh` if removing the bundled database service.
+For an external database over a Unix socket, mount the socket directory into the
+backend and set `DATABASE_SOCKET` to the socket path inside the container. Set
+`DATABASE_DATABASE`, `DATABASE_USERNAME`, and `DATABASE_PASSWORD` for that server.
+The backend user needs permission to access the socket. If you remove the bundled
+database, set the backend command to `./start.sh` and the frontend command to
+`["nginx", "-g", "daemon off;"]`. Both supplied commands wait for the bundled
+database on TCP port 3306.
 
-## Configure with Bitcoin Cash Node Only
+## Configure Bitcoin Cash Node
 
-_Note: address lookups require an Electrum Server and will not work with this configuration. [Add an Electrum Server](#configure-with-bitcoin-cash-node--electrum-server) to your backend for full functionality._
-
-The default Docker configuration assumes you have the following configuration in your `bitcoin.conf` file:
+Start with the included [Compose file](./docker-compose.yml). On the BCHN host,
+enable the transaction index and RPC in `bitcoin.conf`.
 
 ```ini
 txindex=1
 server=1
 rpcuser=explorer
-rpcpassword=explorer
+rpcpassword=replace-with-your-rpc-password
 ```
 
-If you want to use different credentials, specify them in the `docker-compose.yml` file:
+Set `CORE_RPC_HOST` and `CORE_RPC_PORT` to the RPC address reachable from the
+backend container. The Compose file uses `172.27.0.1:8332` as an example. Configure
+BCHN to listen on that interface and allow the backend container’s network, then
+set `CORE_RPC_USERNAME` and `CORE_RPC_PASSWORD` to match `bitcoin.conf`.
+
+For a BCHN-only setup, set `EXPLORER_BACKEND: "none"` on `bch-explorer-api`.
+For address lookups, configure Electrum before starting the stack.
+
+## Configure Electrum
+
+With a synced Electrum server, set these values under
+`services.bch-explorer-api.environment` in `docker-compose.yml`.
 
 ```yaml
-bch-explorer-api:
-  environment:
-    EXPLORER_BACKEND: "none"
-    CORE_RPC_HOST: "172.27.0.1"
-    CORE_RPC_PORT: "8332"
-    CORE_RPC_USERNAME: "customuser"
-    CORE_RPC_PASSWORD: "custompassword"
-    CORE_RPC_TIMEOUT: "60000"
+EXPLORER_BACKEND: "electrum"
+ELECTRUM_HOST: "172.27.0.1"
+ELECTRUM_PORT: "50001"
+ELECTRUM_TLS_ENABLED: "false"
 ```
 
-The IP address in the example above refers to Docker's default gateway IP address so that the container can hit the `bitcoind` instance running on the host machine. If your setup is different, update it accordingly.
+Use the host and port reachable from the container. Enable TLS when using the
+server’s TLS listener. The image defaults to port `50001` with TLS off.
 
-Make sure `bitcoind` is running and synced.
+## Start the explorer
 
-Now, run:
+Once BCHN is synced and the backend is configured, start the stack from `docker/`.
 
 ```bash
-docker compose up
+docker compose up -d
 ```
 
-Your BCH Explorer instance should be running at http://localhost. The graphs will be populated as new transactions are detected.
+The supplied Compose file serves the explorer at <http://localhost>.
 
-## Configure with Bitcoin Cash Node + Electrum Server
+## Further configuration
 
-First, configure `bitcoind` as specified above, and make sure your Electrum Server is running and synced. See [this FAQ](https://bchexplorer.cash/docs/faq#address-lookup-issues) if you need help picking an Electrum Server implementation.
+Set backend overrides under `services.bch-explorer-api.environment` and recreate
+the backend container to apply them. The [startup script](./backend/start.sh)
+defines the supported variables and Docker defaults. The
+[configuration template](./backend/explorer-config-template.json) shows how they
+map to `explorer-config.json`. The [Compose file](./docker-compose.yml) overrides
+some image defaults, including the node and database hosts and block indexing depth.
 
-Then, set the following variables in `docker-compose.yml` so BCH Explorer can connect to your Electrum Server:
+### Backend configuration examples
 
-```yaml
-bch-explorer-api:
-  environment:
-    EXPLORER_BACKEND: "electrum"
-    ELECTRUM_HOST: "172.27.0.1"
-    ELECTRUM_PORT: "50001"
-    ELECTRUM_TLS_ENABLED: "false"
-```
+Each pair shows the image defaults in `explorer-config.json` and the matching
+entries in `docker-compose.yml`. Copy only the variables you want to change
+into the existing `bch-explorer-api` environment. In particular, keep the node
+and database addresses from your Compose setup unless you intend to change them.
 
-Eligible values for `EXPLORER_BACKEND`:
-
-- "electrum" if you're using [cculianu/Fulcrum](https://github.com/cculianu/Fulcrum)
-- "none" if you're not using any Electrum Server
-
-Of course, if your Docker host IP address is different, update accordingly.
-
-With `bitcoind` (BCHN) and Electrum Server set up, run BCH Explorer with:
-
-```bash
-docker compose up
-```
-
-## Further Configuration
-
-Optionally, you can override any other backend settings from `explorer-config.json`.
-
-Below we list selected settings from `explorer-config.json` and the corresponding overrides you can make in the `bch-explorer-api` > `environment` section of `docker-compose.yml`.
-
-<br/>
-
-`explorer-config.json`:
+#### Explorer
 
 ```json
+{
   "EXPLORER": {
     "NETWORK": "mainnet",
     "BACKEND": "electrum",
     "ENABLED": true,
+    "OFFICIAL": false,
     "HTTP_PORT": 8999,
     "SPAWN_CLUSTER_PROCS": 0,
+    "UNIX_SOCKET_PATH": "",
     "API_URL_PREFIX": "/api/v1/",
     "POLL_RATE_MS": 2000,
     "CACHE_DIR": "./cache",
+    "CACHE_ENABLED": true,
     "CLEAR_PROTECTION_MINUTES": 20,
     "RECOMMENDED_FEE_PERCENTILE": 50,
+    "MIN_BLOCK_SIZE_UNITS": 32000000,
     "INITIAL_BLOCKS_AMOUNT": 8,
     "MEMPOOL_BLOCKS_AMOUNT": 1,
-    "BLOCKS_SUMMARIES_INDEXING": false,
     "USE_SECOND_NODE_FOR_MINFEE": false,
     "EXTERNAL_ASSETS": [],
+    "EXTERNAL_MAX_RETRY": 1,
+    "EXTERNAL_RETRY_INTERVAL": 0,
+    "USER_AGENT": "explorer",
     "STDOUT_LOG_MIN_PRIORITY": "info",
-    "INDEXING_BLOCKS_AMOUNT": 0,
-    "AUTOMATIC_POOLS_UPDATE": false,
-    "POOLS_JSON_URL": "https://gitlab.melroy.org/bitcoincash/mining-pools/-/raw/main/pools-v2.json",
-    "POOLS_JSON_TREE_URL": "https://gitlab.melroy.org/api/v4/projects/199/repository/tree",
-    "POOLS_UPDATE_DELAY": 604800,
-    "POOLS_SOURCE": "gitlab",
+    "INDEXING_BLOCKS_AMOUNT": 11000,
+    "BLOCKS_SUMMARIES_INDEXING": false,
+    "GOGGLES_INDEXING": false,
+    "BLOCK_SUMMARIES_PREVOUT_CACHE": false,
+    "AUTOMATIC_POOLS_UPDATE": true,
+    "AUDIT": false,
+    "RUST_GBT": true,
+    "LIMIT_GBT": false,
     "MAX_BLOCKS_BULK_QUERY": 0,
     "DISK_CACHE_BLOCK_INTERVAL": 6,
-    "PRICE_UPDATES_PER_HOUR": 1
-  },
+    "POOLS_JSON_TREE_URL": "https://api.github.com/repos/BitcoinCash1/mining-pools/git/trees/main",
+    "POOLS_JSON_URL": "https://raw.githubusercontent.com/BitcoinCash1/mining-pools/main/pools-v2.json",
+    "POOLS_UPDATE_DELAY": 604800,
+    "POOLS_SOURCE": "github",
+    "PRICE_UPDATES_PER_HOUR": 1,
+    "MAX_TRACKED_ADDRESSES": 1,
+    "MAX_BUFFERED_AMOUNT": 15000000,
+    "MAX_MESSAGE_SIZE": 100000,
+    "MAX_TRACKED_TXS": 500,
+    "MSG_RATE_LIMIT": 200,
+    "MSG_RATE_WINDOW": 10000,
+    "MAX_OUTSPENDS_OUTPUTS": 0
+  }
+}
 ```
 
-Corresponding `docker-compose.yml` overrides:
-
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      EXPLORER_NETWORK: ""
-      EXPLORER_BACKEND: ""
-      BACKEND_HTTP_PORT: ""
-      EXPLORER_SPAWN_CLUSTER_PROCS: ""
-      EXPLORER_API_URL_PREFIX: ""
-      EXPLORER_POLL_RATE_MS: ""
-      EXPLORER_CACHE_DIR: ""
-      EXPLORER_CLEAR_PROTECTION_MINUTES: ""
-      EXPLORER_RECOMMENDED_FEE_PERCENTILE: ""
-      EXPLORER_MIN_BLOCK_SIZE_UNITS: ""
-      EXPLORER_INITIAL_BLOCKS_AMOUNT: ""
-      EXPLORER_MEMPOOL_BLOCKS_AMOUNT: ""
-      EXPLORER_BLOCKS_SUMMARIES_INDEXING: ""
-      EXPLORER_USE_SECOND_NODE_FOR_MINFEE: ""
-      EXPLORER_EXTERNAL_ASSETS: ""
-      EXPLORER_STDOUT_LOG_MIN_PRIORITY: ""
-      EXPLORER_INDEXING_BLOCKS_AMOUNT: ""
-      EXPLORER_AUTOMATIC_POOLS_UPDATE: ""
-      EXPLORER_POOLS_JSON_URL: ""
-      EXPLORER_POOLS_JSON_TREE_URL: ""
-      EXPLORER_POOLS_UPDATE_DELAY: ""
-      EXPLORER_POOLS_SOURCE: ""
-      EXPLORER_MAX_BLOCKS_BULK_QUERY: ""
-      EXPLORER_DISK_CACHE_BLOCK_INTERVAL: ""
-      EXPLORER_PRICE_UPDATES_PER_HOUR: ""
-      EXPLORER_MAX_TRACKED_ADDRESSES: ""
+      EXPLORER_NETWORK: "mainnet"
+      EXPLORER_BACKEND: "electrum"
+      EXPLORER_ENABLED: "true"
+      EXPLORER_OFFICIAL: "false"
+      BACKEND_HTTP_PORT: "8999"
+      EXPLORER_SPAWN_CLUSTER_PROCS: "0"
+      EXPLORER_UNIX_SOCKET_PATH: ""
+      EXPLORER_API_URL_PREFIX: "/api/v1/"
+      EXPLORER_POLL_RATE_MS: "2000"
+      EXPLORER_CACHE_DIR: "./cache"
+      EXPLORER_CACHE_ENABLED: "true"
+      EXPLORER_CLEAR_PROTECTION_MINUTES: "20"
+      EXPLORER_RECOMMENDED_FEE_PERCENTILE: "50"
+      EXPLORER_MIN_BLOCK_SIZE_UNITS: "32000000"
+      EXPLORER_INITIAL_BLOCKS_AMOUNT: "8"
+      EXPLORER_MEMPOOL_BLOCKS_AMOUNT: "1"
+      EXPLORER_USE_SECOND_NODE_FOR_MINFEE: "false"
+      EXPLORER_EXTERNAL_ASSETS: "[]"
+      EXPLORER_EXTERNAL_MAX_RETRY: "1"
+      EXPLORER_EXTERNAL_RETRY_INTERVAL: "0"
+      EXPLORER_USER_AGENT: "explorer"
+      EXPLORER_STDOUT_LOG_MIN_PRIORITY: "info"
+      EXPLORER_INDEXING_BLOCKS_AMOUNT: "11000"
+      EXPLORER_BLOCKS_SUMMARIES_INDEXING: "false"
+      EXPLORER_GOGGLES_INDEXING: "false"
+      EXPLORER_BLOCK_SUMMARIES_PREVOUT_CACHE: "false"
+      EXPLORER_AUTOMATIC_POOLS_UPDATE: "true"
+      EXPLORER_AUDIT: "false"
+      EXPLORER_RUST_GBT: "true"
+      EXPLORER_LIMIT_GBT: "false"
+      EXPLORER_MAX_BLOCKS_BULK_QUERY: "0"
+      EXPLORER_DISK_CACHE_BLOCK_INTERVAL: "6"
+      EXPLORER_POOLS_JSON_TREE_URL: "https://api.github.com/repos/BitcoinCash1/mining-pools/git/trees/main"
+      EXPLORER_POOLS_JSON_URL: "https://raw.githubusercontent.com/BitcoinCash1/mining-pools/main/pools-v2.json"
+      EXPLORER_POOLS_UPDATE_DELAY: "604800"
+      EXPLORER_POOLS_SOURCE: "github"
+      EXPLORER_PRICE_UPDATES_PER_HOUR: "1"
+      EXPLORER_MAX_TRACKED_ADDRESSES: "1"
       EXPLORER_MAX_BUFFERED_AMOUNT: "15000000"
       EXPLORER_MAX_MESSAGE_SIZE: "100000"
       EXPLORER_MAX_TRACKED_TXS: "500"
       EXPLORER_MSG_RATE_LIMIT: "200"
       EXPLORER_MSG_RATE_WINDOW: "10000"
       EXPLORER_MAX_OUTSPENDS_OUTPUTS: "0"
-      ...
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Bitcoin Cash Node RPC
 
 ```json
+{
   "CORE_RPC": {
     "HOST": "127.0.0.1",
     "PORT": 8332,
@@ -245,53 +252,51 @@ Corresponding `docker-compose.yml` overrides:
     "PASSWORD": "explorer",
     "TIMEOUT": 60000,
     "COOKIE": false,
-    "COOKIE_PATH": ""
-  },
+    "COOKIE_PATH": "",
+    "DEBUG_LOG_PATH": ""
+  }
+}
 ```
 
-Corresponding `docker-compose.yml` overrides:
-
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      CORE_RPC_HOST: ""
-      CORE_RPC_PORT: ""
-      CORE_RPC_USERNAME: ""
-      CORE_RPC_PASSWORD: ""
-      CORE_RPC_TIMEOUT: 60000
+      CORE_RPC_HOST: "127.0.0.1"
+      CORE_RPC_PORT: "8332"
+      CORE_RPC_USERNAME: "explorer"
+      CORE_RPC_PASSWORD: "explorer"
+      CORE_RPC_TIMEOUT: "60000"
       CORE_RPC_COOKIE: "false"
       CORE_RPC_COOKIE_PATH: ""
-      ...
+      CORE_RPC_DEBUG_LOG_PATH: ""
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Electrum
 
 ```json
+{
   "ELECTRUM": {
     "HOST": "127.0.0.1",
-    "PORT": 50002,
-    "TLS_ENABLED": true
-  },
+    "PORT": 50001,
+    "TLS_ENABLED": false
+  }
+}
 ```
-
-Corresponding `docker-compose.yml` overrides:
 
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      ELECTRUM_HOST: ""
-      ELECTRUM_PORT: ""
-      ELECTRUM_TLS_ENABLED: ""
-      ...
+      ELECTRUM_HOST: "127.0.0.1"
+      ELECTRUM_PORT: "50001"
+      ELECTRUM_TLS_ENABLED: "false"
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Secondary node RPC
 
 ```json
+{
   "SECOND_CORE_RPC": {
     "HOST": "127.0.0.1",
     "PORT": 8332,
@@ -300,128 +305,262 @@ Corresponding `docker-compose.yml` overrides:
     "TIMEOUT": 60000,
     "COOKIE": false,
     "COOKIE_PATH": ""
-  },
+  }
+}
 ```
-
-Corresponding `docker-compose.yml` overrides:
 
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      SECOND_CORE_RPC_HOST: ""
-      SECOND_CORE_RPC_PORT: ""
-      SECOND_CORE_RPC_USERNAME: ""
-      SECOND_CORE_RPC_PASSWORD: ""
-      SECOND_CORE_RPC_TIMEOUT: ""
+      SECOND_CORE_RPC_HOST: "127.0.0.1"
+      SECOND_CORE_RPC_PORT: "8332"
+      SECOND_CORE_RPC_USERNAME: "explorer"
+      SECOND_CORE_RPC_PASSWORD: "explorer"
+      SECOND_CORE_RPC_TIMEOUT: "60000"
       SECOND_CORE_RPC_COOKIE: "false"
       SECOND_CORE_RPC_COOKIE_PATH: ""
-      ...
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Database
 
 ```json
+{
   "DATABASE": {
     "ENABLED": true,
     "HOST": "127.0.0.1",
+    "SOCKET": "",
     "PORT": 3306,
     "DATABASE": "explorer",
     "USERNAME": "explorer",
-    "PASSWORD": "explorer"
-  },
+    "PASSWORD": "explorer",
+    "TIMEOUT": 180000,
+    "PID_DIR": "",
+    "POOL_SIZE": 100
+  }
+}
 ```
-
-Corresponding `docker-compose.yml` overrides:
 
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      DATABASE_ENABLED: ""
-      DATABASE_HOST: ""
+      DATABASE_ENABLED: "true"
+      DATABASE_HOST: "127.0.0.1"
       DATABASE_SOCKET: ""
-      DATABASE_PORT: ""
-      DATABASE_DATABASE: ""
-      DATABASE_USERNAME: ""
-      DATABASE_PASSWORD: ""
-      DATABASE_TIMEOUT: ""
-      ...
+      DATABASE_PORT: "3306"
+      DATABASE_DATABASE: "explorer"
+      DATABASE_USERNAME: "explorer"
+      DATABASE_PASSWORD: "explorer"
+      DATABASE_TIMEOUT: "180000"
+      DATABASE_PID_DIR: ""
+      DATABASE_POOL_SIZE: "100"
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Syslog
 
 ```json
+{
   "SYSLOG": {
-    "ENABLED": true,
+    "ENABLED": false,
     "HOST": "127.0.0.1",
     "PORT": 514,
     "MIN_PRIORITY": "info",
     "FACILITY": "local7"
-  },
+  }
+}
 ```
-
-Corresponding `docker-compose.yml` overrides:
 
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      SYSLOG_ENABLED: ""
-      SYSLOG_HOST: ""
-      SYSLOG_PORT: ""
-      SYSLOG_MIN_PRIORITY: ""
-      SYSLOG_FACILITY: ""
-      ...
+      SYSLOG_ENABLED: "false"
+      SYSLOG_HOST: "127.0.0.1"
+      SYSLOG_PORT: "514"
+      SYSLOG_MIN_PRIORITY: "info"
+      SYSLOG_FACILITY: "local7"
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### Statistics
 
 ```json
+{
   "STATISTICS": {
     "ENABLED": true,
     "TX_PER_SECOND_SAMPLE_PERIOD": 150
-  },
+  }
+}
 ```
-
-Corresponding `docker-compose.yml` overrides:
 
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      STATISTICS_ENABLED: ""
-      STATISTICS_TX_PER_SECOND_SAMPLE_PERIOD: ""
-      ...
+      STATISTICS_ENABLED: "true"
+      STATISTICS_TX_PER_SECOND_SAMPLE_PERIOD: "150"
 ```
 
-<br/>
-
-`explorer-config.json`:
+#### SOCKS5 proxy
 
 ```json
+{
   "SOCKS5PROXY": {
     "ENABLED": false,
-    "HOST": "127.0.0.1",
+    "USE_ONION": true,
+    "HOST": "localhost",
     "PORT": "9050",
     "USERNAME": "",
     "PASSWORD": ""
   }
+}
 ```
 
-Corresponding `docker-compose.yml` overrides:
-
 ```yaml
+services:
   bch-explorer-api:
     environment:
-      SOCKS5PROXY_ENABLED: ""
-      SOCKS5PROXY_HOST: ""
-      SOCKS5PROXY_PORT: ""
+      SOCKS5PROXY_ENABLED: "false"
+      SOCKS5PROXY_USE_ONION: "true"
+      SOCKS5PROXY_HOST: "localhost"
+      SOCKS5PROXY_PORT: "9050"
       SOCKS5PROXY_USERNAME: ""
       SOCKS5PROXY_PASSWORD: ""
-      ...
+```
+
+#### External data server
+
+```json
+{
+  "EXTERNAL_DATA_SERVER": {
+    "EXPLORER_API": "https://bchexplorer.cash/api/v1",
+    "EXPLORER_ONION": "http://someuniondomain.onion/api/v1"
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      EXTERNAL_DATA_SERVER_EXPLORER_API: "https://bchexplorer.cash/api/v1"
+      EXTERNAL_DATA_SERVER_EXPLORER_ONION: "http://someuniondomain.onion/api/v1"
+```
+
+#### Replication
+
+```json
+{
+  "REPLICATION": {
+    "ENABLED": false,
+    "AUDIT": false,
+    "AUDIT_START_HEIGHT": 774000,
+    "STATISTICS": false,
+    "STATISTICS_START_TIME": 1481932800,
+    "SERVERS": []
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      REPLICATION_ENABLED: "false"
+      REPLICATION_AUDIT: "false"
+      REPLICATION_AUDIT_START_HEIGHT: "774000"
+      REPLICATION_STATISTICS: "false"
+      REPLICATION_STATISTICS_START_TIME: "1481932800"
+      REPLICATION_SERVERS: "[]"
+```
+
+#### Explorer services
+
+```json
+{
+  "MELROY_EXPLORER_SERVICES": {
+    "API": "https://bchexplorer.cash/api/v1/services"
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      MELROY_EXPLORER_SERVICES_API: "https://bchexplorer.cash/api/v1/services"
+```
+
+#### Stratum
+
+```json
+{
+  "STRATUM": {
+    "ENABLED": false,
+    "API": "http://localhost:1234"
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      STRATUM_ENABLED: "false"
+      STRATUM_API: "http://localhost:1234"
+```
+
+#### Valkey
+
+```json
+{
+  "VALKEY": {
+    "ENABLED": false,
+    "UNIX_SOCKET_PATH": "",
+    "BATCH_QUERY_BASE_SIZE": 5000
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      VALKEY_ENABLED: "false"
+      VALKEY_UNIX_SOCKET_PATH: ""
+      VALKEY_BATCH_QUERY_BASE_SIZE: "5000"
+```
+
+#### Fiat prices
+
+```json
+{
+  "FIAT_PRICE": {
+    "ENABLED": true,
+    "PAID": false,
+    "API_KEY": ""
+  }
+}
+```
+
+```yaml
+services:
+  bch-explorer-api:
+    environment:
+      FIAT_PRICE_ENABLED: "true"
+      FIAT_PRICE_PAID: "false"
+      FIAT_PRICE_API_KEY: ""
+```
+
+### Mining pool data
+
+Docker uses the GitHub mining pool list by default. To use GitLab, set both pool
+URLs and the source together.
+
+```yaml
+EXPLORER_POOLS_JSON_URL: "https://gitlab.melroy.org/bitcoincash/mining-pools/-/raw/main/pools-v2.json"
+EXPLORER_POOLS_JSON_TREE_URL: "https://gitlab.melroy.org/api/v4/projects/199/repository/tree"
+EXPLORER_POOLS_SOURCE: "gitlab"
 ```
 
 ### Historical summary reindexing cache
@@ -436,24 +575,29 @@ services:
       EXPLORER_BLOCK_SUMMARIES_PREVOUT_CACHE: "true"
 ```
 
-The corresponding backend configuration is
-`EXPLORER.BLOCK_SUMMARIES_PREVOUT_CACHE`. It defaults to `false`. Recreate the
-backend container to apply changes. Set the environment variable to `"false"`
-and recreate it again to disable the cache after backfilling.
+The backend setting is `EXPLORER.BLOCK_SUMMARIES_PREVOUT_CACHE` and defaults to
+`false`. Recreate the backend container after changing the value. To turn the
+cache off after backfilling, set the variable to `"false"` and recreate the container.
 
-The cache applies only to summary indexing. Each block conversion owns its cache
-and clears it on success or failure. Normal transaction and frontend API requests
-retain their existing behaviour. Only referenced outputs from repeated, confirmed
-parents are retained, with limits of 1,024 parent entries and 8 MiB of serialized
-output projections. Candidate metadata is limited to 4,096 parent IDs and 32,768
-outpoints. These byte limits describe retained projections, not total process RSS.
+The summary indexer caches referenced outputs from confirmed parent transactions
+used more than once in a block. It clears the cache after each block, even on
+failure. Per block, it tracks up to 4,096 candidate parent IDs and 32,768 outpoints
+and retains outputs for up to 1,024 parents. The 8 MiB limit measures the
+serialized size of cached outputs. Actual backend memory use can be higher.
 
-WebSocket limits use bytes for `EXPLORER_MAX_BUFFERED_AMOUNT` and `EXPLORER_MAX_MESSAGE_SIZE`,
-transaction count for `EXPLORER_MAX_TRACKED_TXS`, and messages per
-`EXPLORER_MSG_RATE_WINDOW` milliseconds for `EXPLORER_MSG_RATE_LIMIT`. Defaults retain
-15 MB buffered data, 100 KB messages, 500 tracked transactions and 200 messages per 10 seconds.
+### WebSocket limits
 
-`EXPLORER_MAX_OUTSPENDS_OUTPUTS` limits the cumulative number of outputs in each public
-single-transaction or batched outspends request. The default `0` is unlimited to retain
-compatibility with large Bitcoin Cash transactions; set it to, for example, `100000`
-to enable a public request budget. Internal calls remain unlimited.
+| Environment variable           | What it controls                                               |          Default |
+| ------------------------------ | -------------------------------------------------------------- | ---------------: |
+| `EXPLORER_MAX_BUFFERED_AMOUNT` | Queued outgoing bytes per connection, checked before each send | 15,000,000 bytes |
+| `EXPLORER_MAX_MESSAGE_SIZE`    | Incoming message size                                          |    100,000 bytes |
+| `EXPLORER_MAX_TRACKED_TXS`     | Transaction IDs per tracking request                           |              500 |
+| `EXPLORER_MSG_RATE_LIMIT`      | Incoming messages per connection per rate window               |              200 |
+| `EXPLORER_MSG_RATE_WINDOW`     | Rolling rate window                                            |        10,000 ms |
+
+### Public outspends limit
+
+`EXPLORER_MAX_OUTSPENDS_OUTPUTS` caps the total outputs across all transactions
+in a public outspends request. The default `0` allows any output count. For
+example, `100000` allows up to 100,000 outputs per request. Requests above the
+cap return HTTP 400. Internal calls are exempt from this setting.

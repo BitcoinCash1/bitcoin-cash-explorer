@@ -26,7 +26,7 @@ class PoolsUpdater {
   currentSha: string | null = null;
   poolsUrl: string = config.EXPLORER.POOLS_JSON_URL;
   treeUrl: string = config.EXPLORER.POOLS_JSON_TREE_URL;
-  poolsSource: string = config.EXPLORER.POOLS_SOURCE || 'gitlab';
+  poolsSource: string = config.EXPLORER.POOLS_SOURCE || 'github';
 
   public async $startService(): Promise<void> {
     while (!shutdown.stopping) {
@@ -51,7 +51,9 @@ class PoolsUpdater {
       return;
     }
 
-    if (this.migrating || this.recheck) return;
+    if (this.migrating || this.recheck) {
+      return;
+    }
 
     const now = new Date().getTime() / 1000;
     if (now - this.lastRun < config.EXPLORER.POOLS_UPDATE_DELAY) {
@@ -168,14 +170,22 @@ class PoolsUpdater {
   }
 
   public async $recheckBlocks(): Promise<void> {
-    if (!this.recheck) return;
+    if (!this.recheck) {
+      return;
+    }
     const pending = [...this.pendingBlocks].slice(0, 1000);
-    for (const hash of pending) this.pendingBlocks.delete(hash);
+    for (const hash of pending) {
+      this.pendingBlocks.delete(hash);
+    }
     try {
       await poolsParser.$refreshStaleBlocks(this.recheck.sha, this.recheck.fromHeight, pending);
-      if (!this.pendingBlocks.size) this.recheck = null;
+      if (!this.pendingBlocks.size) {
+        this.recheck = null;
+      }
     } catch (error) {
-      for (const hash of pending) this.pendingBlocks.add(hash);
+      for (const hash of pending) {
+        this.pendingBlocks.add(hash);
+      }
       logger.err(
         `Could not refresh mining pools; will retry: ${error instanceof Error ? error.message : error}`,
         this.tag

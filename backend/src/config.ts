@@ -1,3 +1,5 @@
+// Load the deployment-selected JSON synchronously before exporting the config.
+// eslint-disable-next-line @typescript-eslint/no-require-imports, @typescript-eslint/no-var-requires
 const configFromFile = require(
   process.env.EXPLORER_CONFIG_FILE ? process.env.EXPLORER_CONFIG_FILE : '../explorer-config.json'
 );
@@ -169,10 +171,10 @@ const defaults: IConfig = {
     USER_AGENT: 'explorer',
     STDOUT_LOG_MIN_PRIORITY: 'debug',
     AUTOMATIC_POOLS_UPDATE: false,
-    POOLS_JSON_URL: 'https://gitlab.melroy.org/bitcoincash/mining-pools/-/raw/main/pools-v2.json',
-    POOLS_JSON_TREE_URL: 'https://gitlab.melroy.org/api/v4/projects/199/repository/tree',
+    POOLS_JSON_URL: 'https://raw.githubusercontent.com/BitcoinCash1/mining-pools/main/pools-v2.json',
+    POOLS_JSON_TREE_URL: 'https://api.github.com/repos/BitcoinCash1/mining-pools/git/trees/main',
     POOLS_UPDATE_DELAY: 604800, // in seconds, default is one week
-    POOLS_SOURCE: 'gitlab',
+    POOLS_SOURCE: 'github',
     AUDIT: false,
     RUST_GBT: true,
     LIMIT_GBT: false,
@@ -317,7 +319,7 @@ class Config implements IConfig {
   }
 
   merge = (...objects: object[]): IConfig => {
-    // @ts-ignore
+    // @ts-expect-error -- The merged defaults provide the complete config shape.
     return objects.reduce((prev, next) => {
       Object.keys(prev).forEach((key) => {
         Object.assign(next[key], prev[key]);

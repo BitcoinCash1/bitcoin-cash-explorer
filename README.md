@@ -1,36 +1,37 @@
 # BCH Explorer
 
-Bitcoin Cash Explorer is a Bitcoin Cash-focused explorer, developed by Melroy van den Berg. It provides a comprehensive mempool visualizer, blockchain explorer, and API service, which powers [bchexplorer.cash](https://bchexplorer.cash).
+BCH Explorer is an open-source Bitcoin Cash block explorer, mempool visualizer,
+and API maintained by Melroy van den Berg. It powers [bchexplorer.cash](https://bchexplorer.cash)
+and is licensed under the [GNU Affero General Public License](./LICENSE).
 
-Created and maintained by Melroy van den Berg, the BCH Explorer is fully open source under the AGPL license.
+## Please donate to support BCH Explorer
 
-To support the continued development of this project, you can donate via Bitcoin Cash to: `bitcoincash:qzqmakefvntudp0fv7sunt5fjxdswlxv2yhezq7pdl`. Additional donation options are available on [my personal website](https://melroy.org/donate.html).
+If BCH Explorer is useful to you, **please make a donation today.** Your support helps me keep the explorer online
+and continue developing it.
 
-Looking ahead, I plan to introduce sponsorship opportunities to ensure the long-term sustainability of this project. This support will enable continued development and the addition of Bitcoin Cash-specific features and capabilities.
+**Donate BCH** to `bitcoincash:qzqmakefvntudp0fv7sunt5fjxdswlxv2yhezq7pdl` or
+choose one of the [other donation options](https://melroy.org/donate.html).
 
-# Installation Methods
+## Installation Methods
 
-BCH Explorer can be self-hosted on Linux or FreeBSD. Use one of the
-[advanced installation methods](#advanced-installation-methods) below.
-One-click distribution packages are not currently listed here.
+- **Docker deployment:** [Docker Compose](./docker/README.md) runs the frontend, backend, and MariaDB.
+  Run Bitcoin Cash Node separately and add an Electrum server for address lookups.
+- [**Production deployment**](./production/README.md) describes the project's
+  infrastructure and configuration.
+- **Local development:** [Backend](./backend/README.md) and [frontend](./frontend/README.md) cover local
+  development / manual setup.
 
-## Advanced Installation Methods
+Alternatively:
 
-BCH Explorer can be installed in other ways too, but we only recommend doing so if you're a developer, have experience managing servers, or otherwise know what you're doing.
+- [Umbrel App Store](https://apps.umbrel.com/app/bch-explorer) offers an umbrelOS
+  package maintained by LoneStrike Labs. It uses the Bitcoin Cash Node and
+  Fulcrum (BCH) apps.
 
-- See the [`docker/`](./docker/) directory for instructions on deploying BCH Explorer with Docker.
-- See the [`backend/`](./backend/) and [`frontend/`](./frontend/) directories for manual install instructions oriented for developers.
-- See the [`production/`](./production/) directory for guidance on setting up a more serious BCH Explorer instance designed for high performance at scale.
+## Development
 
-## Translations
+See the [backend](./backend/README.md), [frontend](./frontend/README.md), and
+[Rust add-on](./rust/gbt/README.md) guides for build and test commands.
+[GitLab CI](./.gitlab-ci.yml) builds both components and publishes their container
+images to the GitLab registry and GHCR for tags in the upstream project.
 
-The BCH Explorer frontend is translated into 30+ different languages.
-
-We use Localazy for translation management, go to: [https://localazy.com/p/bch-explorer](https://localazy.com/p/bch-explorer) and help us improve the translations!
-
-## Development and CI
-
-Build and test instructions are maintained in the [backend](./backend/README.md),
-[frontend](./frontend/README.md), and [Rust addon](./rust/gbt/README.md) READMEs.
-[GitLab CI](./.gitlab-ci.yml) runs the configured checks and builds. Release tags
-publish backend and frontend container images to the GitLab registry and GHCR.
+Help improve translations through [Localazy](https://localazy.com/p/bch-explorer).
