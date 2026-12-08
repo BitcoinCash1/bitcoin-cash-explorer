@@ -5,7 +5,7 @@ import { Common } from './common';
 import { bucketSchema } from './statistics/statistics-buckets';
 
 class DatabaseMigration {
-  private static currentVersion = 113;
+  private static currentVersion = 114;
   private queryTimeout = 3600_000;
   private statisticsAddedIndexed = false;
   private uniqueLogs: string[] = [];
@@ -1129,6 +1129,10 @@ class DatabaseMigration {
       queries.push(`ALTER TABLE blocks DROP PRIMARY KEY`);
       queries.push(`ALTER TABLE blocks ADD PRIMARY KEY (hash)`);
       queries.push(`ALTER TABLE blocks ADD INDEX (height)`);
+    }
+
+    if (version < 114) {
+      queries.push(`ALTER TABLE blocks MODIFY COLUMN tx_count INT UNSIGNED NOT NULL DEFAULT 0`);
     }
 
     return queries;
