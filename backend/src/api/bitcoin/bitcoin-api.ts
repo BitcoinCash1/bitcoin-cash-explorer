@@ -72,7 +72,7 @@ class BitcoinApi implements AbstractBitcoinApi {
         return this.$convertTransaction(transaction, addPrevout, lazyPrevouts);
       })
       .catch((e: Error) => {
-        if (e.message.startsWith('The genesis block coinbase')) {
+        if (typeof e?.message === 'string' && e.message.startsWith('The genesis block coinbase')) {
           return this.$returnCoinbaseTransaction();
         }
         throw e;
@@ -583,6 +583,9 @@ class BitcoinApi implements AbstractBitcoinApi {
     lazyPrevouts: boolean,
     prevoutResolver?: PrevoutResolver
   ): Promise<IPublicApi.VerboseTransaction> {
+    if (transaction.vin.length === 0) {
+      throw new Error('Transaction ' + transaction.txid + ' has no inputs');
+    }
     if (transaction.vin[0].is_coinbase) {
       transaction.fee = 0;
       return transaction;

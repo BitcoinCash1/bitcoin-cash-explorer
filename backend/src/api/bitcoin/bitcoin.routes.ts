@@ -8,6 +8,7 @@ import mempool from '../mempool';
 import feeApi from '../fee-api';
 import mempoolBlocks from '../mempool-blocks';
 import bitcoinApi from './bitcoin-api-factory';
+import { AddressTransactionLookupError } from './address-transaction-lookup-error';
 import { Common } from '../common';
 import backendInfo from '../backend-info';
 import transactionUtils from '../transaction-utils';
@@ -767,6 +768,11 @@ class BitcoinRoutes {
       const nonVerboseTransactions = transactionUtils.stripVerbosityFromTransactions(transactions);
       res.json(nonVerboseTransactions);
     } catch (e) {
+      if (e instanceof AddressTransactionLookupError) {
+        res.setHeader('Retry-After', '2');
+        handleError(req, res, e.status, e.message);
+        return;
+      }
       if (e instanceof Error && e.message === 'Invalid transaction cursor') {
         handleError(req, res, 400, e.message);
         return;

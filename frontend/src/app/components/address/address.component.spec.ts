@@ -235,7 +235,7 @@ describe('bounded Electrum address loading', () => {
     expect(pages).toHaveLength(2);
   });
   it.each([
-    { status: 409 },
+    { status: 409, error: { code: 'ADDRESS_SNAPSHOT_CHANGED' } },
     { status: 400, error: { code: 'INVALID_ADDRESS_CURSOR' } },
   ])('retains cards until explicit snapshot reset: %j', (error) => {
     const { component: c, api, pages } = setup();
@@ -405,7 +405,7 @@ describe('bounded Electrum address loading', () => {
     const { component: c, api, pages } = setup();
     pages[0].next(page([tx('existing')], 'next'));
     c.loadMore();
-    pages[1].error({ status: 503 });
+    pages[1].error({ status: 503, error: { code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' } });
     expect(c.historyUnavailable).toBe(false);
     expect(c.retryLoadMore).toBe(true);
     expect(c.transactions[0].txid).toBe('existing');
