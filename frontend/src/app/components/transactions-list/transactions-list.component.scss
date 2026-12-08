@@ -502,3 +502,13 @@ h2 {
     box-shadow: -2px -2px var(--block-top);
   }
 }
+
+.script-byte-button {
+  border: 0;
+  color: var(--fg);
+
+  &:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+}

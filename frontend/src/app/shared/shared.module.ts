@@ -114,6 +114,7 @@ import { FiatCurrencyPipe } from '@app/shared/pipes/fiat-currency.pipe';
 import { HttpErrorPipe } from '@app/shared/pipes/http-error-pipe/http-error.pipe';
 import { BlockchainComponent } from '@components/blockchain/blockchain.component';
 import { TimeComponent } from '@components/time/time.component';
+import { ScriptBytesComponent } from '@components/script-bytes/script-bytes.component';
 import { ClipboardComponent } from '@components/clipboard/clipboard.component';
 import { QrcodeComponent } from '@components/qrcode/qrcode.component';
 import { FiatComponent } from '@app/fiat/fiat.component';
@@ -214,6 +215,7 @@ import { BchWebringComponent } from '@app/shared/components/bch-webring/bch-webr
 @NgModule({
   declarations: [
     ClipboardComponent,
+    ScriptBytesComponent,
     TimeComponent,
     QrcodeComponent,
     FiatComponent,
@@ -370,6 +372,7 @@ import { BchWebringComponent } from '@app/shared/components/bch-webring/bch-webr
     FontAwesomeModule,
     TimeComponent,
     ClipboardComponent,
+    ScriptBytesComponent,
     QrcodeComponent,
     FiatComponent,
     TxFeaturesComponent,

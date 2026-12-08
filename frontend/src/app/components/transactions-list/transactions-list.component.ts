@@ -110,6 +110,7 @@ export class TransactionsListComponent implements OnInit, OnChanges, OnDestroy {
   showFullScriptPubkeyAsm: { [voutIndex: number]: boolean } = {};
   showFullScriptPubkeyHex: { [voutIndex: number]: boolean } = {};
   showFullOpReturnData: Record<string, boolean> = {};
+  readonly viewBytesLabel = $localize`View bytes`;
   showFullOpReturnPreview: Record<string, boolean> = {};
   similarityMatches: Map<
     string,
@@ -841,7 +842,10 @@ export class TransactionsListComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   toggleShowFullOpReturnPreview(txid: string, voutIndex: number): void {
-    const key = `${txid}-vout-${voutIndex}`;
+    this.toggleScriptBytes(txid + '-vout-' + voutIndex);
+  }
+
+  toggleScriptBytes(key: string): void {
     this.showFullOpReturnPreview[key] = !this.showFullOpReturnPreview[key];
   }
 
