@@ -71,8 +71,9 @@ class BitcoinApi implements AbstractBitcoinApi {
         }
         return this.$convertTransaction(transaction, addPrevout, lazyPrevouts);
       })
-      .catch((e: Error) => {
-        if (typeof e?.message === 'string' && e.message.startsWith('The genesis block coinbase')) {
+      .catch((e: unknown) => {
+        const message = (e as { message?: unknown } | null)?.message;
+        if (typeof message === 'string' && message.startsWith('The genesis block coinbase')) {
           return this.$returnCoinbaseTransaction();
         }
         throw e;

@@ -857,6 +857,11 @@ class BitcoinRoutes {
       const nonVerboseTransactions = transactionUtils.stripVerbosityFromTransactions(transactions);
       res.json(nonVerboseTransactions);
     } catch (e) {
+      if (e instanceof AddressTransactionLookupError) {
+        res.setHeader('Retry-After', '2');
+        handleError(req, res, e.status, e.message);
+        return;
+      }
       if (e instanceof Error && e.message === 'Invalid Bitcoin Cash address') {
         res.status(400).send(e.message);
         return;
@@ -922,6 +927,11 @@ class BitcoinRoutes {
       const nonVerboseTransactions = transactionUtils.stripVerbosityFromTransactions(transactions);
       res.json(nonVerboseTransactions);
     } catch (e) {
+      if (e instanceof AddressTransactionLookupError) {
+        res.setHeader('Retry-After', '2');
+        handleError(req, res, e.status, e.message);
+        return;
+      }
       if (e instanceof Error && e.message === 'Invalid transaction cursor') {
         handleError(req, res, 400, e.message);
         return;
@@ -955,6 +965,11 @@ class BitcoinRoutes {
       const nonVerboseTransactions = transactionUtils.stripVerbosityFromTransactions(transactions);
       res.json(nonVerboseTransactions);
     } catch (e) {
+      if (e instanceof AddressTransactionLookupError) {
+        res.setHeader('Retry-After', '2');
+        handleError(req, res, e.status, e.message);
+        return;
+      }
       if (
         e instanceof Error &&
         e.message &&

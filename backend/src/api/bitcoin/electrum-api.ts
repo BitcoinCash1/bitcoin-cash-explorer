@@ -185,11 +185,9 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
         throw this.addressLookupFailure(row.tx_hash, 'paginated', error, page.snapshotHeight, snapshotError);
       }
     }
-    if ((await this.getAddressSnapshotHash(page.snapshotHeight)) !== page.snapshotHash)
-      throw Object.assign(new Error('Address snapshot changed; restart pagination'), {
-        status: 409,
-        code: 'ADDRESS_SNAPSHOT_CHANGED',
-      });
+    if ((await this.getAddressSnapshotHash(page.snapshotHeight)) !== page.snapshotHash) {
+      throw new AddressCursorError('Address snapshot changed; restart pagination', 409, 'ADDRESS_SNAPSHOT_CHANGED');
+    }
     return {
       nextCursor: page.nextCursor,
       complete: page.complete,
@@ -213,9 +211,20 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
     }
   }
 
+  private async getLegacyHistoryTransaction(
+    txid: string,
+    path: 'legacy' | 'legacy-mempool'
+  ): Promise<IPublicApi.VerboseTransaction> {
+    try {
+      return (await this.$getRawTransaction(txid, false, true)) as IPublicApi.VerboseTransaction;
+    } catch (error) {
+      throw this.addressLookupFailure(txid, path, error);
+    }
+  }
+
   private addressLookupFailure(
     txid: string,
-    path: 'legacy' | 'paginated',
+    path: 'legacy' | 'legacy-mempool' | 'paginated',
     error: unknown,
     snapshotHeight?: number,
     snapshotError?: unknown
@@ -297,12 +306,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       const endIndex = Math.min(startingIndex + 10, history.length);
 
       for (let i = startingIndex; i < endIndex; i++) {
-        const txid = history[i].tx_hash;
-        try {
-          transactions.push((await this.$getRawTransaction(txid, false, true)) as IPublicApi.VerboseTransaction);
-        } catch (error) {
-          throw this.addressLookupFailure(txid, 'legacy', error);
-        }
+        transactions.push(await this.getLegacyHistoryTransaction(history[i].tx_hash, 'legacy'));
         loadingIndicators.setProgress('address-' + address, ((i + 1) / endIndex) * 100);
       }
 
@@ -339,14 +343,14 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       const endIndex = Math.min(startingIndex + 10, utxos.length);
 
       for (let i = startingIndex; i < endIndex; i++) {
-        const tx = (await this.$getRawTransaction(utxos[i].tx_hash, false, true)) as IPublicApi.VerboseTransaction;
-        transactions.push(tx);
+        transactions.push(await this.getLegacyHistoryTransaction(utxos[i].tx_hash, 'legacy-mempool'));
         loadingIndicators.setProgress('address-' + address, ((i + 1) / endIndex) * 100);
       }
 
       return transactions;
     } catch (e: any) {
       loadingIndicators.setProgress('address-' + address, 100);
+      if (e instanceof AddressTransactionLookupError) throw e;
       throw new Error(typeof e === 'string' ? e : (e && e.message) || e);
     }
   }
@@ -425,14 +429,14 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       const endIndex = Math.min(startingIndex + 10, history.length);
 
       for (let i = startingIndex; i < endIndex; i++) {
-        const tx = (await this.$getRawTransaction(history[i].tx_hash, false, true)) as IPublicApi.VerboseTransaction;
-        transactions.push(tx);
+        transactions.push(await this.getLegacyHistoryTransaction(history[i].tx_hash, 'legacy'));
         loadingIndicators.setProgress('address-' + scripthash, ((i + 1) / endIndex) * 100);
       }
 
       return transactions;
     } catch (e: any) {
       loadingIndicators.setProgress('address-' + scripthash, 100);
+      if (e instanceof AddressTransactionLookupError) throw e;
       throw new Error(typeof e === 'string' ? e : (e && e.message) || e);
     }
   }
@@ -490,14 +494,14 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       const endIndex = Math.min(startingIndex + 10, utxos.length);
 
       for (let i = startingIndex; i < endIndex; i++) {
-        const tx = (await this.$getRawTransaction(utxos[i].tx_hash, false, true)) as IPublicApi.VerboseTransaction;
-        transactions.push(tx);
+        transactions.push(await this.getLegacyHistoryTransaction(utxos[i].tx_hash, 'legacy-mempool'));
         loadingIndicators.setProgress('address-' + scripthash, ((i + 1) / endIndex) * 100);
       }
 
       return transactions;
     } catch (e: any) {
       loadingIndicators.setProgress('address-' + scripthash, 100);
+      if (e instanceof AddressTransactionLookupError) throw e;
       throw new Error(typeof e === 'string' ? e : (e && e.message) || e);
     }
   }

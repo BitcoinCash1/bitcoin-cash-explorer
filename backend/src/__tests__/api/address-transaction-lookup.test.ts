@@ -1,8 +1,10 @@
+jest.mock('../../api/memory-cache', () => ({ __esModule: true, default: { get: jest.fn(), set: jest.fn() } }));
 jest.mock('../../api/blocks', () => ({ __esModule: true, default: { getCurrentBlockHeight: () => 1 } }));
 jest.mock('../../api/mempool', () => ({ __esModule: true, default: { getMempool: () => ({}) } }));
 jest.mock('../../api/bitcoin/bitcoin-api-factory', () => ({ __esModule: true, default: {}, bitcoinCoreApi: {} }));
 
 import express from 'express';
+import { createRequire } from 'node:module';
 import { AddressInfo } from 'node:net';
 import { Server } from 'node:http';
 import routes from '../../api/bitcoin/bitcoin.routes';
@@ -10,8 +12,10 @@ import api from '../../api/bitcoin/bitcoin-api-factory';
 import ElectrumApi from '../../api/bitcoin/electrum-api';
 import config from '../../config';
 import logger from '../../logger';
+import memoryCache from '../../api/memory-cache';
 
-const { Client } = require('../../rpc-api');
+const loadRpcModule = createRequire(__filename);
+const { Client } = loadRpcModule('../../rpc-api');
 const address = 'qzr2x6zh5q44klrgzdgu96fhe3q77f36hq3vfwvatu';
 const good = 'b9090cc660cc106e1ccfd754133c4313c0568bc4bacbfa6bcce3133ff07969fa';
 const stale = '8629c27e414c6029bfcacdc69f1be54affe4fca749643c30f561ce14b0e8795f';
@@ -38,6 +42,7 @@ let rows: { tx_hash: string; height: number }[];
 let missing: boolean;
 let server: Server;
 let url: string;
+let scriptHashUrl: string;
 let client: InstanceType<typeof Client>;
 const previousBackend = config.EXPLORER.BACKEND;
 
@@ -56,12 +61,16 @@ beforeAll(async () => {
   Object.assign(api, {
     $getAddressTransactions: explorer.$getAddressTransactions.bind(explorer),
     $getAddressPage: explorer.$getAddressPage.bind(explorer),
+    $getScriptHashTransactions: explorer.$getScriptHashTransactions.bind(explorer),
+    $getAddressMempoolTransactions: explorer.$getAddressMempoolTransactions.bind(explorer),
+    $getScriptHashMempoolTransactions: explorer.$getScriptHashMempoolTransactions.bind(explorer),
   });
   routes.initRoutes(app);
   server = app.listen(0, '127.0.0.1');
   await new Promise<void>((resolve) => server.once('listening', resolve));
   const port = (server.address() as AddressInfo).port;
   url = 'http://127.0.0.1:' + port + config.EXPLORER.API_URL_PREFIX + 'address/' + address + '/';
+  scriptHashUrl = 'http://127.0.0.1:' + port + config.EXPLORER.API_URL_PREFIX + 'scripthash/' + hash + '/';
   client = new Client({ host: '127.0.0.1', port });
   Object.assign(explorer, {
     bitcoindClient: {
@@ -113,8 +122,8 @@ test.each(['txs', 'transactions'])(
     missing = false;
     const retry = await request();
     expect(retry.status).toBe(200);
-    const page = await retry.json();
-    expect((page.transactions ?? page).map(({ txid }) => txid)).toEqual([good, stale]);
+    const page = (await retry.json()) as { transactions: { txid: string }[] } | { txid: string }[];
+    expect((Array.isArray(page) ? page : page.transactions).map(({ txid }) => txid)).toEqual([good, stale]);
   }
 );
 
@@ -123,6 +132,32 @@ test.each(['txs', 'transactions'])('%s does not return an empty success when eve
   const response = await fetch(url + endpoint);
   expect(response.status).toBe(503);
   await response.json();
+});
+
+test.each([
+  ['scripthash history', () => scriptHashUrl + 'txs'],
+  ['address mempool', () => url + 'txs/mempool'],
+  ['scripthash mempool', () => scriptHashUrl + 'txs/mempool'],
+])('%s returns 503 for a missing lookup and recovers on retry', async (_, endpoint) => {
+  rows.push({ tx_hash: stale, height: 1 });
+  const cache = jest.spyOn(memoryCache, 'get').mockImplementation(() => [...rows]);
+  try {
+    const response = await fetch(endpoint());
+    expect(response.status).toBe(503);
+    expect(response.headers.get('retry-after')).toBe('2');
+    expect(await response.json()).toEqual({ error: 'Address history temporarily unavailable' });
+    expect(logger.warn).toHaveBeenCalledTimes(1);
+    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(stale));
+    missing = false;
+    const retry = await fetch(endpoint());
+    expect(retry.status).toBe(200);
+    expect(await retry.json()).toEqual([
+      expect.objectContaining({ txid: good }),
+      expect.objectContaining({ txid: stale }),
+    ]);
+  } finally {
+    cache.mockRestore();
+  }
 });
 
 test('changed snapshot takes precedence over a stale transaction', async () => {
@@ -135,7 +170,9 @@ test('changed snapshot takes precedence over a stale transaction', async () => {
 });
 
 test.each([true, false])('a rollback below the saved height resets pagination (missing tx: %s)', async (missingTx) => {
-  if (missingTx) rows.push({ tx_hash: stale, height: 1 });
+  if (missingTx) {
+    rows.push({ tx_hash: stale, height: 1 });
+  }
   snapshot.mockRejectedValue(Object.assign(new Error('Block height out of range'), { code: -8 }));
   const response = await fetch(url + 'transactions');
   expect(response.status).toBe(409);
