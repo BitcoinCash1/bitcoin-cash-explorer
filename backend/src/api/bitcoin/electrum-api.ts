@@ -138,6 +138,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
     if (!info?.isvalid) throw new Error('Invalid Bitcoin Cash address');
     return { key: this.encodeScriptHash(info.scriptPubKey), address: info.address };
   }
+
   async $getAddressMempoolSummary(target: string, scriptHash = false) {
     const { key } = await this.paginationKey(target, scriptHash);
     const pending = await this.$getScriptHashMempool(key);
@@ -146,6 +147,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
         .size,
     };
   }
+
   async $getAddressSummary(target: string, scriptHash = false) {
     const { key, address } = await this.paginationKey(target, scriptHash);
     const balance = await this.electrumClient.blockchainScripthash_getBalance(key);
@@ -156,6 +158,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       electrum: true as const,
     };
   }
+
   async $getAddressPage(target: string, scriptHash = false, cursor?: string, signal?: AbortSignal) {
     const { key } = await this.paginationKey(target, scriptHash);
     const page = await this.pagination.page(key, 'transactions', cursor, signal);
@@ -196,6 +199,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
       transactions,
     };
   }
+
   private async getAddressSnapshotHash(height: number): Promise<string> {
     try {
       return await this.$getBlockHash(height);

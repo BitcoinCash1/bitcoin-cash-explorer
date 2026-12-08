@@ -190,15 +190,19 @@ class BitcoinRoutes {
       res.removeListener('close', close);
     }
   }
+
   private getAddressMempoolSummary(req: Request, res: Response) {
     return this.addressProgress(req, res, 'mempool');
   }
+
   private getAddressSummary(req: Request, res: Response) {
     return this.addressProgress(req, res, 'summary');
   }
+
   private getAddressPage(req: Request, res: Response) {
     return this.addressProgress(req, res, 'page');
   }
+
   private getAddressCount(req: Request, res: Response) {
     return this.addressProgress(req, res, 'count');
   }

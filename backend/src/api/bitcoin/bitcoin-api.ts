@@ -185,12 +185,14 @@ class BitcoinApi implements AbstractBitcoinApi {
   async $getAddressMempoolSummary(_target: string, _scriptHash = false): Promise<AddressMempoolSummary> {
     throw Object.assign(new Error('Address mempool summary requires Electrum'), { status: 405 });
   }
+
   async $getAddressSummary(
     _target: string,
     _scriptHash = false
   ): Promise<{ address: string; confirmedBalance: number; pendingBalance: number; electrum: true }> {
     throw Object.assign(new Error('Address pagination requires Electrum'), { status: 405 });
   }
+
   async $getAddressPage(
     _target: string,
     _scriptHash = false,
@@ -199,6 +201,7 @@ class BitcoinApi implements AbstractBitcoinApi {
   ): Promise<AddressPageMetadata & { transactions: IPublicApi.VerboseTransaction[] }> {
     throw Object.assign(new Error('Address pagination requires Electrum'), { status: 405 });
   }
+
   async $getAddressCount(
     _target: string,
     _scriptHash = false,
