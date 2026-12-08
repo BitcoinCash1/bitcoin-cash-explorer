@@ -10,7 +10,11 @@ import { Hex2asciiPipe } from './hex2ascii.pipe';
     .escape {
       white-space: nowrap;
       color: var(--escape-color, currentColor);
-      color: color-mix(in srgb, var(--escape-color, currentColor) 90%, currentColor);
+      color: color-mix(
+        in srgb,
+        var(--escape-color, currentColor) 90%,
+        currentColor
+      );
     }
   `,
 })
