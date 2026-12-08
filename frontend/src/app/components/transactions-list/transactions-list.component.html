@@ -265,14 +265,26 @@
                           i18n="transactions-list.newly-generated-coins"
                           >(Newly Generated Coins)</span
                         >
-                        <br /><a
-                          placement="bottom"
-                          [ngbTooltip]="vin.scriptsig | hex2ascii"
-                          ><span
-                            class="badge bg-secondary scriptmessage longer"
-                            >{{ vin.scriptsig | hex2ascii }}</span
-                          ></a
-                        ></ng-container
+                        <br />
+                        <button
+                          type="button"
+                          class="badge bg-secondary scriptmessage longer script-byte-button"
+                          ngbTooltip="View script bytes"
+                          i18n-ngbTooltip
+                          [attr.aria-expanded]="
+                            !!showFullOpReturnPreview[
+                              tx.txid + '-vin-' + vindex
+                            ]
+                          "
+                          (click)="
+                            toggleScriptBytes(tx.txid + '-vin-' + vindex)
+                          "
+                        >
+                          {{
+                            (vin.scriptsig | hex2ascii: "readable") ||
+                              viewBytesLabel
+                          }}
+                        </button></ng-container
                       >
                       <ng-container
                         *ngSwitchCase="
@@ -382,6 +394,16 @@
                     </ng-container>
                   </td>
                 </tr>
+                @if (
+                  vin.is_coinbase &&
+                  showFullOpReturnPreview[tx.txid + "-vin-" + vindex]
+                ) {
+                  <tr>
+                    <td colspan="5">
+                      <app-script-bytes [hex]="vin.scriptsig" />
+                    </td>
+                  </tr>
+                }
                 <tr *ngIf="(showDetails$ | async) === true">
                   <td
                     [attr.colspan]="
@@ -715,89 +737,25 @@
                         [ngIfElse]="otherPubkeyType"
                       >
                         OP_RETURN&nbsp;
-                        <a placement="bottom" style="cursor: pointer">
-                          @if (
-                            (vout.scriptpubkey_asm | hex2ascii).length > 200
-                          ) {
-                            <span
-                              #opReturnPreview
-                              tabindex="0"
-                              role="button"
-                              (keydown.enter)="opReturnPreview.click()"
-                              (keydown.space)="
-                                $event.preventDefault(); opReturnPreview.click()
-                              "
-                              *ngIf="vout.scriptpubkey_asm !== 'OP_RETURN'"
-                              class="badge bg-secondary scriptmessage opreturn-msg"
-                              (click)="
-                                toggleShowFullOpReturnPreview(tx.txid, vindex)
-                              "
-                              >{{
-                                vout.scriptpubkey_asm
-                                  | hex2ascii
-                                  | slice: 0 : 200
-                              }}</span
-                            >
-                            <ng-container
-                              *ngIf="(showDetails$ | async) === false"
-                            >
-                              @if (
-                                (vout.scriptpubkey_asm | hex2ascii).length > 200
-                              ) {
-                                @if (
-                                  !showFullOpReturnPreview[
-                                    tx.txid + "-vout-" + vindex
-                                  ]
-                                ) {
-                                  <span
-                                    #expandOpReturn
-                                    tabindex="0"
-                                    role="button"
-                                    (keydown.enter)="expandOpReturn.click()"
-                                    (keydown.space)="
-                                      $event.preventDefault();
-                                      expandOpReturn.click()
-                                    "
-                                    class="badge bg-primary"
-                                    (click)="
-                                      toggleShowFullOpReturnPreview(
-                                        tx.txid,
-                                        vindex
-                                      )
-                                    "
-                                    >Show more</span
-                                  >
-                                } @else {
-                                  <span
-                                    #collapseOpReturn
-                                    tabindex="0"
-                                    role="button"
-                                    (keydown.enter)="collapseOpReturn.click()"
-                                    (keydown.space)="
-                                      $event.preventDefault();
-                                      collapseOpReturn.click()
-                                    "
-                                    class="badge bg-primary"
-                                    (click)="
-                                      toggleShowFullOpReturnPreview(
-                                        tx.txid,
-                                        vindex
-                                      )
-                                    "
-                                    >Show less</span
-                                  >
-                                }
-                              }
-                            </ng-container>
-                          } @else {
-                            <span
-                              *ngIf="vout.scriptpubkey_asm !== 'OP_RETURN'"
-                              [ngbTooltip]="vout.scriptpubkey_asm | hex2ascii"
-                              class="badge bg-secondary scriptmessage"
-                              >{{ vout.scriptpubkey_asm | hex2ascii }}</span
-                            >
-                          }
-                        </a>
+                        <button
+                          type="button"
+                          class="badge bg-secondary scriptmessage script-byte-button"
+                          ngbTooltip="View script bytes"
+                          i18n-ngbTooltip
+                          [attr.aria-expanded]="
+                            !!showFullOpReturnPreview[
+                              tx.txid + '-vout-' + vindex
+                            ]
+                          "
+                          (click)="
+                            toggleShowFullOpReturnPreview(tx.txid, vindex)
+                          "
+                        >
+                          {{
+                            (vout.scriptpubkey_asm | hex2ascii: "readable") ||
+                              viewBytesLabel
+                          }}
+                        </button>
                       </ng-template>
                       <ng-template #otherPubkeyType>{{
                         vout.scriptpubkey_type | scriptpubkeyType
@@ -956,8 +914,8 @@
                       sigHighlights.vout[vindex],
                   }"
                 >
-                  <td colspan="3" style="white-space: pre-line">
-                    {{ vout.scriptpubkey_asm | hex2ascii | slice: 0 : 8000 }}
+                  <td [attr.colspan]="hasVinCashToken(tx) ? 4 : 3">
+                    <app-script-bytes [hex]="vout.scriptpubkey" />
                   </td>
                 </tr>
                 <tr *ngIf="(showDetails$ | async) === true">
@@ -1060,7 +1018,7 @@
                             style="
                               text-align: left;
                               word-break: break-word;
-                              white-space: pre-line;
+                              white-space: pre-wrap;
                             "
                           >
                             @if (
@@ -1068,16 +1026,17 @@
                             ) {
                               {{
                                 vout.scriptpubkey_asm
-                                  | hex2ascii
-                                  | slice: 0 : 1000
+                                  | hex2ascii: "multiline" : 1000
                               }}
                             } @else {
-                              {{ vout.scriptpubkey_asm | hex2ascii }}
+                              {{
+                                vout.scriptpubkey_asm | hex2ascii: "multiline"
+                              }}
                             }
                             <div
                               *ngIf="
-                                (vout.scriptpubkey_asm | hex2ascii).length >
-                                1000
+                                (vout.scriptpubkey_asm | hex2ascii: 'multiline')
+                                  .length > 1000
                               "
                               style="display: flex"
                             >
