@@ -23,6 +23,37 @@ function fixture() {
   return { handler, client };
 }
 
+test('startup messages preserve a zero mempool rate and omit cleared fields', async () => {
+  const { handler, client } = fixture();
+  for (const [field, value] of Object.entries({
+    blocks: [{ height: 1 }],
+    da: {},
+    backendInfo: {},
+    conversions: {},
+    mempoolInfo: { size: 0 },
+    bytesPerSecond: 0,
+    disabled: false,
+    empty: '',
+    clearedWithNull: 1,
+    clearedWithUndefined: 1,
+  })) {
+    handler.setExtraInitData(field, value);
+  }
+  handler.setExtraInitData('clearedWithNull', null);
+  handler.setExtraInitData('clearedWithUndefined', undefined);
+
+  const listener = client.listeners('message')[0];
+  await listener(Buffer.from(JSON.stringify({ action: 'init' })));
+  await listener(Buffer.from(JSON.stringify({ action: 'want', data: ['stats'] })));
+
+  expect(client.send).toHaveBeenCalledTimes(2);
+  const [init, stats] = client.send.mock.calls.map(([payload]: [string]) => JSON.parse(payload));
+  expect(init).toMatchObject({ bytesPerSecond: 0, disabled: false, empty: '' });
+  expect(init).not.toHaveProperty('clearedWithNull');
+  expect(init).not.toHaveProperty('clearedWithUndefined');
+  expect(stats).toMatchObject({ bytesPerSecond: 0, mempoolInfo: { size: 0 } });
+});
+
 test('message bytes accept boundary and terminate above configured limit', async () => {
   const { handler, client } = fixture();
   expect(handler.MAX_MESSAGE_SIZE).toBe(200);

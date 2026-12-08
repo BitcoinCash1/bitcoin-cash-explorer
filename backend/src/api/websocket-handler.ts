@@ -83,8 +83,9 @@ class WebsocketHandler {
 
   private updateSocketDataFields(data: { [property: string]: any }): void {
     for (const property of Object.keys(data)) {
-      if (data[property]) {
-        this.socketData[property] = JSON.stringify(data[property]);
+      const value = data[property];
+      if (value !== undefined && value !== null) {
+        this.socketData[property] = JSON.stringify(value);
       } else {
         delete this.socketData[property];
       }
