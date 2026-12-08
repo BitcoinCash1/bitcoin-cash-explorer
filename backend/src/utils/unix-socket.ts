@@ -2,36 +2,29 @@ import cluster from 'cluster';
 import * as fs from 'fs';
 import * as net from 'net';
 
-/** Only ECONNREFUSED proves that a filesystem socket has no listener. */
-function probeSocket(path: string): Promise<'refused' | 'missing'> {
-  return new Promise((resolve, reject) => {
-    const socket = net.createConnection({ path });
-    let settled = false;
-    const timer = setTimeout(() => finish(new Error('probe timed out after 1000ms')), 1000);
-    const finish = (error?: Error, result?: 'refused' | 'missing'): void => {
-      if (settled) {
-        return;
-      }
-      settled = true;
-      clearTimeout(timer);
-      socket.destroy();
-      if (error) {
-        reject(error);
-      } else {
-        resolve(result!);
-      }
-    };
-    socket.once('connect', () => finish(new Error('another server is already listening')));
-    socket.once('error', (error: NodeJS.ErrnoException) => {
-      if (error.code === 'ECONNREFUSED') {
-        finish(undefined, 'refused');
-      } else if (error.code === 'ENOENT') {
-        finish(undefined, 'missing');
-      } else {
-        finish(error);
-      }
+async function probeSocket(path: string): Promise<'refused' | 'missing'> {
+  const socket = net.createConnection({ path });
+  let timer: NodeJS.Timeout | undefined;
+  try {
+    await new Promise<void>((resolve, reject) => {
+      timer = setTimeout(() => reject(new Error('probe timed out after 1000ms')), 1000);
+      socket.once('connect', resolve);
+      socket.once('error', reject);
     });
-  });
+  } catch (error) {
+    const { code } = error as NodeJS.ErrnoException;
+    if (code === 'ECONNREFUSED') {
+      return 'refused';
+    }
+    if (code === 'ENOENT') {
+      return 'missing';
+    }
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    socket.destroy();
+  }
+  throw new Error('another server is already listening');
 }
 
 function inspectSocket(path: string): fs.Stats | undefined {

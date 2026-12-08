@@ -111,6 +111,11 @@ In particular, make sure:
   - "electrum" for [cculianu/Fulcrum](https://github.com/cculianu/Fulcrum)
   - "none" if you're not using any Electrum Server
 
+Set `EXPLORER.UNIX_SOCKET_PATH` to also serve the API and WebSocket endpoint
+over a Unix socket. Use an existing directory owned by the backend service
+account and writable only by that account and trusted administrators. Leave the
+setting empty for TCP only.
+
 ### 6. Run BCH Explorer Backend
 
 Run the BCH Explorer backend:
@@ -291,12 +296,6 @@ for example, `100000`. Both single and batched requests return HTTP 400 when
 they exceed the budget. Duplicate transaction IDs each consume their output
 count. Internal calls remain unlimited. Docker exposes the same keys with
 the `EXPLORER_` prefix; see [Docker configuration](../docker/README.md).
-
-### Optional Unix socket listener
-
-Set `EXPLORER.UNIX_SOCKET_PATH` to serve the backend API and WebSocket endpoint over a local Unix socket in addition to its TCP port. Leave it empty to use TCP only. This setting is separate from BCHN RPC connection pooling and the Valkey socket configuration.
-
-Use a directory owned by the backend service account, writable only by trusted administrators and that account. Before starting listeners or cluster workers, the primary process probes an existing socket for up to one second. It removes a stale socket only after connection refusal and an unchanged filesystem identity. An active listener, regular file, symlink, timeout, or permission error stops startup with a diagnostic; resolve that condition before restarting. The service does not create the parent directory or remove arbitrary files.
 
 ### Speed up mempool history
 
