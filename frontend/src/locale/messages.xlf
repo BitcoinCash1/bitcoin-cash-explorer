@@ -5,100 +5,100 @@
       <trans-unit id="ngb.datepicker.select-month" datatype="html">
         <source>Select month</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
           <context context-type="linenumber">52</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
           <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.datepicker.select-year" datatype="html">
         <source>Select year</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
           <context context-type="linenumber">52</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation-select.ts</context>
           <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.datepicker.previous-month" datatype="html">
         <source>Previous month</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation.ts</context>
           <context context-type="linenumber">73,76</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation.ts</context>
           <context context-type="linenumber">73,76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.datepicker.next-month" datatype="html">
         <source>Next month</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation.ts</context>
           <context context-type="linenumber">73,74</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/datepicker/datepicker-navigation.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/datepicker/datepicker-navigation.ts</context>
           <context context-type="linenumber">73,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.first" datatype="html">
         <source>««</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.previous" datatype="html">
         <source>«</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.next" datatype="html">
         <source>»</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.last" datatype="html">
         <source>»»</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.first-aria" datatype="html">
         <source>First</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.previous-aria" datatype="html">
         <source>Previous</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.next-aria" datatype="html">
         <source>Next</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngb.pagination.last-aria" datatype="html">
         <source>Last</source>
         <context-group purpose="location">
-          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.2.3_@angular+core@22.2.3_@angular+_6e648e006aedd825a179f859b2e55269/node_modules/src/pagination/pagination.ts</context>
+          <context context-type="sourcefile">node_modules/.pnpm/@ng-bootstrap+ng-bootstrap@21.0.0_@angular+common@22.3.0_@angular+core@22.3.0_@angular+_035d9b309197fe1ded1f43586e4ca674/node_modules/src/pagination/pagination.ts</context>
           <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
@@ -200,14 +200,14 @@
         <source>About</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about/about.component.ts</context>
-          <context context-type="linenumber">69</context>
+          <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.about" datatype="html">
         <source>Learn more about the BCH Explorer open-source project. Discover enterprise sponsors, integrations, FOSS licensing, and more.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/about/about.component.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7e69426bd97a606d8ae6026762858e6e7c86a1fd" datatype="html">
@@ -332,7 +332,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">573,574</context>
+          <context context-type="linenumber">670,671</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet.component.html</context>
@@ -364,11 +364,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">110</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">263</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block/block.component.html</context>
@@ -420,7 +420,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.ts</context>
-          <context context-type="linenumber">327</context>
+          <context context-type="linenumber">468</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1026404270740126690" datatype="html">
@@ -431,7 +431,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.ts</context>
-          <context context-type="linenumber">330,332</context>
+          <context context-type="linenumber">471,473</context>
         </context-group>
       </trans-unit>
       <trans-unit id="756817606297151084" datatype="html">
@@ -459,11 +459,87 @@
         </context-group>
         <note priority="1" from="description">X of X Address Transactions (Plural)</note>
       </trans-unit>
+      <trans-unit id="2112113318218386121" datatype="html">
+        <source> Activity by block </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">249,251</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity</note>
+      </trans-unit>
+      <trans-unit id="7046733450420625433" datatype="html">
+        <source>Hide blocks</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">258,260</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-hide</note>
+      </trans-unit>
+      <trans-unit id="766719578944158491" datatype="html">
+        <source>Show blocks</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">260,262</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-show</note>
+      </trans-unit>
+      <trans-unit id="6529987031015938488" datatype="html">
+        <source> Activity from loaded transactions </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">270,272</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-loaded</note>
+      </trans-unit>
+      <trans-unit id="3359437854714431867" datatype="html">
+        <source>Pending · <x id="INTERPOLATION" equiv-text="{{ pendingActivity | number }}"/></source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">278,279</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-pending</note>
+      </trans-unit>
+      <trans-unit id="8691920320483720007" datatype="html">
+        <source>Received</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">295,297</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-received</note>
+      </trans-unit>
+      <trans-unit id="7481183920179363714" datatype="html">
+        <source>Sent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">298,300</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-sent</note>
+      </trans-unit>
+      <trans-unit id="3970460302178987585" datatype="html">
+        <source>Net change</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">301,303</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-net</note>
+      </trans-unit>
+      <trans-unit id="9088546952692640293" datatype="html">
+        <source>{VAR_PLURAL, plural, one {1 transaction} other {<x id="INTERPOLATION"/> transactions}}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/address/address.component.html</context>
+          <context context-type="linenumber">313,315</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">33,36</context>
+        </context-group>
+        <note priority="1" from="description">address.block-activity-count</note>
+      </trans-unit>
       <trans-unit id="5138783033774878609" datatype="html">
         <source>Transaction history is unavailable from the history server.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">249,251</context>
+          <context context-type="linenumber">346,348</context>
         </context-group>
         <note priority="1" from="description">address.history-unavailable</note>
       </trans-unit>
@@ -471,7 +547,7 @@
         <source>The transaction snapshot changed or expired. Reload the list to continue.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">253,256</context>
+          <context context-type="linenumber">350,353</context>
         </context-group>
         <note priority="1" from="description">address.snapshot-expired</note>
       </trans-unit>
@@ -479,7 +555,7 @@
         <source>Could not load transactions. Your loaded transactions are still available.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">258,261</context>
+          <context context-type="linenumber">355,358</context>
         </context-group>
         <note priority="1" from="description">address.transactions-error</note>
       </trans-unit>
@@ -487,7 +563,7 @@
         <source>No transactions found.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">265,268</context>
+          <context context-type="linenumber">362,365</context>
         </context-group>
         <note priority="1" from="description">address.no-transactions</note>
       </trans-unit>
@@ -495,7 +571,7 @@
         <source> Load more transactions </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">280,283</context>
+          <context context-type="linenumber">377,380</context>
         </context-group>
         <note priority="1" from="description">address.load-more</note>
       </trans-unit>
@@ -503,7 +579,7 @@
         <source>Reload transactions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">318,320</context>
+          <context context-type="linenumber">415,417</context>
         </context-group>
         <note priority="1" from="description">address.reload-transactions</note>
       </trans-unit>
@@ -511,7 +587,7 @@
         <source>Retry</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">320,322</context>
+          <context context-type="linenumber">417,419</context>
         </context-group>
         <note priority="1" from="description">address.retry-page</note>
       </trans-unit>
@@ -519,7 +595,7 @@
         <source>Error loading address data.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">386,389</context>
+          <context context-type="linenumber">483,486</context>
         </context-group>
         <note priority="1" from="description">address.error.loading-address-data</note>
       </trans-unit>
@@ -527,7 +603,7 @@
         <source>Retry balance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">395,398</context>
+          <context context-type="linenumber">492,495</context>
         </context-group>
         <note priority="1" from="description">address.retry-balance</note>
       </trans-unit>
@@ -543,7 +619,7 @@
           &gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">405,420</context>
+          <context context-type="linenumber">502,517</context>
         </context-group>
         <note priority="1" from="description">Electrum server limit exceeded error</note>
       </trans-unit>
@@ -551,7 +627,7 @@
         <source>Confirmed balance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">446,447</context>
+          <context context-type="linenumber">543,544</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet.component.html</context>
@@ -563,7 +639,7 @@
         <source>Pending</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">454,456</context>
+          <context context-type="linenumber">551,553</context>
         </context-group>
         <note priority="1" from="description">accelerator.pending-state</note>
       </trans-unit>
@@ -571,7 +647,7 @@
         <source>Confirmed Transactions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">471,472</context>
+          <context context-type="linenumber">568,569</context>
         </context-group>
         <note priority="1" from="description">address.confirmed-transactions</note>
       </trans-unit>
@@ -579,7 +655,7 @@
         <source>Transaction total is unavailable from the history server.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">476,478</context>
+          <context context-type="linenumber">573,575</context>
         </context-group>
         <note priority="1" from="description">address.total-unavailable</note>
       </trans-unit>
@@ -587,7 +663,7 @@
         <source><x id="INTERPOLATION" equiv-text="{{ countResult.confirmedCount | number }}"/> confirmed as of block <x id="INTERPOLATION_1" equiv-text="{{ countResult.snapshotHeight | number }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">480,483</context>
+          <context context-type="linenumber">577,580</context>
         </context-group>
         <note priority="1" from="description">address.confirmed-total</note>
       </trans-unit>
@@ -595,7 +671,7 @@
         <source><x id="INTERPOLATION" equiv-text="{{ countResult.confirmedCount | number }}"/> counted so far</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">485,487</context>
+          <context context-type="linenumber">582,584</context>
         </context-group>
         <note priority="1" from="description">address.count-progress</note>
       </trans-unit>
@@ -603,7 +679,7 @@
         <source><x id="INTERPOLATION" equiv-text="{{ countResult.progress | number: &quot;1.0-0&quot; }}"/>% of block heights scanned</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">488,489</context>
+          <context context-type="linenumber">585,586</context>
         </context-group>
         <note priority="1" from="description">address.count-height-progress</note>
       </trans-unit>
@@ -611,7 +687,7 @@
         <source>Scanned through block <x id="INTERPOLATION" equiv-text="{{ countResult.scannedThroughHeight | number }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">492,494</context>
+          <context context-type="linenumber">589,591</context>
         </context-group>
         <note priority="1" from="description">address.scanned-height</note>
       </trans-unit>
@@ -619,7 +695,7 @@
         <source> Cancel </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">503,505</context>
+          <context context-type="linenumber">600,602</context>
         </context-group>
         <note priority="1" from="description">address.cancel-count</note>
       </trans-unit>
@@ -627,7 +703,7 @@
         <source>Paused while this tab is hidden.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">507,510</context>
+          <context context-type="linenumber">604,607</context>
         </context-group>
         <note priority="1" from="description">address.count-paused</note>
       </trans-unit>
@@ -635,7 +711,7 @@
         <source>Continue calculating</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">518,520</context>
+          <context context-type="linenumber">615,617</context>
         </context-group>
         <note priority="1" from="description">address.continue-count</note>
       </trans-unit>
@@ -643,7 +719,7 @@
         <source>Calculate total</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">520,522</context>
+          <context context-type="linenumber">617,619</context>
         </context-group>
         <note priority="1" from="description">address.calculate-total</note>
       </trans-unit>
@@ -651,7 +727,7 @@
         <source>Count unavailable. Try again.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">526,529</context>
+          <context context-type="linenumber">623,626</context>
         </context-group>
         <note priority="1" from="description">address.count-error</note>
       </trans-unit>
@@ -659,7 +735,7 @@
         <source> Pending Transactions </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">537,539</context>
+          <context context-type="linenumber">634,636</context>
         </context-group>
         <note priority="1" from="description">address.pending-transactions</note>
       </trans-unit>
@@ -667,7 +743,7 @@
         <source>Unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">542,544</context>
+          <context context-type="linenumber">639,641</context>
         </context-group>
         <note priority="1" from="description">address.pending-count-unavailable</note>
       </trans-unit>
@@ -675,7 +751,7 @@
         <source>Retry pending transaction count</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">547,548</context>
+          <context context-type="linenumber">644,645</context>
         </context-group>
         <note priority="1" from="description">address.retry-pending-count</note>
       </trans-unit>
@@ -683,11 +759,11 @@
         <source> Retry </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">551,554</context>
+          <context context-type="linenumber">648,651</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">107,109</context>
+          <context context-type="linenumber">105,107</context>
         </context-group>
         <note priority="1" from="description">address.retry-pending-count-button</note>
       </trans-unit>
@@ -695,7 +771,7 @@
         <source>Loading pending transaction count</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">560,561</context>
+          <context context-type="linenumber">657,658</context>
         </context-group>
         <note priority="1" from="description">address.loading-pending-count</note>
       </trans-unit>
@@ -703,7 +779,7 @@
         <source>Type</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/address/address.component.html</context>
-          <context context-type="linenumber">583,584</context>
+          <context context-type="linenumber">680,681</context>
         </context-group>
         <note priority="1" from="description">address.type</note>
       </trans-unit>
@@ -756,7 +832,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1200,1201</context>
+          <context context-type="linenumber">1178,1179</context>
         </context-group>
         <note priority="1" from="description">shared.sats</note>
       </trans-unit>
@@ -777,7 +853,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/asert-deviation-graph-page/asert-deviation-graph-page.component.ts</context>
-          <context context-type="linenumber">80</context>
+          <context context-type="linenumber">83</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/graphs/graphs.component.html</context>
@@ -789,7 +865,7 @@
         <source>View Bitcoin Cash ASERT difficulty adjustment deviation over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/asert-deviation-graph-page/asert-deviation-graph-page.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5246516893505114366" datatype="html">
@@ -923,80 +999,80 @@
         <source>Block Fee Rates</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fee-rates-graph/block-fee-rates-graph.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.bitcoin.graphs.block-fee-rates" datatype="html">
         <source>See Bitcoin Cash feerates visualized over time, including minimum and maximum feerates per block along with feerates at various percentiles.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fee-rates-graph/block-fee-rates-graph.component.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4793828002882320882" datatype="html">
         <source>At block: <x id="PH" equiv-text="data[0].data[2]"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fee-rates-graph/block-fee-rates-graph.component.ts</context>
-          <context context-type="linenumber">368</context>
+          <context context-type="linenumber">373</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">617</context>
+          <context context-type="linenumber">622</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">182</context>
+          <context context-type="linenumber">196</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">211</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">312</context>
+          <context context-type="linenumber">317</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">207</context>
+          <context context-type="linenumber">212</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">217</context>
+          <context context-type="linenumber">222</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">204</context>
+          <context context-type="linenumber">209</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8918254921747459635" datatype="html">
         <source>Around block: <x id="PH" equiv-text="data[0].data[2]"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fee-rates-graph/block-fee-rates-graph.component.ts</context>
-          <context context-type="linenumber">372</context>
+          <context context-type="linenumber">377</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">187</context>
+          <context context-type="linenumber">201</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">215</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">316</context>
+          <context context-type="linenumber">321</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">211</context>
+          <context context-type="linenumber">216</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">221</context>
+          <context context-type="linenumber">226</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">208</context>
+          <context context-type="linenumber">213</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3316413479857864182" datatype="html">
@@ -1015,53 +1091,53 @@
         <source>Block Fees</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-graph/block-fees-graph.component.ts</context>
-          <context context-type="linenumber">92</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6361947660157581901" datatype="html">
         <source>See the average mining fees earned per Bitcoin Cash block visualized in BCH and USD over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-graph/block-fees-graph.component.ts</context>
-          <context context-type="linenumber">95</context>
+          <context context-type="linenumber">98</context>
         </context-group>
       </trans-unit>
       <trans-unit id="23555386d8af1ff73f297e89dd4af3f4689fb9dd" datatype="html">
         <source>Indexing blocks</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-graph/block-fees-graph.component.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">174</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-subsidy-graph/block-fees-subsidy-graph.component.ts</context>
-          <context context-type="linenumber">268</context>
+          <context context-type="linenumber">273</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-rewards-graph/block-rewards-graph.component.ts</context>
-          <context context-type="linenumber">165</context>
+          <context context-type="linenumber">170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">155</context>
+          <context context-type="linenumber">160</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">237</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">157</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">174</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">252</context>
+          <context context-type="linenumber">259</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrates-chart-pools/hashrate-chart-pools.component.ts</context>
-          <context context-type="linenumber">241</context>
+          <context context-type="linenumber">247</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool-preview.component.ts</context>
@@ -1069,11 +1145,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/price-chart/price-chart.component.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">247</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">149</context>
+          <context context-type="linenumber">154</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7587252691654342708" datatype="html">
@@ -1092,14 +1168,14 @@
         <source>Block Fees Vs Subsidy</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-subsidy-graph/block-fees-subsidy-graph.component.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8611201246499042017" datatype="html">
         <source>See the mining fees earned per Bitcoin Cash block compared to the Bitcoin Cash block subsidy, visualized in BCH and USD over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-subsidy-graph/block-fees-subsidy-graph.component.ts</context>
-          <context context-type="linenumber">109</context>
+          <context context-type="linenumber">112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8538305450922736186" datatype="html">
@@ -1107,7 +1183,7 @@
                 data[0].axisValue"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-subsidy-graph/block-fees-subsidy-graph.component.ts</context>
-          <context context-type="linenumber">346,349</context>
+          <context context-type="linenumber">351,354</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8807945662832318286" datatype="html">
@@ -1115,7 +1191,7 @@
                 data[0].axisValue"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-fees-subsidy-graph/block-fees-subsidy-graph.component.ts</context>
-          <context context-type="linenumber">354,357</context>
+          <context context-type="linenumber">359,362</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7067128377657180850" datatype="html">
@@ -1205,7 +1281,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">175</context>
+          <context context-type="linenumber">178</context>
         </context-group>
         <note priority="1" from="description">mining.mempool-goggles</note>
       </trans-unit>
@@ -1229,7 +1305,7 @@
         <source>Count</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">108</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/mempool-graph/mempool-graph.component.ts</context>
@@ -1244,147 +1320,147 @@
         <source>All transactions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">106</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6071901990897595928" datatype="html">
         <source>Matched</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">111</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.bitcoin.graphs.goggles" datatype="html">
         <source>See Bitcoin Cash transactions matching Explorer Goggles filters visualized over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">180</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1571987793005765970" datatype="html">
         <source>Recent Goggles data is not indexed yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">480</context>
+          <context context-type="linenumber">485</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4741499275883076849" datatype="html">
         <source>Historical Goggles data is not indexed yet</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">481</context>
+          <context context-type="linenumber">486</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4948327672903382079" datatype="html">
         <source>Goggles indexing is required for this graph</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">492</context>
+          <context context-type="linenumber">497</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7100682569130055450" datatype="html">
         <source>Historical Goggles data is unavailable</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">504</context>
+          <context context-type="linenumber">509</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7379502371151001203" datatype="html">
         <source>Unable to load Goggles data</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">505</context>
+          <context context-type="linenumber">510</context>
         </context-group>
       </trans-unit>
       <trans-unit id="437528108502186964" datatype="html">
         <source>More indexed block history is required for this interval</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">508</context>
+          <context context-type="linenumber">513</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6692790334231877872" datatype="html">
         <source>Share of bytes (%)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">518</context>
+          <context context-type="linenumber">523</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7588360653697178739" datatype="html">
         <source>Share of txs (%)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">519</context>
+          <context context-type="linenumber">524</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7156679713701409170" datatype="html">
         <source>Total size (B)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">521</context>
+          <context context-type="linenumber">526</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2329414200589920187" datatype="html">
         <source>Total txs (Count)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">522</context>
+          <context context-type="linenumber">527</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7419704019640008953" datatype="html">
         <source>Share</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">605</context>
+          <context context-type="linenumber">610</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7981396798858761045" datatype="html">
         <source>*On average between blocks <x id="PH" equiv-text="startHeight"/> - <x id="PH_1" equiv-text="startHeight + bucketSize - 1"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">613</context>
+          <context context-type="linenumber">618</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4401611379108367393" datatype="html">
         <source>Weekly average</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">850</context>
+          <context context-type="linenumber">855</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5868129569955318876" datatype="html">
         <source>Monthly average</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">852</context>
+          <context context-type="linenumber">857</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3629811700647770560" datatype="html">
         <source>matching none of: </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">857</context>
+          <context context-type="linenumber">862</context>
         </context-group>
       </trans-unit>
       <trans-unit id="94192612217457160" datatype="html">
         <source>matching any of: </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">859</context>
+          <context context-type="linenumber">864</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4777086504104566868" datatype="html">
         <source>matching all of: </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">861</context>
+          <context context-type="linenumber">866</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3705814444030703471" datatype="html">
         <source>of transactions</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-goggles-graph/block-goggles-graph.component.ts</context>
-          <context context-type="linenumber">865</context>
+          <context context-type="linenumber">870</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3935190348395891735" datatype="html">
@@ -1403,21 +1479,21 @@
         <source>Block Health</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">81</context>
+          <context context-type="linenumber">84</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.bitcoin.graphs.block-health" datatype="html">
         <source>See Bitcoin Cash block health visualized over time. Block health is a measure of how many expected transactions were included in an actual mined block. Expected transactions are determined using BCH Explorer&apos;s re-implementation of BCHN&apos;s transaction selection algorithm.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">87</context>
         </context-group>
       </trans-unit>
       <trans-unit id="80065834848189518" datatype="html">
         <source>No data to display yet. Try again later.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">138</context>
+          <context context-type="linenumber">152</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/incoming-transactions-graph/incoming-transactions-graph.component.ts</context>
@@ -1432,7 +1508,7 @@
         <source>Health</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-health-graph/block-health-graph.component.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="919233352655625255" datatype="html">
@@ -1555,7 +1631,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">204,205</context>
+          <context context-type="linenumber">203,204</context>
         </context-group>
         <note priority="1" from="description">Transaction Size</note>
         <note priority="1" from="meaning">transaction.size</note>
@@ -1642,14 +1718,14 @@
         <source>Block Rewards</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-rewards-graph/block-rewards-graph.component.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4045684136967540279" datatype="html">
         <source>See Bitcoin Cash block rewards in BCH and USD visualized over time. Block rewards are the total funds miners earn from the block subsidy and fees.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-rewards-graph/block-rewards-graph.component.ts</context>
-          <context context-type="linenumber">82</context>
+          <context context-type="linenumber">85</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7621097312029689276" datatype="html">
@@ -1660,7 +1736,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/graphs/graphs.component.html</context>
@@ -1686,18 +1762,18 @@
         <source>See Bitcoin Cash block sizes (MB) visualized over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="block-sizes.block-size-label" datatype="html">
         <source>Block Size</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">235</context>
+          <context context-type="linenumber">240</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-sizes-graph/block-sizes-graph.component.ts</context>
-          <context context-type="linenumber">276</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5143204595795749226" datatype="html">
@@ -1708,7 +1784,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">85</context>
+          <context context-type="linenumber">88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/graphs/graphs.component.html</context>
@@ -1720,14 +1796,14 @@
         <source>See Bitcoin Cash block time variation over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">87</context>
+          <context context-type="linenumber">90</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2612543646528354459" datatype="html">
         <source>Error loading data.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">153</context>
+          <context context-type="linenumber">158</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block/block.component.html</context>
@@ -1746,40 +1822,40 @@
         <source>Block Time</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">249</context>
+          <context context-type="linenumber">254</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">362</context>
+          <context context-type="linenumber">367</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2800260241472448717" datatype="html">
         <source>Block time (SMA 144)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">255</context>
+          <context context-type="linenumber">260</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">397</context>
+          <context context-type="linenumber">402</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7800492512361030674" datatype="html">
         <source>Block time (Median)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">261</context>
+          <context context-type="linenumber">266</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">412</context>
+          <context context-type="linenumber">417</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6553907839051185757" datatype="html">
         <source>Target block time</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-times-graph/block-times-graph.component.ts</context>
-          <context context-type="linenumber">372</context>
+          <context context-type="linenumber">377</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5190281097971514213" datatype="html">
@@ -1790,7 +1866,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/graphs/graphs.component.html</context>
@@ -1816,7 +1892,7 @@
         <source>See the average number of transactions per Bitcoin Cash block over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-tx-counts-graph/block-tx-counts-graph.component.ts</context>
-          <context context-type="linenumber">79</context>
+          <context context-type="linenumber">82</context>
         </context-group>
       </trans-unit>
       <trans-unit id="block.component.browser-title" datatype="html">
@@ -1831,7 +1907,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block/block.component.ts</context>
-          <context context-type="linenumber">354</context>
+          <context context-type="linenumber">368</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6080998935194218567" datatype="html">
@@ -1851,7 +1927,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/graphs/graphs.component.html</context>
@@ -1863,67 +1939,67 @@
         <source>See the total UTXO throughput and BCH transaction volume per Bitcoin Cash block over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8687630448632946420" datatype="html">
         <source>Output Volume (BCH)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">232</context>
+          <context context-type="linenumber">237</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">259</context>
+          <context context-type="linenumber">264</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">315</context>
+          <context context-type="linenumber">320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6871549308937900431" datatype="html">
         <source>Input Volume (BCH)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">238</context>
+          <context context-type="linenumber">243</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">260</context>
+          <context context-type="linenumber">265</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">326</context>
+          <context context-type="linenumber">331</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4686430954741576816" datatype="html">
         <source>UTXO Inputs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">244</context>
+          <context context-type="linenumber">249</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">261</context>
+          <context context-type="linenumber">266</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">337</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3161675600359363856" datatype="html">
         <source>UTXO Outputs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">250</context>
+          <context context-type="linenumber">255</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">262</context>
+          <context context-type="linenumber">267</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block-volume-graph/block-volume-graph.component.ts</context>
-          <context context-type="linenumber">348</context>
+          <context context-type="linenumber">353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="420763834450076269" datatype="html">
@@ -1935,6 +2011,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block/block.component.html</context>
           <context context-type="linenumber">25,27</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">20,21</context>
         </context-group>
         <note priority="1" from="description">shared.block-title</note>
       </trans-unit>
@@ -2104,7 +2184,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/block/block.component.ts</context>
-          <context context-type="linenumber">358,360</context>
+          <context context-type="linenumber">372,374</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3338707587131638636" datatype="html">
@@ -2173,7 +2253,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">101,102</context>
+          <context context-type="linenumber">99,100</context>
         </context-group>
         <note priority="1" from="description">latest-blocks.health</note>
       </trans-unit>
@@ -2185,7 +2265,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">268,269</context>
+          <context context-type="linenumber">266,267</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.html</context>
@@ -2346,7 +2426,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">207,208</context>
         </context-group>
         <note priority="1" from="description">transaction.version</note>
       </trans-unit>
@@ -2463,7 +2543,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">180,184</context>
+          <context context-type="linenumber">179,183</context>
         </context-group>
         <note priority="1" from="description">Transaction Details</note>
         <note priority="1" from="meaning">transaction.details</note>
@@ -2529,11 +2609,11 @@
         <source>Blocks</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">18,20</context>
+          <context context-type="linenumber">18,21</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">45,47</context>
+          <context context-type="linenumber">43,45</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.html</context>
@@ -2557,7 +2637,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">8,10</context>
+          <context context-type="linenumber">8,11</context>
         </context-group>
         <note priority="1" from="description">master-page.blocks</note>
       </trans-unit>
@@ -2565,7 +2645,7 @@
         <source>Special Blocks</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">26,30</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/special-blocks/special-blocks.component.html</context>
@@ -2581,7 +2661,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">16,20</context>
+          <context context-type="linenumber">15,18</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/global-footer/global-footer.component.html</context>
@@ -2593,7 +2673,7 @@
         <source>Stale Blocks</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">34,38</context>
+          <context context-type="linenumber">32,36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/special-blocks/special-blocks.component.html</context>
@@ -2601,7 +2681,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">24,28</context>
+          <context context-type="linenumber">22,26</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/global-footer/global-footer.component.html</context>
@@ -2613,7 +2693,7 @@
         <source> Height </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">61,63</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/custom-dashboard/custom-dashboard.component.html</context>
@@ -2633,7 +2713,7 @@
         <source>Pool</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">70</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.html</context>
@@ -2653,7 +2733,7 @@
         <source> Pool </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">74,76</context>
         </context-group>
         <note priority="1" from="description">mining.pool-name</note>
       </trans-unit>
@@ -2661,7 +2741,7 @@
         <source> Timestamp </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">84,87</context>
+          <context context-type="linenumber">82,85</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.html</context>
@@ -2677,7 +2757,7 @@
         <source> Mined </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">92,94</context>
+          <context context-type="linenumber">90,92</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/custom-dashboard/custom-dashboard.component.html</context>
@@ -2693,7 +2773,7 @@
         <source> Health </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">103,105</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.html</context>
@@ -2705,7 +2785,7 @@
         <source>Reward</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">114,115</context>
+          <context context-type="linenumber">112,113</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.html</context>
@@ -2721,7 +2801,7 @@
         <source> Reward </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">118,120</context>
+          <context context-type="linenumber">116,118</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.html</context>
@@ -2745,7 +2825,7 @@
         <source> Fees </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">128,130</context>
+          <context context-type="linenumber">126,128</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.html</context>
@@ -2757,7 +2837,7 @@
         <source>TXs</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">140</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/custom-dashboard/custom-dashboard.component.html</context>
@@ -2781,7 +2861,7 @@
         <source> TXs </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">146,148</context>
+          <context context-type="linenumber">144,146</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/custom-dashboard/custom-dashboard.component.html</context>
@@ -2797,7 +2877,7 @@
         <source> Transactions </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">154,156</context>
+          <context context-type="linenumber">152,154</context>
         </context-group>
         <note priority="1" from="description">dashboard.txs</note>
       </trans-unit>
@@ -2805,7 +2885,7 @@
         <source> Size </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/blocks-list/blocks-list.component.html</context>
-          <context context-type="linenumber">162,164</context>
+          <context context-type="linenumber">160,162</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/custom-dashboard/custom-dashboard.component.html</context>
@@ -2930,7 +3010,7 @@
         <source>Copied!</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/clipboard/clipboard.component.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8894377483833272091" datatype="html">
@@ -3441,6 +3521,10 @@
           <context context-type="sourcefile">src/app/components/footer/footer.component.html</context>
           <context context-type="linenumber">25,28</context>
         </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">30,33</context>
+        </context-group>
         <note priority="1" from="description">Unconfirmed count</note>
         <note priority="1" from="meaning">dashboard.unconfirmed</note>
       </trans-unit>
@@ -3541,7 +3625,7 @@
         <source>Hashrate &amp; Difficulty</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">98</context>
+          <context context-type="linenumber">103</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.bitcoin.graphs.hashrate" datatype="html">
@@ -3550,18 +3634,18 @@
         )"/> network visualized over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">101,103</context>
+          <context context-type="linenumber">106,108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="79a9dc5b1caca3cbeb1733a19515edacc5fc7920" datatype="html">
         <source>Hashrate</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">375</context>
+          <context context-type="linenumber">382</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">475</context>
+          <context context-type="linenumber">482</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool/pool.component.ts</context>
@@ -3580,36 +3664,36 @@
         <source>Difficulty</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">386</context>
+          <context context-type="linenumber">393</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">487</context>
+          <context context-type="linenumber">494</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8105839921891777281" datatype="html">
         <source>Hashrate (MA)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">394</context>
+          <context context-type="linenumber">401</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrate-chart/hashrate-chart.component.ts</context>
-          <context context-type="linenumber">498</context>
+          <context context-type="linenumber">505</context>
         </context-group>
       </trans-unit>
       <trans-unit id="mining.pools-historical-dominance" datatype="html">
         <source>Pools Historical Dominance</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrates-chart-pools/hashrate-chart-pools.component.ts</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.descriptions.bitcoin.graphs.hashrate-pools" datatype="html">
         <source>See Bitcoin Cash mining pool dominance visualized over time: see how top mining pools&apos; share of total hashrate has fluctuated over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/hashrates-chart-pools/hashrate-chart-pools.component.ts</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2822320429885114692" datatype="html">
@@ -3781,14 +3865,14 @@
         <source>Mining Dashboard</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/mining-dashboard/mining-dashboard.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.mining.dashboard" datatype="html">
         <source>Get real-time Bitcoin Cash mining stats like hashrate, difficulty adjustment, block rewards, pool dominance, and more.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/mining-dashboard/mining-dashboard.component.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">43</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9112931942640498482" datatype="html">
@@ -3983,52 +4067,52 @@
         <source>Mining Pools</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.bitcoin.graphs.pool-ranking" datatype="html">
         <source>See the top Bitcoin Cash mining pools ranked by number of blocks mined, over your desired timeframe.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="312539377512157124" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="i"/> blocks</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">212</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
           <context context-type="linenumber">217</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">260</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">267</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3666195172774554282" datatype="html">
-        <source>Other (<x id="PH" equiv-text="percentage"/>)</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">234</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
-          <context context-type="linenumber">254</context>
+          <context context-type="linenumber">222</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
           <context context-type="linenumber">265</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
+          <context context-type="linenumber">272</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3666195172774554282" datatype="html">
+        <source>Other (<x id="PH" equiv-text="percentage"/>)</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
+          <context context-type="linenumber">239</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
+          <context context-type="linenumber">259</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/pool-ranking/pool-ranking.component.ts</context>
+          <context context-type="linenumber">270</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/treasuries/treasuries-pie/treasuries-pie.component.ts</context>
-          <context context-type="linenumber">210</context>
+          <context context-type="linenumber">208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5182043391401885822" datatype="html">
@@ -4094,23 +4178,23 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">538,539</context>
+          <context context-type="linenumber">583,584</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">974,975</context>
+          <context context-type="linenumber">955,956</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1016,1017</context>
+          <context context-type="linenumber">997,998</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1077,1078</context>
+          <context context-type="linenumber">1055,1056</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1156,1157</context>
+          <context context-type="linenumber">1134,1135</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet.component.html</context>
@@ -4431,7 +4515,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/price-chart/price-chart.component.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">92</context>
         </context-group>
         <note priority="1" from="description">price-chart.title</note>
       </trans-unit>
@@ -4461,7 +4545,7 @@
         <source>See the Bitcoin Cash price in USD visualized over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/price-chart/price-chart.component.ts</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="linenumber">94</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7346516107220024843" datatype="html">
@@ -4489,7 +4573,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">240,242</context>
+          <context context-type="linenumber">239,241</context>
         </context-group>
         <note priority="1" from="description">transaction.hex</note>
       </trans-unit>
@@ -4570,7 +4654,7 @@
         <source>Broadcast Transaction</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/push-transaction/push-transaction.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8631617549415105973" datatype="html">
@@ -4579,7 +4663,7 @@
       )"/> network using the transaction&apos;s hash.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/push-transaction/push-transaction.component.ts</context>
-          <context context-type="linenumber">67,69</context>
+          <context context-type="linenumber">72,74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7981454540995527470" datatype="html">
@@ -4742,6 +4826,41 @@
         </context-group>
         <note priority="1" from="description">sat/tx</note>
         <note priority="1" from="meaning">shared.sat-tx</note>
+      </trans-unit>
+      <trans-unit id="3676850495488145564" datatype="html">
+        <source>Offset</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/script-bytes/script-bytes.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4769484304409254296" datatype="html">
+        <source>Hex</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/script-bytes/script-bytes.component.html</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6575164270960732036" datatype="html">
+        <source> Previous </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/script-bytes/script-bytes.component.html</context>
+          <context context-type="linenumber">54,55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3971100408152984961" datatype="html">
+        <source> Next </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/script-bytes/script-bytes.component.html</context>
+          <context context-type="linenumber">64,65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4243937156717004399" datatype="html">
+        <source>Script bytes unavailable</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/script-bytes/script-bytes.component.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="963664380975841348" datatype="html">
         <source>Explore the full Bitcoin Cash ecosystem</source>
@@ -4938,7 +5057,7 @@
         <source>Recent Stale Chain Tips</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">34,35</context>
+          <context context-type="linenumber">32,33</context>
         </context-group>
         <note priority="1" from="description">page.recent-stale-chain-tips</note>
       </trans-unit>
@@ -4946,7 +5065,7 @@
         <source>beta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">35,36</context>
+          <context context-type="linenumber">33,34</context>
         </context-group>
         <note priority="1" from="description">beta</note>
       </trans-unit>
@@ -4954,7 +5073,7 @@
         <source> Recent chain tips are temporarily unavailable. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">52,55</context>
+          <context context-type="linenumber">50,53</context>
         </context-group>
         <note priority="1" from="description">chain-tips.recent-unavailable</note>
       </trans-unit>
@@ -4962,7 +5081,7 @@
         <source> This node hasn&apos;t seen any stale blocks yet! </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">58,62</context>
+          <context context-type="linenumber">56,60</context>
         </context-group>
         <note priority="1" from="description">chain-tips.no-stale-blocks-yet</note>
       </trans-unit>
@@ -4970,7 +5089,7 @@
         <source>Indexed Stale Block History</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">62,63</context>
+          <context context-type="linenumber">60,61</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history</note>
       </trans-unit>
@@ -4978,7 +5097,7 @@
         <source> Previously indexed stale blocks, compared with the current canonical block at each height. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">64,68</context>
+          <context context-type="linenumber">62,66</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-description</note>
       </trans-unit>
@@ -4986,7 +5105,7 @@
         <source> Loading stale block history… </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">90,92</context>
+          <context context-type="linenumber">88,90</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-loading</note>
       </trans-unit>
@@ -4994,7 +5113,7 @@
         <source> Stale block history is unavailable for this network. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">97,99</context>
+          <context context-type="linenumber">95,97</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-unavailable</note>
       </trans-unit>
@@ -5002,7 +5121,7 @@
         <source> Unable to load stale block history. Please try again. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">100,103</context>
+          <context context-type="linenumber">98,101</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-failed</note>
       </trans-unit>
@@ -5010,7 +5129,7 @@
         <source> No indexed stale blocks have been recorded for this network. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">114,117</context>
+          <context context-type="linenumber">112,115</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-empty</note>
       </trans-unit>
@@ -5018,7 +5137,7 @@
         <source> Load older stale blocks </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">122,125</context>
+          <context context-type="linenumber">120,123</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-more</note>
       </trans-unit>
@@ -5026,7 +5145,7 @@
         <source> All indexed stale blocks have been loaded. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">133,137</context>
+          <context context-type="linenumber">131,135</context>
         </context-group>
         <note priority="1" from="description">chain-tips.history-end</note>
       </trans-unit>
@@ -5034,7 +5153,7 @@
         <source>Headers Only</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">159,161</context>
+          <context context-type="linenumber">157,159</context>
         </context-group>
         <note priority="1" from="description">chain-tips.headers-only</note>
       </trans-unit>
@@ -5042,7 +5161,7 @@
         <source>Valid Headers</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">165,167</context>
+          <context context-type="linenumber">163,165</context>
         </context-group>
         <note priority="1" from="description">chain-tips.valid-headers</note>
       </trans-unit>
@@ -5050,7 +5169,7 @@
         <source>Valid Fork</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">171,173</context>
+          <context context-type="linenumber">169,171</context>
         </context-group>
         <note priority="1" from="description">chain-tips.valid-fork</note>
       </trans-unit>
@@ -5058,7 +5177,7 @@
         <source>Invalid</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">177,179</context>
+          <context context-type="linenumber">175,177</context>
         </context-group>
         <note priority="1" from="description">chain-tips.invalid</note>
       </trans-unit>
@@ -5066,7 +5185,7 @@
         <source>Depth <x id="INTERPOLATION" equiv-text="{{ chainTip.branchlen + 1 }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">182,183</context>
+          <context context-type="linenumber">180,181</context>
         </context-group>
         <note priority="1" from="description">chain-tips.depth</note>
       </trans-unit>
@@ -5074,7 +5193,7 @@
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;badge bg-secondary&quot;&gt;"/>Stale<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">190,191</context>
+          <context context-type="linenumber">188,189</context>
         </context-group>
         <note priority="1" from="description">chain-tips.stale-block</note>
       </trans-unit>
@@ -5082,7 +5201,7 @@
         <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span class=&quot;badge bg-success&quot;&gt;"/>Winning<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">319,320</context>
+          <context context-type="linenumber">317,318</context>
         </context-group>
         <note priority="1" from="description">chain-tips.winning-block</note>
       </trans-unit>
@@ -5090,9 +5209,50 @@
         <source> Canonical block unavailable </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
-          <context context-type="linenumber">447,449</context>
+          <context context-type="linenumber">445,447</context>
         </context-group>
         <note priority="1" from="description">chain-tips.canonical-unavailable</note>
+      </trans-unit>
+      <trans-unit id="7732516195679716231" datatype="html">
+        <source> Shared transactions </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
+          <context context-type="linenumber">456,457</context>
+        </context-group>
+        <note priority="1" from="description">chain-tips.shared-transactions</note>
+      </trans-unit>
+      <trans-unit id="6606722271887401131" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ overlap.shared | number }}"/> shared · <x id="INTERPOLATION_1" equiv-text="{{ overlap.staleOnly | number }}"/> stale only · <x id="INTERPOLATION_2" equiv-text="{{ overlap.winningOnly | number }}"/> winning only </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
+          <context context-type="linenumber">478,481</context>
+        </context-group>
+        <note priority="1" from="description">chain-tips.shared-count</note>
+      </trans-unit>
+      <trans-unit id="7955341126726907134" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ overlap.sharedRatio | percent: &quot;1.1-1&quot; }}"/> of non-coinbase transactions are shared</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
+          <context context-type="linenumber">485,486</context>
+        </context-group>
+        <note priority="1" from="description">chain-tips.shared-percent</note>
+      </trans-unit>
+      <trans-unit id="2450094496710155006" datatype="html">
+        <source>Resolved by</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
+          <context context-type="linenumber">492,493</context>
+        </context-group>
+        <note priority="1" from="description">chain-tips.resolved-by</note>
+      </trans-unit>
+      <trans-unit id="7767526813963060790" datatype="html">
+        <source> Block timestamp difference: <x id="INTERPOLATION" equiv-text="{{ delta &gt; 0 ? &quot;+&quot; : &quot;&quot;
+                      }}"/><x id="INTERPOLATION_1" equiv-text="{{ delta | number }}"/> s </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/stale-list/stale-list.component.html</context>
+          <context context-type="linenumber">510,512</context>
+        </context-group>
+        <note priority="1" from="description">chain-tips.timestamp-delta</note>
       </trans-unit>
       <trans-unit id="page.stale-chain-tips" datatype="html">
         <source>Stale Chain Tips</source>
@@ -5264,7 +5424,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">233,234</context>
+          <context context-type="linenumber">263,264</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/tx-bowtie-graph-tooltip/tx-bowtie-graph-tooltip.component.html</context>
@@ -5380,22 +5540,22 @@
         <source>Transaction: <x id="INTERPOLATION" equiv-text="this.txId"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction-preview.component.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">67</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.ts</context>
-          <context context-type="linenumber">502</context>
+          <context context-type="linenumber">510</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3381079415067175393" datatype="html">
         <source>Get real-time status, addresses, fees, script info, and more for Bitcoin Cash<x id="PH" equiv-text="seoDescription"/> transaction with txid <x id="PH_1" equiv-text="this.txId"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction-preview.component.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">73</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.ts</context>
-          <context context-type="linenumber">508</context>
+          <context context-type="linenumber">516</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1250839334786630849" datatype="html">
@@ -5506,7 +5666,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">266,270</context>
+          <context context-type="linenumber">265,269</context>
         </context-group>
         <note priority="1" from="description">Transaction flow</note>
         <note priority="1" from="meaning">transaction.flow</note>
@@ -5519,7 +5679,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">106,109</context>
+          <context context-type="linenumber">105,108</context>
         </context-group>
         <note priority="1" from="description">hide-diagram</note>
       </trans-unit>
@@ -5531,15 +5691,15 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">134,135</context>
+          <context context-type="linenumber">133,134</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">541,542</context>
+          <context context-type="linenumber">586,587</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1159,1160</context>
+          <context context-type="linenumber">1137,1138</context>
         </context-group>
         <note priority="1" from="description">show-more</note>
       </trans-unit>
@@ -5551,19 +5711,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">141,142</context>
+          <context context-type="linenumber">140,141</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">979,980</context>
+          <context context-type="linenumber">960,961</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1021,1022</context>
+          <context context-type="linenumber">1002,1003</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1086,1087</context>
+          <context context-type="linenumber">1064,1065</context>
         </context-group>
         <note priority="1" from="description">show-less</note>
       </trans-unit>
@@ -5575,11 +5735,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">160,165</context>
+          <context context-type="linenumber">159,164</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">302,307</context>
+          <context context-type="linenumber">301,306</context>
         </context-group>
         <note priority="1" from="description">Transaction inputs and outputs</note>
         <note priority="1" from="meaning">transaction.inputs-and-outputs</note>
@@ -5592,7 +5752,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">172,173</context>
+          <context context-type="linenumber">171,172</context>
         </context-group>
         <note priority="1" from="description">show-diagram</note>
       </trans-unit>
@@ -5604,11 +5764,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">196,199</context>
+          <context context-type="linenumber">195,198</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">332,336</context>
+          <context context-type="linenumber">331,335</context>
         </context-group>
         <note priority="1" from="description">Transaction Details</note>
         <note priority="1" from="meaning">transaction.details</note>
@@ -5621,7 +5781,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">218,219</context>
+          <context context-type="linenumber">217,218</context>
         </context-group>
         <note priority="1" from="description">transaction.locktime</note>
       </trans-unit>
@@ -5633,7 +5793,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">224,226</context>
+          <context context-type="linenumber">223,225</context>
         </context-group>
         <note priority="1" from="description">Transaction Sigops</note>
         <note priority="1" from="meaning">transaction.sigops</note>
@@ -5642,14 +5802,14 @@
         <source>Preview Transaction</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction-raw.component.ts</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="meta.description.preview-tx" datatype="html">
         <source>Preview a transaction to the Bitcoin<x id="PH" equiv-text="seoDescriptionNetwork(this.stateService.network)"/> network using the transaction&apos;s raw hex data.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction-raw.component.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">108</context>
         </context-group>
       </trans-unit>
       <trans-unit id="841897176602849537" datatype="html">
@@ -5667,7 +5827,7 @@
           &gt;"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">40,56</context>
+          <context context-type="linenumber">40,55</context>
         </context-group>
         <note priority="1" from="description">Duplicate transaction notice</note>
         <note priority="1" from="meaning">transaction.duplicate.notice</note>
@@ -5676,7 +5836,7 @@
         <source>Read more</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">64,70</context>
+          <context context-type="linenumber">63,69</context>
         </context-group>
         <note priority="1" from="description">Duplicate transaction read more</note>
         <note priority="1" from="meaning">transaction.duplicate.read-more</note>
@@ -5685,7 +5845,7 @@
         <source> Flow </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">96,100</context>
+          <context context-type="linenumber">95,99</context>
         </context-group>
         <note priority="1" from="description">Transaction flow</note>
         <note priority="1" from="meaning">transaction.flow</note>
@@ -5694,7 +5854,7 @@
         <source> Transaction not found. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">380,382</context>
+          <context context-type="linenumber">379,381</context>
         </context-group>
         <note priority="1" from="description">transaction.error.transaction-not-found</note>
       </trans-unit>
@@ -5702,7 +5862,7 @@
         <source> Waiting for it to appear in the mempool... </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">383,385</context>
+          <context context-type="linenumber">382,384</context>
         </context-group>
         <note priority="1" from="description">transaction.error.waiting-for-it-to-appear</note>
       </trans-unit>
@@ -5710,15 +5870,32 @@
         <source>Error loading transaction data.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transaction/transaction.component.html</context>
-          <context context-type="linenumber">391,394</context>
+          <context context-type="linenumber">390,393</context>
         </context-group>
         <note priority="1" from="description">transaction.error.loading-transaction-data</note>
+      </trans-unit>
+      <trans-unit id="1264532133513496691" datatype="html">
+        <source>Confirmed</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">26,29</context>
+        </context-group>
+        <note priority="1" from="description">Transaction confirmed state</note>
+        <note priority="1" from="meaning">transaction.confirmed</note>
+      </trans-unit>
+      <trans-unit id="6654109799870090029" datatype="html">
+        <source>Partial activity</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">38,41</context>
+        </context-group>
+        <note priority="1" from="description">address.blocks.partial</note>
       </trans-unit>
       <trans-unit id="8290151608825555274" datatype="html">
         <source>Warning! This transaction involves deceptively similar addresses. It may be an address poisoning attack.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">44,47</context>
+          <context context-type="linenumber">74,77</context>
         </context-group>
         <note priority="1" from="description">transaction.poison.warning</note>
       </trans-unit>
@@ -5726,15 +5903,26 @@
         <source>(Newly Generated Coins)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">236,238</context>
+          <context context-type="linenumber">266,268</context>
         </context-group>
         <note priority="1" from="description">transactions-list.newly-generated-coins</note>
+      </trans-unit>
+      <trans-unit id="5478253318523744168" datatype="html">
+        <source>View script bytes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">272,273</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">736,737</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="8244978122807060043" datatype="html">
         <source> ScriptSig (ASM) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">379,380</context>
+          <context context-type="linenumber">424,425</context>
         </context-group>
         <note priority="1" from="description">ScriptSig (ASM)</note>
         <note priority="1" from="meaning">transactions-list.scriptsig.asm</note>
@@ -5743,7 +5931,7 @@
         <source> ScriptSig (HEX) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">405,406</context>
+          <context context-type="linenumber">450,451</context>
         </context-group>
         <note priority="1" from="description">ScriptSig (HEX)</note>
         <note priority="1" from="meaning">transactions-list.scriptsig.hex</note>
@@ -5752,7 +5940,7 @@
         <source> P2SH redeem script </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">440,441</context>
+          <context context-type="linenumber">485,486</context>
         </context-group>
         <note priority="1" from="description">transactions-list.p2sh-redeem-script</note>
       </trans-unit>
@@ -5760,7 +5948,7 @@
         <source>nSequence</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">449,450</context>
+          <context context-type="linenumber">494,495</context>
         </context-group>
         <note priority="1" from="description">transactions-list.nsequence</note>
       </trans-unit>
@@ -5768,7 +5956,7 @@
         <source> Previous output script </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">457,458</context>
+          <context context-type="linenumber">502,503</context>
         </context-group>
         <note priority="1" from="description">transactions-list.previous-output-script</note>
       </trans-unit>
@@ -5776,7 +5964,7 @@
         <source> Previous output type </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">467,468</context>
+          <context context-type="linenumber">512,513</context>
         </context-group>
         <note priority="1" from="description">transactions-list.previous-output-type</note>
       </trans-unit>
@@ -5784,11 +5972,11 @@
         <source> CashToken Category </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">476,477</context>
+          <context context-type="linenumber">521,522</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1102,1103</context>
+          <context context-type="linenumber">1080,1081</context>
         </context-group>
         <note priority="1" from="description">transactions-list.cash-token-category</note>
       </trans-unit>
@@ -5796,11 +5984,11 @@
         <source> CashToken Amount </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">484,485</context>
+          <context context-type="linenumber">529,530</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1110,1111</context>
+          <context context-type="linenumber">1088,1089</context>
         </context-group>
         <note priority="1" from="description">transactions-list.cash-token-amount</note>
       </trans-unit>
@@ -5808,11 +5996,11 @@
         <source> NFT Capability </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">494,495</context>
+          <context context-type="linenumber">539,540</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1120,1121</context>
+          <context context-type="linenumber">1098,1099</context>
         </context-group>
         <note priority="1" from="description">transactions-list.cash-token-nft-capability</note>
       </trans-unit>
@@ -5820,11 +6008,11 @@
         <source> NFT Commitment </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">504,505</context>
+          <context context-type="linenumber">549,550</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1130,1131</context>
+          <context context-type="linenumber">1108,1109</context>
         </context-group>
         <note priority="1" from="description">transactions-list.cash-token-nft-commitment</note>
       </trans-unit>
@@ -5832,7 +6020,7 @@
         <source> ScriptPubKey (ASM) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">949,951</context>
+          <context context-type="linenumber">930,932</context>
         </context-group>
         <note priority="1" from="description">ScriptPubKey
                               (ASM)</note>
@@ -5842,17 +6030,24 @@
         <source> ScriptPubKey (HEX) </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">992,994</context>
+          <context context-type="linenumber">973,975</context>
         </context-group>
         <note priority="1" from="description">ScriptPubKey
                               (HEX)</note>
         <note priority="1" from="meaning">transactions-list.scriptpubkey.hex</note>
       </trans-unit>
+      <trans-unit id="1088180680293532941" datatype="html">
+        <source>OP_RETURN text</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
+          <context context-type="linenumber">1009,1010</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7840301863034787689" datatype="html">
         <source> Type </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1094,1095</context>
+          <context context-type="linenumber">1072,1073</context>
         </context-group>
         <note priority="1" from="description">transactions-list.vout.scriptpubkey-type</note>
       </trans-unit>
@@ -5860,7 +6055,7 @@
         <source> Show more inputs to reveal fee data </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1214,1217</context>
+          <context context-type="linenumber">1192,1195</context>
         </context-group>
         <note priority="1" from="description">transactions-list.load-to-reveal-fee-info</note>
       </trans-unit>
@@ -5868,9 +6063,16 @@
         <source><x id="INTERPOLATION" equiv-text="{{ x }}"/> remaining</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.html</context>
-          <context context-type="linenumber">1269,1272</context>
+          <context context-type="linenumber">1247,1250</context>
         </context-group>
         <note priority="1" from="description">x-remaining</note>
+      </trans-unit>
+      <trans-unit id="8354869550441998284" datatype="html">
+        <source>View bytes</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/transactions-list/transactions-list.component.ts</context>
+          <context context-type="linenumber">113</context>
+        </context-group>
       </trans-unit>
       <trans-unit id="6903945166576780156" datatype="html">
         <source> Bitcoin Cash Supply
@@ -6145,18 +6347,18 @@
         <source>UTXO Count</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2014501481765374056" datatype="html">
         <source>See the total number of unspent transaction outputs (UTXOs) on the Bitcoin Cash network over time.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/utxo-size-graph/utxo-size-graph.component.ts</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">80</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2666638972429865742" datatype="html">
@@ -6317,11 +6519,11 @@
         <source>Wallet: <x id="INTERPOLATION" equiv-text="walletName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet-preview.component.ts</context>
-          <context context-type="linenumber">177</context>
+          <context context-type="linenumber">182</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet.component.ts</context>
-          <context context-type="linenumber">86</context>
+          <context context-type="linenumber">91</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1358478559966633776" datatype="html">
@@ -6330,11 +6532,11 @@
           )"/> wallet <x id="INTERPOLATION" equiv-text="walletName"/>.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet-preview.component.ts</context>
-          <context context-type="linenumber">180,182</context>
+          <context context-type="linenumber">185,187</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/wallet/wallet.component.ts</context>
-          <context context-type="linenumber">89,91</context>
+          <context context-type="linenumber">94,96</context>
         </context-group>
       </trans-unit>
       <trans-unit id="974815456941800688" datatype="html">
@@ -6506,11 +6708,11 @@
         <source>Unknown</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/api.service.ts</context>
-          <context context-type="linenumber">330</context>
+          <context context-type="linenumber">331</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/api.service.ts</context>
-          <context context-type="linenumber">346</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="date-base.immediately" datatype="html">

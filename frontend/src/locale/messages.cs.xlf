@@ -25,6 +25,10 @@
                 <source xml:space="preserve">Difficulty</source>
                 <target xml:space="preserve">Difficulty</target>
             </trans-unit>
+            <trans-unit id="1088180680293532941">
+                <source xml:space="preserve">OP_RETURN text</source>
+                <target xml:space="preserve">Text OP_RETURN</target>
+            </trans-unit>
             <trans-unit id="1093088634249507965">
                 <source xml:space="preserve">Loading pending transaction count</source>
                 <target xml:space="preserve">Loading pending transaction count</target>
@@ -68,6 +72,10 @@
             <trans-unit id="1257024413147889019">
                 <source xml:space="preserve">Balance (USD)</source>
                 <target xml:space="preserve">Zůstatek (USD)</target>
+            </trans-unit>
+            <trans-unit id="1264532133513496691">
+                <source xml:space="preserve">Confirmed</source>
+                <target xml:space="preserve">Potvrzeno</target>
             </trans-unit>
             <trans-unit id="1358478559966633776">
                 <source xml:space="preserve">See mempool transactions, confirmed transactions, balance, and more for Bitcoin Cash<x equiv-text="seoDescriptionNetwork(             this.stateService.network           )" id="PH"/> wallet <x equiv-text="walletName" id="INTERPOLATION"/>.</source>
@@ -265,6 +273,10 @@
                 <source xml:space="preserve">Difficulty Adjustment Deviation</source>
                 <target xml:space="preserve">Difficulty Adjustment Deviation</target>
             </trans-unit>
+            <trans-unit id="2112113318218386121">
+                <source xml:space="preserve"> Activity by block </source>
+                <target xml:space="preserve"> Aktivita podle bloků </target>
+            </trans-unit>
             <trans-unit id="2137482833477653579">
                 <source xml:space="preserve">Indexing network hashrate</source>
                 <target xml:space="preserve">Indexování hashrate v síti</target>
@@ -380,6 +392,10 @@
             <trans-unit id="2436785490931696482">
                 <source xml:space="preserve"> Previous output type </source>
                 <target xml:space="preserve"> Předchozí typ výstupu </target>
+            </trans-unit>
+            <trans-unit id="2450094496710155006">
+                <source xml:space="preserve">Resolved by</source>
+                <target xml:space="preserve">Rozhodl</target>
             </trans-unit>
             <trans-unit id="2451851156281438935">
                 <source xml:space="preserve"> Reward </source>
@@ -677,6 +693,10 @@
                 <source xml:space="preserve"> USD Value </source>
                 <target xml:space="preserve"> Hodnota v USD </target>
             </trans-unit>
+            <trans-unit id="3359437854714431867">
+                <source xml:space="preserve">Pending · <x equiv-text="{{ pendingActivity | number }}" id="INTERPOLATION"/></source>
+                <target xml:space="preserve">Čeká na potvrzení · <x equiv-text="{{ pendingActivity | number }}" id="INTERPOLATION"/></target>
+            </trans-unit>
             <trans-unit id="337042823378782227">
                 <source xml:space="preserve">Explorer Goggles</source>
                 <target xml:space="preserve">Explorer Goggles</target>
@@ -777,6 +797,10 @@
                 <source xml:space="preserve">Seen in Mempool</source>
                 <target xml:space="preserve">Viděno v Mempoolu</target>
             </trans-unit>
+            <trans-unit id="3676850495488145564">
+                <source xml:space="preserve">Offset</source>
+                <target xml:space="preserve">Posun</target>
+            </trans-unit>
             <trans-unit id="3687375115991989307">
                 <source xml:space="preserve">Avg Block Fees</source>
                 <target xml:space="preserve">Avg Block Fees</target>
@@ -858,6 +882,14 @@
                 <source xml:space="preserve">The transaction snapshot changed or expired. Reload the list to continue.</source>
                 <target xml:space="preserve">The transaction snapshot changed or expired. Reload the list to continue.</target>
             </trans-unit>
+            <trans-unit id="3970460302178987585">
+                <source xml:space="preserve">Net change</source>
+                <target xml:space="preserve">Čistá změna</target>
+            </trans-unit>
+            <trans-unit id="3971100408152984961">
+                <source xml:space="preserve"> Next </source>
+                <target xml:space="preserve"> Další </target>
+            </trans-unit>
             <trans-unit id="3973931101896534797">
                 <source xml:space="preserve">Date</source>
                 <target xml:space="preserve">Datum</target>
@@ -925,6 +957,10 @@
             <trans-unit id="4233811188017847729">
                 <source xml:space="preserve">All miners</source>
                 <target xml:space="preserve">Všichni těžaři</target>
+            </trans-unit>
+            <trans-unit id="4243937156717004399">
+                <source xml:space="preserve">Script bytes unavailable</source>
+                <target xml:space="preserve">Bajty skriptu nejsou dostupné</target>
             </trans-unit>
             <trans-unit id="424868973735369535">
                 <source xml:space="preserve"><x equiv-text="{{ i }}" id="INTERPOLATION"/> transactions</source>
@@ -1106,6 +1142,10 @@
             <trans-unit id="476870518410763600">
                 <source xml:space="preserve">(Newly Generated Coins)</source>
                 <target xml:space="preserve">(Nově vytvořené mince)</target>
+            </trans-unit>
+            <trans-unit id="4769484304409254296">
+                <source xml:space="preserve">Hex</source>
+                <target xml:space="preserve">Hex</target>
             </trans-unit>
             <trans-unit id="4777086504104566868">
                 <source xml:space="preserve">matching all of: </source>
@@ -1306,6 +1346,10 @@
             <trans-unit id="5478121364779850827">
                 <source xml:space="preserve"> Reset </source>
                 <target xml:space="preserve"> Reset </target>
+            </trans-unit>
+            <trans-unit id="5478253318523744168">
+                <source xml:space="preserve">View script bytes</source>
+                <target xml:space="preserve">Zobrazit bajty skriptu</target>
             </trans-unit>
             <trans-unit id="5481284030283031915">
                 <source xml:space="preserve">Website</source>
@@ -1551,6 +1595,10 @@
                 <source xml:space="preserve">Block Size Limit (ABLA)</source>
                 <target xml:space="preserve">Block Size Limit (ABLA)</target>
             </trans-unit>
+            <trans-unit id="6529987031015938488">
+                <source xml:space="preserve"> Activity from loaded transactions </source>
+                <target xml:space="preserve"> Aktivita z načtených transakcí </target>
+            </trans-unit>
             <trans-unit id="6544807137197034459">
                 <source xml:space="preserve"> Preview </source>
                 <target xml:space="preserve"> Náhled </target>
@@ -1575,6 +1623,10 @@
                 <source xml:space="preserve"> P2SH redeem script </source>
                 <target xml:space="preserve"> P2SH redeem skript </target>
             </trans-unit>
+            <trans-unit id="6575164270960732036">
+                <source xml:space="preserve"> Previous </source>
+                <target xml:space="preserve"> Předchozí </target>
+            </trans-unit>
             <trans-unit id="6578665864950966471">
                 <source xml:space="preserve">Clock (Mined)</source>
                 <target xml:space="preserve">Clock (Mined)</target>
@@ -1586,6 +1638,10 @@
             <trans-unit id="6599163504112505785">
                 <source xml:space="preserve">Comma-separated list of raw transactions</source>
                 <target xml:space="preserve">Seznam surových transakcí oddělených čárkou</target>
+            </trans-unit>
+            <trans-unit id="6606722271887401131">
+                <source xml:space="preserve"> <x equiv-text="{{ overlap.shared | number }}" id="INTERPOLATION"/> shared · <x equiv-text="{{ overlap.staleOnly | number }}" id="INTERPOLATION_1"/> stale only · <x equiv-text="{{ overlap.winningOnly | number }}" id="INTERPOLATION_2"/> winning only </source>
+                <target xml:space="preserve"> <x equiv-text="{{ overlap.shared | number }}" id="INTERPOLATION"/> společných · <x equiv-text="{{ overlap.staleOnly | number }}" id="INTERPOLATION_1"/> pouze ve vyřazeném bloku · <x equiv-text="{{ overlap.winningOnly | number }}" id="INTERPOLATION_2"/> pouze ve vítězném bloku </target>
             </trans-unit>
             <trans-unit id="6619869754055745168">
                 <source xml:space="preserve">Match</source>
@@ -1614,6 +1670,10 @@
             <trans-unit id="665219418211496660">
                 <source xml:space="preserve">Rank</source>
                 <target xml:space="preserve">Pořadí</target>
+            </trans-unit>
+            <trans-unit id="6654109799870090029">
+                <source xml:space="preserve">Partial activity</source>
+                <target xml:space="preserve">Částečná aktivita</target>
             </trans-unit>
             <trans-unit id="6665645515949928612">
                 <source xml:space="preserve"> ScriptPubKey (HEX) </source>
@@ -1729,6 +1789,10 @@
                 <source xml:space="preserve"> Request Testnet4 Coins </source>
                 <target xml:space="preserve"> Žádost o Testnet4 mince </target>
             </trans-unit>
+            <trans-unit id="7046733450420625433">
+                <source xml:space="preserve">Hide blocks</source>
+                <target xml:space="preserve">Skrýt bloky</target>
+            </trans-unit>
             <trans-unit id="7067128377657180850">
                 <source xml:space="preserve">select filter categories to highlight matching transactions</source>
                 <target xml:space="preserve">vyberte kategorie filtrů pro zvýraznění odpovídajících transakcí</target>
@@ -1809,6 +1873,10 @@
                 <source xml:space="preserve">difficulty</source>
                 <target xml:space="preserve">obtížnost</target>
             </trans-unit>
+            <trans-unit id="7481183920179363714">
+                <source xml:space="preserve">Sent</source>
+                <target xml:space="preserve">Odesláno</target>
+            </trans-unit>
             <trans-unit id="7544553937505690917">
                 <source xml:space="preserve"> Error decoding transaction, reason: <x equiv-text="{{ error }}" id="INTERPOLATION"/> </source>
                 <target xml:space="preserve"> Chyba při dekódování transakce, důvod: <x equiv-text="{{ error }}" id="INTERPOLATION"/> </target>
@@ -1863,6 +1931,10 @@
                 <source xml:space="preserve">This transaction contains CashToken(s)</source>
                 <target xml:space="preserve">This transaction contains CashToken(s)</target>
             </trans-unit>
+            <trans-unit id="766719578944158491">
+                <source xml:space="preserve">Show blocks</source>
+                <target xml:space="preserve">Zobrazit bloky</target>
+            </trans-unit>
             <trans-unit id="7678089998784409314">
                 <source xml:space="preserve">Address</source>
                 <target xml:space="preserve">Address</target>
@@ -1875,9 +1947,17 @@
                 <source xml:space="preserve">How many unique pools found at least one block over the past week.</source>
                 <target xml:space="preserve">Kolik unikátních poolů našlo za poslední týden alespoň jeden blok.</target>
             </trans-unit>
+            <trans-unit id="7732516195679716231">
+                <source xml:space="preserve"> Shared transactions </source>
+                <target xml:space="preserve"> Společné transakce </target>
+            </trans-unit>
             <trans-unit id="7745628778646339380">
                 <source xml:space="preserve"> Stale </source>
                 <target xml:space="preserve"> Prošlý </target>
+            </trans-unit>
+            <trans-unit id="7767526813963060790">
+                <source xml:space="preserve"> Block timestamp difference: <x equiv-text="{{ delta &gt; 0 ? &quot;+&quot; : &quot;&quot;                       }}" id="INTERPOLATION"/><x equiv-text="{{ delta | number }}" id="INTERPOLATION_1"/> s </source>
+                <target xml:space="preserve"> Rozdíl časových razítek bloků: <x equiv-text="{{ delta &gt; 0 ? &quot;+&quot; : &quot;&quot;                       }}" id="INTERPOLATION"/><x equiv-text="{{ delta | number }}" id="INTERPOLATION_1"/> s </target>
             </trans-unit>
             <trans-unit id="7800492512361030674">
                 <source xml:space="preserve">Block time (Median)</source>
@@ -1942,6 +2022,10 @@
             <trans-unit id="7944704425911956229">
                 <source xml:space="preserve"> Avg Block Fee (24h) </source>
                 <target xml:space="preserve"> Průměr poplatku za blok (24 hodin) </target>
+            </trans-unit>
+            <trans-unit id="7955341126726907134">
+                <source xml:space="preserve"><x equiv-text="{{ overlap.sharedRatio | percent: &quot;1.1-1&quot; }}" id="INTERPOLATION"/> of non-coinbase transactions are shared</source>
+                <target xml:space="preserve"><x equiv-text="{{ overlap.sharedRatio | percent: &quot;1.1-1&quot; }}" id="INTERPOLATION"/> transakcí mimo coinbase je v obou blocích</target>
             </trans-unit>
             <trans-unit id="7981396798858761045">
                 <source xml:space="preserve">*On average between blocks <x equiv-text="startHeight" id="PH"/> - <x equiv-text="startHeight + bucketSize - 1" id="PH_1"/></source>
@@ -2087,6 +2171,10 @@
                 <source xml:space="preserve">in the same block</source>
                 <target xml:space="preserve">Ve stejném bloku</target>
             </trans-unit>
+            <trans-unit id="8354869550441998284">
+                <source xml:space="preserve">View bytes</source>
+                <target xml:space="preserve">Zobrazit bajty</target>
+            </trans-unit>
             <trans-unit id="8371399036834958761">
                 <source xml:space="preserve"><x equiv-text="{{ (transactions?.length | number) || &quot;?&quot; }}" id="INTERPOLATION"/> of <x equiv-text="{{ mempoolStats.tx_count + chainStats.tx_count | number }}" id="INTERPOLATION_1"/> transaction</source>
                 <target xml:space="preserve"><x equiv-text="{{ (transactions?.length | number) || &quot;?&quot; }}" id="INTERPOLATION"/> of <x equiv-text="{{ mempoolStats.tx_count + chainStats.tx_count | number }}" id="INTERPOLATION_1"/> transaction</target>
@@ -2202,6 +2290,10 @@
             <trans-unit id="8688298623006329710">
                 <source xml:space="preserve">Treasury</source>
                 <target xml:space="preserve">Pokladna</target>
+            </trans-unit>
+            <trans-unit id="8691920320483720007">
+                <source xml:space="preserve">Received</source>
+                <target xml:space="preserve">Přijato</target>
             </trans-unit>
             <trans-unit id="8705001614078671854">
                 <source xml:space="preserve">Double check that this transaction sends the funds back to the provided address before signing</source>
@@ -2333,6 +2425,10 @@
             <trans-unit id="9086644539236239452">
                 <source xml:space="preserve">Error loading block data.</source>
                 <target xml:space="preserve">Chyba při načítání dat bloku.</target>
+            </trans-unit>
+            <trans-unit id="9088546952692640293">
+                <source xml:space="preserve">{VAR_PLURAL, plural, one {1 transaction} other {<x id="INTERPOLATION"/> transactions}}</source>
+                <target xml:space="preserve">{VAR_PLURAL, plural, =1 {1 transakce} other {Počet transakcí: <x id="INTERPOLATION"/>}}</target>
             </trans-unit>
             <trans-unit id="9112931942640498482">
                 <source xml:space="preserve">Pools luck (1 week)</source>

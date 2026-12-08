@@ -25,6 +25,10 @@
                 <source xml:space="preserve">Difficulty</source>
                 <target xml:space="preserve">الصعوبة</target>
             </trans-unit>
+            <trans-unit id="1088180680293532941">
+                <source xml:space="preserve">OP_RETURN text</source>
+                <target xml:space="preserve">نص OP_RETURN</target>
+            </trans-unit>
             <trans-unit id="1093088634249507965">
                 <source xml:space="preserve">Loading pending transaction count</source>
                 <target xml:space="preserve">Loading pending transaction count</target>
@@ -68,6 +72,10 @@
             <trans-unit id="1257024413147889019">
                 <source xml:space="preserve">Balance (USD)</source>
                 <target xml:space="preserve">الرصيد (USD)</target>
+            </trans-unit>
+            <trans-unit id="1264532133513496691">
+                <source xml:space="preserve">Confirmed</source>
+                <target xml:space="preserve">مؤكد</target>
             </trans-unit>
             <trans-unit id="1358478559966633776">
                 <source xml:space="preserve">See mempool transactions, confirmed transactions, balance, and more for Bitcoin Cash<x equiv-text="seoDescriptionNetwork(             this.stateService.network           )" id="PH"/> wallet <x equiv-text="walletName" id="INTERPOLATION"/>.</source>
@@ -265,6 +273,10 @@
                 <source xml:space="preserve">Difficulty Adjustment Deviation</source>
                 <target xml:space="preserve">Difficulty Adjustment Deviation</target>
             </trans-unit>
+            <trans-unit id="2112113318218386121">
+                <source xml:space="preserve"> Activity by block </source>
+                <target xml:space="preserve"> النشاط حسب الكتلة </target>
+            </trans-unit>
             <trans-unit id="2137482833477653579">
                 <source xml:space="preserve">Indexing network hashrate</source>
                 <target xml:space="preserve">فهرس معدل تجزئة الشبكة</target>
@@ -380,6 +392,10 @@
             <trans-unit id="2436785490931696482">
                 <source xml:space="preserve"> Previous output type </source>
                 <target xml:space="preserve"> نوع المخرجات السابقة </target>
+            </trans-unit>
+            <trans-unit id="2450094496710155006">
+                <source xml:space="preserve">Resolved by</source>
+                <target xml:space="preserve">حُسم بواسطة</target>
             </trans-unit>
             <trans-unit id="2451851156281438935">
                 <source xml:space="preserve"> Reward </source>
@@ -677,6 +693,10 @@
                 <source xml:space="preserve"> USD Value </source>
                 <target xml:space="preserve"> القيمة بالدولار </target>
             </trans-unit>
+            <trans-unit id="3359437854714431867">
+                <source xml:space="preserve">Pending · <x equiv-text="{{ pendingActivity | number }}" id="INTERPOLATION"/></source>
+                <target xml:space="preserve">قيد الانتظار · <x equiv-text="{{ pendingActivity | number }}" id="INTERPOLATION"/></target>
+            </trans-unit>
             <trans-unit id="337042823378782227">
                 <source xml:space="preserve">Explorer Goggles</source>
                 <target xml:space="preserve">Explorer Goggles</target>
@@ -777,6 +797,10 @@
                 <source xml:space="preserve">Seen in Mempool</source>
                 <target xml:space="preserve">شوهد في mempool</target>
             </trans-unit>
+            <trans-unit id="3676850495488145564">
+                <source xml:space="preserve">Offset</source>
+                <target xml:space="preserve">الإزاحة</target>
+            </trans-unit>
             <trans-unit id="3687375115991989307">
                 <source xml:space="preserve">Avg Block Fees</source>
                 <target xml:space="preserve">متوسط رسوم الكتلة</target>
@@ -859,6 +883,14 @@
                 <source xml:space="preserve">The transaction snapshot changed or expired. Reload the list to continue.</source>
                 <target xml:space="preserve">The transaction snapshot changed or expired. Reload the list to continue.</target>
             </trans-unit>
+            <trans-unit id="3970460302178987585">
+                <source xml:space="preserve">Net change</source>
+                <target xml:space="preserve">صافي التغير</target>
+            </trans-unit>
+            <trans-unit id="3971100408152984961">
+                <source xml:space="preserve"> Next </source>
+                <target xml:space="preserve"> التالي </target>
+            </trans-unit>
             <trans-unit id="3973931101896534797">
                 <source xml:space="preserve">Date</source>
                 <target xml:space="preserve">التاريخ</target>
@@ -926,6 +958,10 @@
             <trans-unit id="4233811188017847729">
                 <source xml:space="preserve">All miners</source>
                 <target xml:space="preserve">كل المعدنين</target>
+            </trans-unit>
+            <trans-unit id="4243937156717004399">
+                <source xml:space="preserve">Script bytes unavailable</source>
+                <target xml:space="preserve">بايتات السكربت غير متاحة</target>
             </trans-unit>
             <trans-unit id="424868973735369535">
                 <source xml:space="preserve"><x equiv-text="{{ i }}" id="INTERPOLATION"/> transactions</source>
@@ -1108,6 +1144,10 @@
             <trans-unit id="476870518410763600">
                 <source xml:space="preserve">(Newly Generated Coins)</source>
                 <target xml:space="preserve">(عملات تم إنشاؤها حديثًا)</target>
+            </trans-unit>
+            <trans-unit id="4769484304409254296">
+                <source xml:space="preserve">Hex</source>
+                <target xml:space="preserve">سداسي عشري</target>
             </trans-unit>
             <trans-unit id="4777086504104566868">
                 <source xml:space="preserve">matching all of: </source>
@@ -1308,6 +1348,10 @@
             <trans-unit id="5478121364779850827">
                 <source xml:space="preserve"> Reset </source>
                 <target xml:space="preserve"> إعادة الضبط </target>
+            </trans-unit>
+            <trans-unit id="5478253318523744168">
+                <source xml:space="preserve">View script bytes</source>
+                <target xml:space="preserve">عرض بايتات السكربت</target>
             </trans-unit>
             <trans-unit id="5481284030283031915">
                 <source xml:space="preserve">Website</source>
@@ -1553,6 +1597,10 @@
                 <source xml:space="preserve">Block Size Limit (ABLA)</source>
                 <target xml:space="preserve">حد حجم الكتلة (ABLA)</target>
             </trans-unit>
+            <trans-unit id="6529987031015938488">
+                <source xml:space="preserve"> Activity from loaded transactions </source>
+                <target xml:space="preserve"> النشاط من المعاملات المحمّلة </target>
+            </trans-unit>
             <trans-unit id="6544807137197034459">
                 <source xml:space="preserve"> Preview </source>
                 <target xml:space="preserve"> معاينة </target>
@@ -1577,6 +1625,10 @@
                 <source xml:space="preserve"> P2SH redeem script </source>
                 <target xml:space="preserve"> نص برمجي لاسترداد P2SH </target>
             </trans-unit>
+            <trans-unit id="6575164270960732036">
+                <source xml:space="preserve"> Previous </source>
+                <target xml:space="preserve"> السابق </target>
+            </trans-unit>
             <trans-unit id="6578665864950966471">
                 <source xml:space="preserve">Clock (Mined)</source>
                 <target xml:space="preserve">الساعة (معدنة)</target>
@@ -1588,6 +1640,10 @@
             <trans-unit id="6599163504112505785">
                 <source xml:space="preserve">Comma-separated list of raw transactions</source>
                 <target xml:space="preserve">قائمة مفصولة بفواصل من المعاملات الأولية</target>
+            </trans-unit>
+            <trans-unit id="6606722271887401131">
+                <source xml:space="preserve"> <x equiv-text="{{ overlap.shared | number }}" id="INTERPOLATION"/> shared · <x equiv-text="{{ overlap.staleOnly | number }}" id="INTERPOLATION_1"/> stale only · <x equiv-text="{{ overlap.winningOnly | number }}" id="INTERPOLATION_2"/> winning only </source>
+                <target xml:space="preserve"> <x equiv-text="{{ overlap.shared | number }}" id="INTERPOLATION"/> مشتركة · <x equiv-text="{{ overlap.staleOnly | number }}" id="INTERPOLATION_1"/> في الكتلة المستبعدة فقط · <x equiv-text="{{ overlap.winningOnly | number }}" id="INTERPOLATION_2"/> في الكتلة الفائزة فقط </target>
             </trans-unit>
             <trans-unit id="6619869754055745168">
                 <source xml:space="preserve">Match</source>
@@ -1616,6 +1672,10 @@
             <trans-unit id="665219418211496660">
                 <source xml:space="preserve">Rank</source>
                 <target xml:space="preserve">الترتيب</target>
+            </trans-unit>
+            <trans-unit id="6654109799870090029">
+                <source xml:space="preserve">Partial activity</source>
+                <target xml:space="preserve">نشاط جزئي</target>
             </trans-unit>
             <trans-unit id="6665645515949928612">
                 <source xml:space="preserve"> ScriptPubKey (HEX) </source>
@@ -1731,6 +1791,10 @@
                 <source xml:space="preserve"> Request Testnet4 Coins </source>
                 <target xml:space="preserve"> طلب عملات Testnet4 </target>
             </trans-unit>
+            <trans-unit id="7046733450420625433">
+                <source xml:space="preserve">Hide blocks</source>
+                <target xml:space="preserve">إخفاء الكتل</target>
+            </trans-unit>
             <trans-unit id="7067128377657180850">
                 <source xml:space="preserve">select filter categories to highlight matching transactions</source>
                 <target xml:space="preserve">حدد فئات التصفية لتسليط الضوء على المعاملات المطابقة</target>
@@ -1811,6 +1875,10 @@
                 <source xml:space="preserve">difficulty</source>
                 <target xml:space="preserve">صعوبة</target>
             </trans-unit>
+            <trans-unit id="7481183920179363714">
+                <source xml:space="preserve">Sent</source>
+                <target xml:space="preserve">مرسل</target>
+            </trans-unit>
             <trans-unit id="7544553937505690917">
                 <source xml:space="preserve"> Error decoding transaction, reason: <x equiv-text="{{ error }}" id="INTERPOLATION"/> </source>
                 <target xml:space="preserve"> خطأ في فك ترميز المعاملة، السبب: <x equiv-text="{{ error }}" id="INTERPOLATION"/> </target>
@@ -1865,6 +1933,10 @@
                 <source xml:space="preserve">This transaction contains CashToken(s)</source>
                 <target xml:space="preserve">تحتوي هذه المعاملة على CashToken(s)</target>
             </trans-unit>
+            <trans-unit id="766719578944158491">
+                <source xml:space="preserve">Show blocks</source>
+                <target xml:space="preserve">إظهار الكتل</target>
+            </trans-unit>
             <trans-unit id="7678089998784409314">
                 <source xml:space="preserve">Address</source>
                 <target xml:space="preserve">العنوان</target>
@@ -1877,9 +1949,17 @@
                 <source xml:space="preserve">How many unique pools found at least one block over the past week.</source>
                 <target xml:space="preserve">كم عدد أحواض التعدين الفريدة التي وجدت كتلة واحدة على الأقل خلال الأسبوع الماضي.</target>
             </trans-unit>
+            <trans-unit id="7732516195679716231">
+                <source xml:space="preserve"> Shared transactions </source>
+                <target xml:space="preserve"> المعاملات المشتركة </target>
+            </trans-unit>
             <trans-unit id="7745628778646339380">
                 <source xml:space="preserve"> Stale </source>
                 <target xml:space="preserve"> مهجور </target>
+            </trans-unit>
+            <trans-unit id="7767526813963060790">
+                <source xml:space="preserve"> Block timestamp difference: <x equiv-text="{{ delta &gt; 0 ? &quot;+&quot; : &quot;&quot;                       }}" id="INTERPOLATION"/><x equiv-text="{{ delta | number }}" id="INTERPOLATION_1"/> s </source>
+                <target xml:space="preserve"> الفرق بين الطابعين الزمنيين للكتلتين: <x equiv-text="{{ delta &gt; 0 ? &quot;+&quot; : &quot;&quot;                       }}" id="INTERPOLATION"/><x equiv-text="{{ delta | number }}" id="INTERPOLATION_1"/> ث </target>
             </trans-unit>
             <trans-unit id="7800492512361030674">
                 <source xml:space="preserve">Block time (Median)</source>
@@ -1944,6 +2024,10 @@
             <trans-unit id="7944704425911956229">
                 <source xml:space="preserve"> Avg Block Fee (24h) </source>
                 <target xml:space="preserve"> متوسط رسوم الكتلة (24 ساعة) </target>
+            </trans-unit>
+            <trans-unit id="7955341126726907134">
+                <source xml:space="preserve"><x equiv-text="{{ overlap.sharedRatio | percent: &quot;1.1-1&quot; }}" id="INTERPOLATION"/> of non-coinbase transactions are shared</source>
+                <target xml:space="preserve"><x equiv-text="{{ overlap.sharedRatio | percent: &quot;1.1-1&quot; }}" id="INTERPOLATION"/> من المعاملات غير coinbase موجودة في الكتلتين</target>
             </trans-unit>
             <trans-unit id="7981396798858761045">
                 <source xml:space="preserve">*On average between blocks <x equiv-text="startHeight" id="PH"/> - <x equiv-text="startHeight + bucketSize - 1" id="PH_1"/></source>
@@ -2089,6 +2173,10 @@
                 <source xml:space="preserve">in the same block</source>
                 <target xml:space="preserve">في نفس الكتلة</target>
             </trans-unit>
+            <trans-unit id="8354869550441998284">
+                <source xml:space="preserve">View bytes</source>
+                <target xml:space="preserve">عرض البايتات</target>
+            </trans-unit>
             <trans-unit id="8371399036834958761">
                 <source xml:space="preserve"><x equiv-text="{{ (transactions?.length | number) || &quot;?&quot; }}" id="INTERPOLATION"/> of <x equiv-text="{{ mempoolStats.tx_count + chainStats.tx_count | number }}" id="INTERPOLATION_1"/> transaction</source>
                 <target xml:space="preserve"><x equiv-text="{{ (transactions?.length | number) || &quot;?&quot; }}" id="INTERPOLATION"/> معاملة <x equiv-text="{{ mempoolStats.tx_count + chainStats.tx_count | number }}" id="INTERPOLATION_1"/> </target>
@@ -2204,6 +2292,10 @@
             <trans-unit id="8688298623006329710">
                 <source xml:space="preserve">Treasury</source>
                 <target xml:space="preserve">خزينة</target>
+            </trans-unit>
+            <trans-unit id="8691920320483720007">
+                <source xml:space="preserve">Received</source>
+                <target xml:space="preserve">مستلم</target>
             </trans-unit>
             <trans-unit id="8705001614078671854">
                 <source xml:space="preserve">Double check that this transaction sends the funds back to the provided address before signing</source>
@@ -2336,6 +2428,10 @@
             <trans-unit id="9086644539236239452">
                 <source xml:space="preserve">Error loading block data.</source>
                 <target xml:space="preserve">حدث خطأ أثناء تحميل بيانات الكتلة.</target>
+            </trans-unit>
+            <trans-unit id="9088546952692640293">
+                <source xml:space="preserve">{VAR_PLURAL, plural, one {1 transaction} other {<x id="INTERPOLATION"/> transactions}}</source>
+                <target xml:space="preserve">{VAR_PLURAL, plural, =1 {معاملة واحدة} other {عدد المعاملات: <x id="INTERPOLATION"/>}}</target>
             </trans-unit>
             <trans-unit id="9112931942640498482">
                 <source xml:space="preserve">Pools luck (1 week)</source>
