@@ -101,6 +101,7 @@ import { PreviewTitleComponent } from '@components/master-page-preview/preview-t
 import { LimitToPipe } from '@app/shared/pipes/limit-to-pipe/limit-to.pipe';
 import { ShortenStringPipe } from '@app/shared/pipes/shorten-string-pipe/shorten-string.pipe';
 import { CeilPipe } from '@app/shared/pipes/math-ceil/math-ceil.pipe';
+import { ScriptTextPreviewComponent } from './pipes/hex2ascii/script-text-preview.component';
 import { Hex2asciiPipe } from '@app/shared/pipes/hex2ascii/hex2ascii.pipe';
 import { Decimal2HexPipe } from '@app/shared/pipes/decimal2hex/decimal2hex.pipe';
 import { FeeRoundingPipe } from '@app/shared/pipes/fee-rounding/fee-rounding.pipe';
@@ -330,6 +331,7 @@ import { BchWebringComponent } from '@app/shared/components/bch-webring/bch-webr
     BchWebringComponent,
   ],
   imports: [
+    ScriptTextPreviewComponent,
     CommonModule,
     RouterModule,
     FormsModule,
@@ -358,6 +360,7 @@ import { BchWebringComponent } from '@app/shared/components/bch-webring/bch-webr
     FeeRoundingPipe,
   ],
   exports: [
+    ScriptTextPreviewComponent,
     MenuComponent,
     RouterModule,
     ReactiveFormsModule,

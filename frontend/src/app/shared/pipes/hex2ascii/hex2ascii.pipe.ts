@@ -1,8 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
+import { byteCategory } from '@app/shared/script-byte-category';
 
 export interface ScriptPreviewSegment {
   text: string;
   escape: boolean;
+  category?: ReturnType<typeof byteCategory>;
 }
 
 export type ScriptPreviewMode = 'multiline' | 'compact' | 'readable';
@@ -68,7 +70,11 @@ export class Hex2asciiPipe implements PipeTransform {
 
     const segments: ScriptPreviewSegment[] = [];
     let remaining = limit;
-    const append = (text: string, escape = false): boolean => {
+    const append = (
+      text: string,
+      escape = false,
+      category?: ScriptPreviewSegment['category']
+    ): boolean => {
       if (text.length > remaining) {
         return false;
       }
@@ -77,7 +83,7 @@ export class Hex2asciiPipe implements PipeTransform {
       if (!escape && previous && !previous.escape) {
         previous.text += text;
       } else {
-        segments.push({ text, escape });
+        segments.push(category ? { text, escape, category } : { text, escape });
       }
       return true;
     };
@@ -96,7 +102,11 @@ export class Hex2asciiPipe implements PipeTransform {
   private format(
     hex: string,
     multiline: boolean,
-    append: (text: string, escape?: boolean) => boolean
+    append: (
+      text: string,
+      escape?: boolean,
+      category?: ScriptPreviewSegment['category']
+    ) => boolean
   ): boolean {
     const bytes = Uint8Array.from(hex.match(/../g)!, (pair) =>
       parseInt(pair, 16)
@@ -113,7 +123,7 @@ export class Hex2asciiPipe implements PipeTransform {
           (byte < 0x20 || byte === 0x7f) &&
           !(multiline && (byte === 9 || byte === 10))
         ) {
-          if (!append(escape, true)) return false;
+          if (!append(escape, true, byteCategory(byte))) return false;
         } else {
           if (!append(String.fromCharCode(byte))) return false;
         }
@@ -141,7 +151,7 @@ export class Hex2asciiPipe implements PipeTransform {
       }
 
       if (!decoded) {
-        if (!append(escape, true)) return false;
+        if (!append(escape, true, byteCategory(byte))) return false;
         index++;
         continue;
       }
@@ -151,7 +161,8 @@ export class Hex2asciiPipe implements PipeTransform {
         if (
           !append(
             '\\u' + codePoint.toString(16).toUpperCase().padStart(4, '0'),
-            true
+            true,
+            'control'
           )
         )
           return false;

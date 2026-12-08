@@ -57,7 +57,7 @@ describe('Hex2asciiPipe', () => {
     ]);
     expect(pipe.segments(data, 'compact', 6)).toEqual([
       { text: 'A', escape: false },
-      { text: '\\x00', escape: true },
+      { text: '\\x00', escape: true, category: 'nul' },
     ]);
   });
 
@@ -73,6 +73,23 @@ describe('Hex2asciiPipe', () => {
   it('decodes the bare OP_RETURN operand used by locally built previews', () => {
     expect(pipe.transform('OP_RETURN 48656c6c6f', 'readable')).toBe('Hello');
     expect(pipe.transform('OP_RETURN 48656c6c6f00')).toBe('Hello\\x00');
+  });
+
+  it('classifies escaped bytes without coloring readable text or literal slashes', () => {
+    const segments = pipe.segments('46555a00090a0d01c285ff5c', 'multiline');
+    expect(segments.map(({ category }) => category)).toEqual([
+      undefined,
+      'nul',
+      undefined,
+      'whitespace',
+      'control',
+      'control',
+      'non-ascii',
+      undefined,
+    ]);
+    expect(segments.map(({ text }) => text).join('')).toBe(
+      'FUZ\\x00\t\n\\x0D\\x01\\u0085\\xFF\\\\'
+    );
   });
 
   it('ignores malformed hex without fabricating bytes', () => {

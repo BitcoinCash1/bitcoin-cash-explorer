@@ -1006,7 +1006,7 @@
                           </td>
                         </tr>
                         <tr *ngIf="vout.scriptpubkey_type === 'op_return'">
-                          <td>OP_RETURN <span>data</span></td>
+                          <td i18n>OP_RETURN text</td>
                           <td
                             style="
                               text-align: left;
@@ -1014,18 +1014,14 @@
                               white-space: pre-wrap;
                             "
                           >
-                            @if (
-                              !showFullOpReturnData[tx.txid + "-vout-" + vindex]
-                            ) {
-                              {{
-                                vout.scriptpubkey_asm
-                                  | hex2ascii: "multiline" : 1000
-                              }}
-                            } @else {
-                              {{
-                                vout.scriptpubkey_asm | hex2ascii: "multiline"
-                              }}
-                            }
+                            <app-script-text-preview
+                              [asm]="vout.scriptpubkey_asm"
+                              [expanded]="
+                                !!showFullOpReturnData[
+                                  tx.txid + '-vout-' + vindex
+                                ]
+                              "
+                            />
                             <div
                               *ngIf="
                                 (vout.scriptpubkey_asm | hex2ascii: 'multiline')
