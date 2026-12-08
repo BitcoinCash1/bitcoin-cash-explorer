@@ -12,25 +12,55 @@ describe('scriptByteRows', () => {
     expect(row.bytes.map((byte) => byte.ascii).join('')).toBe('j·FUZ· ·');
   });
 
-  it('uses four bytes per mobile row without changing the page boundary', () => {
-    const script = '41'.repeat(256) + '0102030405';
-    expect(scriptByteRows(script, 0, 4)).toHaveLength(64);
-    expect(
-      scriptByteRows(script, 1, 4).map(({ offset, bytes }) => [
-        offset,
-        bytes.length,
-      ])
-    ).toEqual([
-      ['0100', 4],
-      ['0104', 1],
+  it('classifies byte categories at their boundaries', () => {
+    const bytes = scriptByteRows('0008090a0b0c0d1f20217e7f80ff', 0).flatMap(
+      (row) => row.bytes
+    );
+    expect(bytes.map((byte) => byte.category)).toEqual([
+      'nul',
+      'control',
+      'whitespace',
+      'whitespace',
+      'control',
+      'whitespace',
+      'whitespace',
+      'control',
+      'whitespace',
+      'printable',
+      'printable',
+      'control',
+      'non-ascii',
+      'non-ascii',
     ]);
   });
+
+  it.each([4, 5, 6])(
+    'uses %i bytes per mobile row without changing the page boundary',
+    (width) => {
+      const script = '41'.repeat(256) + '01020304050607';
+      expect(scriptByteRows(script, 0, width)).toHaveLength(
+        Math.ceil(256 / width)
+      );
+      expect(
+        scriptByteRows(script, 1, width).map(({ offset, bytes }) => [
+          offset,
+          bytes.length,
+        ])
+      ).toEqual([
+        ['0100', width],
+        [(256 + width).toString(16).toUpperCase().padStart(4, '0'), 7 - width],
+      ]);
+    }
+  );
 
   it('pages at exact byte boundaries and preserves offsets', () => {
     const script = '41'.repeat(256) + 'ff';
     expect(scriptByteRows(script, 0)).toHaveLength(32);
     expect(scriptByteRows(script, 1)).toEqual([
-      { offset: '0100', bytes: [{ hex: 'FF', ascii: '·', printable: false }] },
+      {
+        offset: '0100',
+        bytes: [{ hex: 'FF', ascii: '·', category: 'non-ascii' }],
+      },
     ]);
   });
 });

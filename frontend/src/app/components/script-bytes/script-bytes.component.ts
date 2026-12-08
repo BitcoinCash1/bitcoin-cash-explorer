@@ -40,17 +40,44 @@ export class ScriptBytesComponent {
     const document = inject(DOCUMENT);
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      const mobile = document.defaultView?.matchMedia('(max-width: 575.98px)');
-      if (!mobile) {
+      const view = document.defaultView;
+      if (!view) {
         return;
       }
 
-      const update = () => this.rowBytes.set(mobile.matches ? 4 : ROW_BYTES);
+      const breakpoints = [
+        { query: view.matchMedia('(min-width: 576px)'), bytes: ROW_BYTES },
+        { query: view.matchMedia('(min-width: 390px)'), bytes: 6 },
+        { query: view.matchMedia('(min-width: 320px)'), bytes: 5 },
+      ];
+      const update = () =>
+        this.rowBytes.set(
+          breakpoints.find(({ query }) => query.matches)?.bytes ?? 4
+        );
       update();
-      mobile.addEventListener('change', update);
-      destroyRef.onDestroy(() => mobile.removeEventListener('change', update));
+      for (const { query } of breakpoints) {
+        query.addEventListener('change', update);
+      }
+      destroyRef.onDestroy(() => {
+        for (const { query } of breakpoints) {
+          query.removeEventListener('change', update);
+        }
+      });
     });
   }
+}
+
+function byteCategory(byte: number) {
+  if (byte === 0) {
+    return 'nul';
+  }
+  if (byte >= 0x21 && byte <= 0x7e) {
+    return 'printable';
+  }
+  if ([0x09, 0x0a, 0x0c, 0x0d, 0x20].includes(byte)) {
+    return 'whitespace';
+  }
+  return byte < 0x80 ? 'control' : 'non-ascii';
 }
 
 export function scriptByteRows(
@@ -72,7 +99,7 @@ export function scriptByteRows(
       return {
         hex: pair.toUpperCase(),
         ascii: printable ? String.fromCharCode(byte) : '·',
-        printable,
+        category: byteCategory(byte),
       };
     }),
   }));

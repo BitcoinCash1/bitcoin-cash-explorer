@@ -65,7 +65,14 @@ describe('Hex2asciiPipe', () => {
     const script = '03f70e1a4d696e656420627920416e74506f6f6c00';
     expect(pipe.transform(script, 'readable')).toBe('Mined by AntPool');
     expect(pipe.transform(script)).toContain('Mined by AntPool\\x00');
-    expect(pipe.transform('OP_RETURN OP_PUSHBYTES_4 46555a00', 'readable')).toBe('FUZ');
+    expect(
+      pipe.transform('OP_RETURN OP_PUSHBYTES_4 46555a00', 'readable')
+    ).toBe('FUZ');
+  });
+
+  it('decodes the bare OP_RETURN operand used by locally built previews', () => {
+    expect(pipe.transform('OP_RETURN 48656c6c6f', 'readable')).toBe('Hello');
+    expect(pipe.transform('OP_RETURN 48656c6c6f00')).toBe('Hello\\x00');
   });
 
   it('ignores malformed hex without fabricating bytes', () => {
@@ -75,6 +82,8 @@ describe('Hex2asciiPipe', () => {
       'a',
       '4g',
       'OP_RETURN',
+      'OP_RETURN 4g',
+      'OP_RETURN abc',
       'OP_RETURN OP_PUSHNUM_1 41',
     ]) {
       expect(pipe.transform(input)).toBe('');

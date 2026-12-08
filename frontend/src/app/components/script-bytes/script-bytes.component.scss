@@ -39,12 +39,25 @@
   min-width: 23ch;
 }
 
-.byte-muted {
-  color: var(--fg);
-  color: color-mix(in srgb, var(--fg) 78%, var(--bg));
+@each $category in nul, printable, whitespace, control, non-ascii {
+  .byte-#{$category} {
+    color: var(--script-byte-#{$category}, var(--fg));
+  }
 }
 
 @media (max-width: 575.98px) {
+  .hex-cells {
+    min-width: 17ch;
+  }
+}
+
+@media (max-width: 389.98px) {
+  .hex-cells {
+    min-width: 14ch;
+  }
+}
+
+@media (max-width: 319.98px) {
   .hex-cells {
     min-width: 11ch;
   }

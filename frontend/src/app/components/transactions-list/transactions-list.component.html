@@ -394,29 +394,22 @@
                     </ng-container>
                   </td>
                 </tr>
+                @let vinColumnCount =
+                  3 +
+                  (tx["_showSignatures"] ? 1 : 0) +
+                  (hasVinCashToken(tx) ? 1 : 0);
                 @if (
                   vin.is_coinbase &&
                   showFullOpReturnPreview[tx.txid + "-vin-" + vindex]
                 ) {
                   <tr>
-                    <td colspan="5">
+                    <td [attr.colspan]="vinColumnCount">
                       <app-script-bytes [hex]="vin.scriptsig" />
                     </td>
                   </tr>
                 }
                 <tr *ngIf="(showDetails$ | async) === true">
-                  <td
-                    [attr.colspan]="
-                      tx['_showSignatures']
-                        ? hasVinCashToken(tx)
-                          ? 5
-                          : 4
-                        : hasVinCashToken(tx)
-                          ? 4
-                          : 3
-                    "
-                    class="details-container"
-                  >
+                  <td [attr.colspan]="vinColumnCount" class="details-container">
                     <table
                       class="table table-striped table-fixed table-borderless details-table mb-3"
                     >

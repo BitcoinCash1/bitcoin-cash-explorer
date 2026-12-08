@@ -52,6 +52,10 @@ export class Hex2asciiPipe implements PipeTransform {
 
     const hex = /^(?:[0-9a-f]{2})+$/i;
     const tokens = input.trim().split(/\s+/);
+    // Locally built OP_RETURN previews use an unprefixed hex operand.
+    if (tokens.length === 2 && tokens[0] === 'OP_RETURN') {
+      tokens.shift();
+    }
     const operands =
       tokens.length === 1
         ? tokens.filter((token) => hex.test(token))

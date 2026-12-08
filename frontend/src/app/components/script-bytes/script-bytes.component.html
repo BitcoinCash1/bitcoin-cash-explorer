@@ -16,7 +16,7 @@
               <td>
                 <span class="hex-cells">
                   @for (byte of row.bytes; track $index) {
-                    <span [class.byte-muted]="!byte.printable">{{
+                    <span [class]="'byte-' + byte.category">{{
                       byte.hex
                     }}</span>
                   }
@@ -24,7 +24,7 @@
               </td>
               <td class="ascii-cells">
                 @for (byte of row.bytes; track $index) {
-                  <span [class.byte-muted]="!byte.printable">{{
+                  <span [class]="'byte-' + byte.category">{{
                     byte.ascii
                   }}</span>
                 }
