@@ -405,7 +405,10 @@ describe('bounded Electrum address loading', () => {
     const { component: c, api, pages } = setup();
     pages[0].next(page([tx('existing')], 'next'));
     c.loadMore();
-    pages[1].error({ status: 503, error: { code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' } });
+    pages[1].error({
+      status: 503,
+      error: { code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' },
+    });
     expect(c.historyUnavailable).toBe(false);
     expect(c.retryLoadMore).toBe(true);
     expect(c.transactions[0].txid).toBe('existing');
