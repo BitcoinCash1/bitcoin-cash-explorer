@@ -1626,7 +1626,7 @@ export const restApiDocsData = [
     title: 'GET Address Transaction Page',
     description: {
       default:
-        'Returns up to 10 transactions, pending first and then confirmed newest first. Within a confirmed block, transaction IDs provide deterministic ordering. Uses finite height ranges. An empty transactions array with complete=false means more searching is required: continue with nextCursor. Only complete=true ends scrolling. snapshotHeight and snapshotHash identify the fixed confirmed chain snapshot; newer activity can arrive through WebSocket updates. Use a CashAddr address matching the selected network. Requires the Electrum backend (405 otherwise). Responses use Cache-Control: no-store. Amounts are integer satoshis. Examples are illustrative. Cursors expire after 15 minutes and are bound to the network, script, operation and chain snapshot. Pass nextCursor unchanged as the URL-encoded cursor query parameter. A 400 INVALID_ADDRESS_CURSOR or 409 ADDRESS_SNAPSHOT_CHANGED requires restarting without a cursor. A 503 ADDRESS_HISTORY_BUSY indicates a temporary dependency or capacity problem; respect Retry-After and retry without discarding loaded cards. A 422 ADDRESS_HISTORY_UNAVAILABLE with retryable=false means the server cannot provide usable history (for example a configured upstream limit or contradictory empty history). Stop the operation, clear partial count progress, and do not offer automatic continuation. This does not identify the precise Fulcrum cause. Never treat an error or an incomplete empty page as an empty address.',
+        'Returns up to 10 transactions, pending first and then confirmed newest first. Within a confirmed block, transaction IDs provide deterministic ordering. Uses finite height ranges. An empty transactions array with complete=false means more searching is required: continue with nextCursor. Only complete=true ends scrolling. snapshotHeight and snapshotHash identify the fixed confirmed chain snapshot; newer activity can arrive through WebSocket updates. Use a CashAddr address matching the selected network. Requires the Electrum backend (405 otherwise). Responses use Cache-Control: no-store. Amounts are integer satoshis. Examples are illustrative. Cursors expire after 15 minutes and are bound to the network, script, operation and chain snapshot. Pass nextCursor unchanged as the URL-encoded cursor query parameter. A 400 INVALID_ADDRESS_CURSOR or 409 ADDRESS_SNAPSHOT_CHANGED requires restarting without a cursor. A 503 ADDRESS_HISTORY_BUSY indicates a temporary dependency or capacity problem. A 503 ADDRESS_TRANSACTION_LOOKUP_FAILED indicates the node could not supply a transaction for the page. For either response, respect Retry-After and retry without discarding loaded cards. A 422 ADDRESS_HISTORY_UNAVAILABLE with retryable=false means the server cannot provide usable history (for example a configured upstream limit or contradictory empty history). Stop the operation, clear partial count progress, and do not offer automatic continuation. This does not identify the precise Fulcrum cause. Never treat an error or an incomplete empty page as an empty address.',
     },
     urlString: '/address/:address/transactions',
     showConditions: ['', 'testnet4', 'chipnet'],
@@ -1747,7 +1747,7 @@ export const restApiDocsData = [
     title: 'GET Script Hash Transaction Page',
     description: {
       default:
-        'Returns up to 10 transactions, pending first and then confirmed newest first. Within a confirmed block, transaction IDs provide deterministic ordering. Uses finite height ranges. An empty transactions array with complete=false means more searching is required: continue with nextCursor. Only complete=true ends scrolling. snapshotHeight and snapshotHash identify the fixed confirmed chain snapshot; newer activity can arrive through WebSocket updates. The script hash is SHA-256 of the scriptPubKey in conventional digest order (64 hex characters); this REST API reverses it internally for Electrum. Do not reverse it before calling this endpoint. Requires the Electrum backend (405 otherwise). Responses use Cache-Control: no-store. Amounts are integer satoshis. Examples are illustrative. Cursors expire after 15 minutes and are bound to the network, script, operation and chain snapshot. Pass nextCursor unchanged as the URL-encoded cursor query parameter. A 400 INVALID_ADDRESS_CURSOR or 409 ADDRESS_SNAPSHOT_CHANGED requires restarting without a cursor. A 503 ADDRESS_HISTORY_BUSY indicates a temporary dependency or capacity problem; respect Retry-After and retry without discarding loaded cards. A 422 ADDRESS_HISTORY_UNAVAILABLE with retryable=false means the server cannot provide usable history (for example a configured upstream limit or contradictory empty history). Stop the operation, clear partial count progress, and do not offer automatic continuation. This does not identify the precise Fulcrum cause. Never treat an error or an incomplete empty page as an empty address.',
+        'Returns up to 10 transactions, pending first and then confirmed newest first. Within a confirmed block, transaction IDs provide deterministic ordering. Uses finite height ranges. An empty transactions array with complete=false means more searching is required: continue with nextCursor. Only complete=true ends scrolling. snapshotHeight and snapshotHash identify the fixed confirmed chain snapshot; newer activity can arrive through WebSocket updates. The script hash is SHA-256 of the scriptPubKey in conventional digest order (64 hex characters); this REST API reverses it internally for Electrum. Do not reverse it before calling this endpoint. Requires the Electrum backend (405 otherwise). Responses use Cache-Control: no-store. Amounts are integer satoshis. Examples are illustrative. Cursors expire after 15 minutes and are bound to the network, script, operation and chain snapshot. Pass nextCursor unchanged as the URL-encoded cursor query parameter. A 400 INVALID_ADDRESS_CURSOR or 409 ADDRESS_SNAPSHOT_CHANGED requires restarting without a cursor. A 503 ADDRESS_HISTORY_BUSY indicates a temporary dependency or capacity problem. A 503 ADDRESS_TRANSACTION_LOOKUP_FAILED indicates the node could not supply a transaction for the page. For either response, respect Retry-After and retry without discarding loaded cards. A 422 ADDRESS_HISTORY_UNAVAILABLE with retryable=false means the server cannot provide usable history (for example a configured upstream limit or contradictory empty history). Stop the operation, clear partial count progress, and do not offer automatic continuation. This does not identify the precise Fulcrum cause. Never treat an error or an incomplete empty page as an empty address.',
     },
     urlString: '/scripthash/:scripthash/transactions',
     showConditions: ['', 'testnet4', 'chipnet'],
@@ -2011,10 +2011,10 @@ export const restApiDocsData = [
     category: 'addresses',
     httpRequestMethod: 'GET',
     fragment: 'get-address-transactions',
-    title: 'GET Address Transactions',
+    title: 'GET Address Transactions (Deprecated)',
     description: {
       default:
-        'Get transaction history for the specified address/scripthash, sorted with newest first. The Electrum backend returns up to 10 transactions per page, with pending transactions first. Request the next page with an <code>after_txid</code> query parameter. This legacy endpoint may retrieve full history; use the cursor-based Transaction Page endpoint for large addresses.',
+        '<strong>Deprecated.</strong> Use <code>GET /address/:address/transactions</code> and continue with its <code>nextCursor</code>. This endpoint returns up to 10 transactions, pending first, then confirmed newest first. Existing clients can continue with <code>after_txid</code>.',
     },
     urlString: '/address/:address/txs',
     showConditions: bitcoinNetworks,
@@ -2192,6 +2192,41 @@ export const restApiDocsData = [
     tx_count: 0
   }
 }`,
+        },
+      },
+    },
+  },
+  {
+    type: 'endpoint',
+    category: 'addresses',
+    httpRequestMethod: 'GET',
+    fragment: 'get-scripthash-transactions',
+    title: 'GET Script Hash Transactions (Deprecated)',
+    description: {
+      default:
+        '<strong>Deprecated.</strong> Use <code>GET /scripthash/:scripthash/transactions</code> and continue with its <code>nextCursor</code>. This endpoint returns up to 10 transactions, pending first, then confirmed newest first. Existing clients can continue with <code>after_txid</code>. Pass the 64-character script hash in conventional digest order.',
+    },
+    urlString: '/scripthash/:scripthash/txs',
+    showConditions: ['', 'testnet4', 'chipnet'],
+    showJsExamples: { '': false, testnet4: false, chipnet: false },
+    codeExample: {
+      default: {
+        codeTemplate: { curl: '/api/v1/scripthash/%{1}/txs' },
+        codeSampleMainnet: {
+          esModule: [],
+          commonJS: [],
+          curl: [
+            '0000000000000000000000000000000000000000000000000000000000000000',
+          ],
+          response: '[]',
+        },
+        codeSampleTestnet: {
+          esModule: [],
+          commonJS: [],
+          curl: [
+            '0000000000000000000000000000000000000000000000000000000000000000',
+          ],
+          response: '[]',
         },
       },
     },
