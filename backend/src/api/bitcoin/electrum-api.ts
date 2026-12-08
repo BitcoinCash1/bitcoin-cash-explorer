@@ -284,6 +284,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
     }
   }
 
+  /** @deprecated Use $getAddressPage with cursor pagination. */
   async $getAddressTransactions(address: string, lastSeenTxId: string): Promise<IPublicApi.VerboseTransaction[]> {
     const addressInfo = await this.bitcoindClient.validateAddress(address);
     if (!addressInfo || !addressInfo.isvalid) {
@@ -400,6 +401,7 @@ class BitcoindElectrsApi extends BitcoinApi implements AbstractBitcoinApi {
     return this.$getScriptHashUtxos(scripthash);
   }
 
+  /** @deprecated Use $getAddressPage with cursor pagination. */
   async $getScriptHashTransactions(
     scripthash: string,
     lastSeenTxId?: string

@@ -300,6 +300,7 @@ export class ElectrsApiService {
     );
   }
 
+  /** @deprecated Use getAddressTransactionPage$ with cursor pagination. */
   getAddressTransactions$(
     address: string,
     txid?: string
@@ -362,6 +363,7 @@ export class ElectrsApiService {
     );
   }
 
+  /** @deprecated Use getAddressTransactionPage$ with the scriptPubKey. */
   getScriptHashTransactions$(
     script: string,
     txid?: string

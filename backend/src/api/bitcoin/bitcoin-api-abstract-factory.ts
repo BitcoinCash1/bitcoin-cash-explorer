@@ -47,11 +47,13 @@ export interface AbstractBitcoinApi {
     signal?: AbortSignal
   ): Promise<AddressCountPage>;
   $getAddress(address: string): Promise<IPublicApi.Address>;
+  /** @deprecated Use $getAddressPage with cursor pagination. */
   $getAddressTransactions(address: string, lastSeenTxId: string): Promise<IPublicApi.VerboseTransaction[]>;
   $getAddressMempoolTransactions(address: string): Promise<IPublicApi.VerboseTransaction[]>;
   $getAddressUtxos(address: string): Promise<IPublicApi.UTXO[]>;
   $getAddressPrefix(prefix: string): string[];
   $getScriptHash(scripthash: string): Promise<IPublicApi.ScriptHash>;
+  /** @deprecated Use $getAddressPage with cursor pagination. */
   $getScriptHashTransactions(address: string, lastSeenTxId: string): Promise<IPublicApi.VerboseTransaction[]>;
   $getScriptHashUtxos(scripthash: string): Promise<IPublicApi.UTXO[]>;
   $getScriptHashMempoolTransactions(scripthash: string): Promise<IPublicApi.VerboseTransaction[]>;

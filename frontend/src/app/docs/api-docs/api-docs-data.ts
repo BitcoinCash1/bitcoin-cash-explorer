@@ -2011,10 +2011,10 @@ export const restApiDocsData = [
     category: 'addresses',
     httpRequestMethod: 'GET',
     fragment: 'get-address-transactions',
-    title: 'GET Address Transactions',
+    title: 'GET Address Transactions (Deprecated)',
     description: {
       default:
-        'Get transaction history for the specified address/scripthash, sorted with newest first. The Electrum backend returns up to 10 transactions per page, with pending transactions first. Request the next page with an <code>after_txid</code> query parameter. This legacy endpoint may retrieve full history; use the cursor-based Transaction Page endpoint for large addresses.',
+        '<strong>Deprecated.</strong> Use <code>GET /address/:address/transactions</code> and continue with its <code>nextCursor</code>. This endpoint returns up to 10 transactions, pending first, then confirmed newest first. Existing clients can continue with <code>after_txid</code>.',
     },
     urlString: '/address/:address/txs',
     showConditions: bitcoinNetworks,
@@ -2192,6 +2192,41 @@ export const restApiDocsData = [
     tx_count: 0
   }
 }`,
+        },
+      },
+    },
+  },
+  {
+    type: 'endpoint',
+    category: 'addresses',
+    httpRequestMethod: 'GET',
+    fragment: 'get-scripthash-transactions',
+    title: 'GET Script Hash Transactions (Deprecated)',
+    description: {
+      default:
+        '<strong>Deprecated.</strong> Use <code>GET /scripthash/:scripthash/transactions</code> and continue with its <code>nextCursor</code>. This endpoint returns up to 10 transactions, pending first, then confirmed newest first. Existing clients can continue with <code>after_txid</code>. Pass the 64-character script hash in conventional digest order.',
+    },
+    urlString: '/scripthash/:scripthash/txs',
+    showConditions: ['', 'testnet4', 'chipnet'],
+    showJsExamples: { '': false, testnet4: false, chipnet: false },
+    codeExample: {
+      default: {
+        codeTemplate: { curl: '/api/v1/scripthash/%{1}/txs' },
+        codeSampleMainnet: {
+          esModule: [],
+          commonJS: [],
+          curl: [
+            '0000000000000000000000000000000000000000000000000000000000000000',
+          ],
+          response: '[]',
+        },
+        codeSampleTestnet: {
+          esModule: [],
+          commonJS: [],
+          curl: [
+            '0000000000000000000000000000000000000000000000000000000000000000',
+          ],
+          response: '[]',
         },
       },
     },

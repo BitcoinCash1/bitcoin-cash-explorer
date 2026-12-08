@@ -107,13 +107,13 @@ class BitcoinRoutes {
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/transactions', this.getAddressPage.bind(this))
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/transaction-count', this.getAddressCount.bind(this))
       .get(config.EXPLORER.API_URL_PREFIX + 'address/:address', this.getAddress)
-      .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/txs', this.getAddressTransactions) // TODO: txs with Verbose (new end-point)
+      .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/txs', this.getAddressTransactions)
       .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/txs/summary', this.getAddressTransactionSummary) // TODO: Requires mempool/electrs backend atm.. I think we can also use fulcrum or bchn here.
       .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/txs/chain', this.getAddressChainTransactions) // TODO: Requires mempool/electrs backend atm.. I think we can also use fulcrum or bchn here.
       .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/txs/mempool', this.getAddressMempoolTransactions) // TODO: txs mempool with Verbose (new end-point)
       .get(config.EXPLORER.API_URL_PREFIX + 'address/:address/utxo', this.getAddressUtxo)
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash', this.getScriptHash)
-      .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/txs', this.getScriptHashTransactions) // TODO: txs with Verbose (new end-point)
+      .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/txs', this.getScriptHashTransactions)
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/txs/mempool', this.getScriptHashMempoolTransactions) // TODO: txs mempool with Verbose (new end-point)
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/txs/summary', this.getScriptHashTransactionSummary) // TODO: Requires mempool/electrs backend atm.. I think we can also use fulcrum or bchn here.
       .get(config.EXPLORER.API_URL_PREFIX + 'scripthash/:scripthash/utxo', this.getScriptHashUtxo)
@@ -749,6 +749,7 @@ class BitcoinRoutes {
     }
   }
 
+  /** @deprecated Use GET /address/:address/transactions with cursor pagination. */
   private async getAddressTransactions(req: Request, res: Response): Promise<void> {
     if (config.EXPLORER.BACKEND === 'none') {
       handleError(req, res, 405, 'Address lookups cannot be used with bitcoind as backend.');
@@ -906,6 +907,7 @@ class BitcoinRoutes {
     }
   }
 
+  /** @deprecated Use GET /scripthash/:scripthash/transactions with cursor pagination. */
   private async getScriptHashTransactions(req: Request, res: Response): Promise<void> {
     if (config.EXPLORER.BACKEND === 'none') {
       handleError(req, res, 405, 'Address lookups cannot be used with bitcoind as backend.');
