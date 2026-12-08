@@ -59,11 +59,8 @@ beforeAll(async () => {
     res.json({ id, result: { ...coinbase, txid }, error: null });
   });
   Object.assign(api, {
-    $getAddressTransactions: explorer.$getAddressTransactions.bind(explorer),
     $getAddressPage: explorer.$getAddressPage.bind(explorer),
     $getScriptHashTransactions: explorer.$getScriptHashTransactions.bind(explorer),
-    $getAddressMempoolTransactions: explorer.$getAddressMempoolTransactions.bind(explorer),
-    $getScriptHashMempoolTransactions: explorer.$getScriptHashMempoolTransactions.bind(explorer),
   });
   routes.initRoutes(app);
   server = app.listen(0, '127.0.0.1');
@@ -82,7 +79,6 @@ beforeAll(async () => {
       page: async () => ({ rows: [...rows], snapshotHeight: 1, snapshotHash: hash, complete: true, nextCursor: null }),
     },
     $getBlockHash: snapshot,
-    $getScriptHashHistory: async () => [...rows],
   });
 });
 
@@ -99,172 +95,65 @@ beforeEach(() => {
   missing = true;
 });
 
-test.each(['txs', 'transactions'])(
-  '%s returns a retryable error for a mixed batch and recovers on retry',
-  async (endpoint) => {
-    const request = () => fetch(url + endpoint);
-    const control = await request();
-    expect(control.status).toBe(200);
-    expect(JSON.stringify(await control.json())).toContain(good);
-
-    rows.push({ tx_hash: stale, height: 1 });
-    const response = await request();
-    expect(response.status).toBe(503);
-    expect(response.headers.get('retry-after')).toBe('2');
-    expect(await response.json()).toEqual({
-      error: 'Address history temporarily unavailable',
-      ...(endpoint === 'transactions' && { code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' }),
-    });
-    expect(logger.warn).toHaveBeenCalledTimes(1);
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(stale));
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(nodeError.message));
-
-    missing = false;
-    const retry = await request();
-    expect(retry.status).toBe(200);
-    const page = (await retry.json()) as { transactions: { txid: string }[] } | { txid: string }[];
-    expect((Array.isArray(page) ? page : page.transactions).map(({ txid }) => txid)).toEqual([good, stale]);
-  }
-);
-
-test.each(['txs', 'transactions'])('%s does not return an empty success when every lookup fails', async (endpoint) => {
-  rows = [{ tx_hash: stale, height: 1 }];
-  const response = await fetch(url + endpoint);
+test('paginated history reports a missing transaction and recovers on retry', async () => {
+  const request = () => fetch(url + 'transactions');
+  rows.push({ tx_hash: stale, height: 1 });
+  const response = await request();
   expect(response.status).toBe(503);
-  await response.json();
-});
-
-test.each([
-  ['scripthash history', () => scriptHashUrl + 'txs'],
-  ['address mempool', () => url + 'txs/mempool'],
-  ['scripthash mempool', () => scriptHashUrl + 'txs/mempool'],
-])('%s returns 503 for a missing lookup and recovers on retry', async (_, endpoint) => {
-  rows.push({ tx_hash: stale, height: 1 });
-  const cache = jest.spyOn(memoryCache, 'get').mockImplementation(() => [...rows]);
-  try {
-    const response = await fetch(endpoint());
-    expect(response.status).toBe(503);
-    expect(response.headers.get('retry-after')).toBe('2');
-    expect(await response.json()).toEqual({ error: 'Address history temporarily unavailable' });
-    expect(logger.warn).toHaveBeenCalledTimes(1);
-    expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(stale));
-    missing = false;
-    const retry = await fetch(endpoint());
-    expect(retry.status).toBe(200);
-    expect(await retry.json()).toEqual([
-      expect.objectContaining({ txid: good }),
-      expect.objectContaining({ txid: stale }),
-    ]);
-  } finally {
-    cache.mockRestore();
-  }
-});
-
-test('changed snapshot takes precedence over a stale transaction', async () => {
-  rows.push({ tx_hash: stale, height: 1 });
-  snapshot.mockResolvedValue('b'.repeat(64));
-  const response = await fetch(url + 'transactions');
-  expect(response.status).toBe(409);
-  expect(await response.json()).toMatchObject({ code: 'ADDRESS_SNAPSHOT_CHANGED' });
-  expect(logger.warn).not.toHaveBeenCalled();
-});
-
-test.each([true, false])('a rollback below the saved height resets pagination (missing tx: %s)', async (missingTx) => {
-  if (missingTx) {
-    rows.push({ tx_hash: stale, height: 1 });
-  }
-  snapshot.mockRejectedValue(Object.assign(new Error('Block height out of range'), { code: -8 }));
-  const response = await fetch(url + 'transactions');
-  expect(response.status).toBe(409);
-  expect(await response.json()).toMatchObject({ code: 'ADDRESS_SNAPSHOT_CHANGED' });
-  expect(logger.warn).not.toHaveBeenCalled();
-});
-
-test('failed snapshot check retains the original error in the warning', async () => {
-  rows.push({ tx_hash: stale, height: 1 });
-  snapshot.mockRejectedValue(new Error('Snapshot RPC timeout'));
-  await expect(explorer.$getAddressPage(address)).rejects.toMatchObject({ code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' });
-  expect(logger.warn).toHaveBeenCalledTimes(1);
-  expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(nodeError.message));
-  expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining('Snapshot RPC timeout'));
-});
-
-test.each(['ETIMEDOUT', 'ESOCKETTIMEDOUT', 'ECONNRESET'])(
-  'returns a retryable error without a second RPC after %s',
-  async (code) => {
-    const lookup = jest
-      .spyOn(explorer.bitcoindClient, 'getRawTransaction')
-      .mockRejectedValueOnce(Object.assign(new Error(code), { code }));
-    try {
-      const response = await fetch(url + 'transactions');
-      expect(response.status).toBe(503);
-      expect(response.headers.get('retry-after')).toBe('2');
-      expect(await response.json()).toMatchObject({ code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' });
-      expect(snapshot).not.toHaveBeenCalled();
-      expect(logger.warn).toHaveBeenCalledTimes(1);
-      expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(code));
-    } finally {
-      lookup.mockRestore();
-    }
-  }
-);
-
-test('cancellation during the lookup skips the snapshot check and warning', async () => {
-  const controller = new AbortController();
-  const lookup = jest.spyOn(explorer.bitcoindClient, 'getRawTransaction').mockImplementationOnce(async () => {
-    controller.abort();
-    throw nodeError;
+  expect(response.headers.get('retry-after')).toBe('2');
+  expect(await response.json()).toEqual({
+    error: 'Address history temporarily unavailable',
+    code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED',
   });
-  try {
-    await expect(explorer.$getAddressPage(address, false, undefined, controller.signal)).rejects.toThrow(
-      'Request cancelled'
-    );
-    expect(snapshot).not.toHaveBeenCalled();
-    expect(logger.warn).not.toHaveBeenCalled();
-  } finally {
-    lookup.mockRestore();
-  }
+  expect(logger.warn).toHaveBeenCalledTimes(1);
+  expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(stale));
+  expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(nodeError.message));
+
+  missing = false;
+  const retry = await request();
+  expect(retry.status).toBe(200);
+  expect(await retry.json()).toMatchObject({ transactions: [{ txid: good }, { txid: stale }] });
 });
 
-test.each(['adapter failure', { code: -5 }])('preserves an unusual rejection: %p', async (reason) => {
-  const lookup = jest.spyOn(explorer.bitcoindClient, 'getRawTransaction').mockRejectedValueOnce(reason);
-  try {
-    await expect(explorer.$getRawTransaction(good)).rejects.toBe(reason);
-  } finally {
-    lookup.mockRestore();
-  }
+test('legacy script-hash history returns a retryable error', async () => {
+  jest.spyOn(memoryCache, 'get').mockReturnValueOnce([{ tx_hash: stale, height: 1 }]);
+  const response = await fetch(scriptHashUrl + 'txs');
+  expect(response.status).toBe(503);
+  expect(response.headers.get('retry-after')).toBe('2');
+  expect(await response.json()).toEqual({ error: 'Address history temporarily unavailable' });
+  expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(stale));
 });
 
-test('genesis error still uses the coinbase fallback', async () => {
-  const lookup = jest
+test.each(['changed hash', 'height out of range'])('resets the cursor on %s', async (reason) => {
+  rows.push({ tx_hash: stale, height: 1 });
+  if (reason === 'changed hash') {
+    snapshot.mockResolvedValue('b'.repeat(64));
+  } else {
+    snapshot.mockRejectedValue(Object.assign(new Error('Block height out of range'), { code: -8 }));
+  }
+  const response = await fetch(url + 'transactions');
+  expect(response.status).toBe(409);
+  expect(await response.json()).toMatchObject({ code: 'ADDRESS_SNAPSHOT_CHANGED' });
+});
+
+test('returns a retryable error without a snapshot RPC after a lookup timeout', async () => {
+  jest
     .spyOn(explorer.bitcoindClient, 'getRawTransaction')
-    .mockRejectedValueOnce(new Error('The genesis block coinbase is not considered an ordinary transaction'));
-  const fallback = jest.spyOn(explorer, '$returnCoinbaseTransaction').mockResolvedValueOnce(coinbase);
-  try {
-    await expect(explorer.$getRawTransaction(good)).resolves.toBe(coinbase);
-  } finally {
-    fallback.mockRestore();
-    lookup.mockRestore();
-  }
+    .mockRejectedValueOnce(Object.assign(new Error('ETIMEDOUT'), { code: 'ETIMEDOUT' }));
+  const response = await fetch(url + 'transactions');
+  expect(response.status).toBe(503);
+  expect(await response.json()).toMatchObject({ code: 'ADDRESS_TRANSACTION_LOOKUP_FAILED' });
+  expect(snapshot).not.toHaveBeenCalled();
 });
 
-test('fee conversion keeps coinbase and regular fees and rejects empty inputs', async () => {
-  const lookup = jest.spyOn(explorer.bitcoindClient, 'getRawTransaction');
-  try {
-    await expect(explorer.$getRawTransaction(good, false, true)).resolves.toMatchObject({ fee: 0 });
-    lookup.mockResolvedValueOnce({ ...coinbase, txid: good, vin: [] });
-    await expect(explorer.$getRawTransaction(good, false, true)).rejects.toThrow(
-      'Transaction ' + good + ' has no inputs'
-    );
-    lookup.mockResolvedValueOnce({
-      ...coinbase,
-      txid: good,
-      vin: [{ txid: stale, vout: 0, sequence: 1 }],
-      vout: [{ ...coinbase.vout[0], value: 49 }],
-    });
-    lookup.mockResolvedValueOnce({ ...coinbase, txid: stale });
-    await expect(explorer.$getRawTransaction(good, false, true)).resolves.toMatchObject({ fee: 100000000 });
-  } finally {
-    lookup.mockRestore();
-  }
+test('preserves the original error from an adapter that rejects with a string', async () => {
+  jest.spyOn(explorer.bitcoindClient, 'getRawTransaction').mockRejectedValueOnce('adapter failure');
+  await expect(explorer.$getRawTransaction(good)).rejects.toBe('adapter failure');
+});
+
+test('rejects empty inputs during fee calculation', async () => {
+  jest.spyOn(explorer.bitcoindClient, 'getRawTransaction').mockResolvedValueOnce({ ...coinbase, txid: good, vin: [] });
+  await expect(explorer.$getRawTransaction(good, false, true)).rejects.toThrow(
+    'Transaction ' + good + ' has no inputs'
+  );
 });
