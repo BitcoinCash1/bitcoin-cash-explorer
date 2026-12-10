@@ -11,6 +11,7 @@ import { Common } from '../common';
 import { PrevoutCache, PrevoutResolver } from './prevout-cache';
 import type { Client } from '../../rpc-api';
 
+// In regtest, eight cut outspends latency while limiting the impact on other RPCs under saturation.
 const OUTSPENDS_BATCH_SIZE = 8;
 
 class BitcoinApi implements AbstractBitcoinApi {
