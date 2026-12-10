@@ -1,7 +1,23 @@
 /** Tracks background work independently of HTTP connections during shutdown. */
 export class Shutdown {
-  public stopping = false;
+  private controller = new AbortController();
   private active = new Set<Promise<void>>();
+
+  public get stopping(): boolean {
+    return this.signal.aborted;
+  }
+
+  public set stopping(stopping: boolean) {
+    if (stopping) {
+      this.stop();
+    } else if (this.stopping) {
+      this.controller = new AbortController();
+    }
+  }
+
+  public get signal(): AbortSignal {
+    return this.controller.signal;
+  }
 
   public async run(work: () => Promise<void>): Promise<void> {
     if (this.stopping) return;
@@ -16,7 +32,7 @@ export class Shutdown {
   }
 
   public stop(): void {
-    this.stopping = true;
+    this.controller.abort();
   }
 
   public async drain(): Promise<void> {

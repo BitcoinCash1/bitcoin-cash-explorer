@@ -1226,6 +1226,8 @@ class Mining {
    * Index core coinstatsindex
    */
   public async $indexCoinStatsIndex(): Promise<void> {
+    const signal = shutdown.signal;
+    if (signal.aborted) return;
     let timer = new Date().getTime() / 1000;
     let totalIndexed = 0;
     const statsBatchSize = 8;
@@ -1243,9 +1245,20 @@ class Mining {
       for (let offset = 0; offset < indexedBlocks.length; offset += statsBatchSize) {
         if (shutdown.stopping) return;
         const batch = indexedBlocks.slice(offset, offset + statsBatchSize);
-        const replies = await bitcoinClient.batch(
-          batch.map(({ height }) => ({ method: 'gettxoutsetinfo', params: ['none', height] }))
-        );
+        // BCHN runs these lookups serially, so budget one RPC timeout per lookup.
+        const replies = await bitcoinClient
+          .batch(
+            batch.map(({ height }) => ({ method: 'gettxoutsetinfo', params: ['none', height] })),
+            {
+              timeoutPerCall: true,
+              signal,
+            }
+          )
+          .catch((error: unknown) => {
+            if (signal.aborted) return [];
+            throw error;
+          });
+        if (signal.aborted) return;
 
         for (const [index, reply] of replies.entries()) {
           if (shutdown.stopping) return;

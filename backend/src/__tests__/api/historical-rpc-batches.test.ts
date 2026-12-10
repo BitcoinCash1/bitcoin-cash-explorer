@@ -1,8 +1,12 @@
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { setTimeout as delay } from 'node:timers/promises';
 import bitcoinClient from '../../api/bitcoin/bitcoin-client';
 import blocks from '../../api/blocks';
 import mining from '../../api/mining/mining';
 import config from '../../config';
 import repository from '../../repositories/BlocksRepository';
+import { Client } from '../../rpc-api';
 import type { RpcBatchOutcome } from '../../rpc-api/jsonrpc';
 import shutdown from '../../utils/shutdown';
 
@@ -106,6 +110,55 @@ test('coinstats backfill writes matching hashes in order across batches and skip
   expect(update.mock.calls).toEqual(
     heights.filter((height) => height !== 2).map((height) => [hashAt(height), height * 2, 3])
   );
+});
+
+test('coinstats backfill budgets time for eight serial BCHN replies and cancels in-flight work on shutdown', async () => {
+  const rows = heights.slice(0, 8).map((height) => ({ height, hash: hashAt(height) }));
+  jest.spyOn(repository, '$getBlocksMissingCoinStatsIndex').mockResolvedValue(rows);
+  const update = jest.spyOn(repository, '$updateCoinStatsIndexData').mockResolvedValue(undefined);
+  let onBatch: (() => void) | undefined;
+  const server = createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) {
+      body += chunk;
+    }
+    const calls = JSON.parse(body);
+    onBatch?.();
+    const replies = [];
+    for (const {
+      id,
+      params: [, height],
+    } of calls) {
+      await delay(50);
+      if (res.destroyed) return;
+      replies.push({
+        id,
+        result: { height, bestblock: hashAt(height), txouts: height, block_info: { prevout_spent: 0 } },
+      });
+    }
+    res.end(JSON.stringify(replies));
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const rpc = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port, timeout: 200 });
+  const batch = jest.spyOn(bitcoinClient, 'batch').mockImplementation(rpc.batch.bind(rpc));
+  try {
+    const calls = rows.map(({ height }) => ({ method: 'gettxoutsetinfo', params: ['none', height] }));
+    await expect(rpc.batch(calls)).rejects.toMatchObject({ code: 'ETIMEDOUT' });
+    await mining.$indexCoinStatsIndex();
+    expect(update.mock.calls).toEqual(rows.map(({ hash, height }) => [hash, height, 0]));
+
+    update.mockClear();
+    onBatch = () => shutdown.stop();
+    await expect(mining.$indexCoinStatsIndex()).resolves.toBeUndefined();
+    await expect(batch.mock.results.at(-1)?.value).rejects.toMatchObject({ name: 'AbortError' });
+    expect(update).not.toHaveBeenCalled();
+  } finally {
+    rpc.destroy();
+    await new Promise<void>((resolve) => {
+      server.close(() => resolve());
+      server.closeAllConnections();
+    });
+  }
 });
 
 test.each(['shutdown', 'item error'])('coinstats backfill keeps prior writes and stops after %s', async (reason) => {

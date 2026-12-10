@@ -1,5 +1,5 @@
 import commands from './commands';
-import { JsonRPC, RpcBatchCall, RpcBatchOutcome, RpcClientOptions } from './jsonrpc';
+import { JsonRPC, RpcBatchCall, RpcBatchOptions, RpcBatchOutcome, RpcClientOptions } from './jsonrpc';
 
 class RpcClient {
   private readonly rpc: JsonRPC;
@@ -24,8 +24,8 @@ class RpcClient {
     return this.rpc.call(method, args);
   }
 
-  batch(calls: readonly RpcBatchCall[], signal?: AbortSignal): Promise<RpcBatchOutcome[]> {
-    return this.rpc.call(calls, undefined, signal);
+  batch(calls: readonly RpcBatchCall[], options?: RpcBatchOptions): Promise<RpcBatchOutcome[]> {
+    return this.rpc.call(calls, undefined, options);
   }
 }
 

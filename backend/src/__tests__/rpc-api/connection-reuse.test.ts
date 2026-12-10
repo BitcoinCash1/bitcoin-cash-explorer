@@ -122,10 +122,10 @@ test('queued batches expire or abort without sending requests and the pool recov
   const rpc = client(server);
   const busy = Array.from({ length: 16 }, () => rpc.call('busy', []));
   for (let turns = 0; turns < 100 && responses.length < 16; turns++) await pause(5);
-  rpc.opts.timeout = 50;
-  const queued = rpc.call(batchCalls);
+  rpc.opts.timeout = 20;
+  const queued = rpc.call(batchCalls, undefined, { timeoutPerCall: true });
   const controller = new AbortController();
-  const canceled = expect(rpc.call(batchCalls, undefined, controller.signal)).rejects.toMatchObject({
+  const canceled = expect(rpc.call(batchCalls, undefined, { signal: controller.signal })).rejects.toMatchObject({
     name: 'AbortError',
   });
   controller.abort();
@@ -367,11 +367,13 @@ test('aborting an active batch closes its request without a retry and allows ano
   const rpc = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port });
   clients.push(rpc);
   const controller = new AbortController();
-  const pending = expect(rpc.batch(batchCalls, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+  const pending = expect(rpc.batch(batchCalls, { signal: controller.signal })).rejects.toMatchObject({
+    name: 'AbortError',
+  });
   await batchStarted;
   controller.abort();
   await pending;
-  await expect(rpc.batch(batchCalls, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+  await expect(rpc.batch(batchCalls, { signal: controller.signal })).rejects.toMatchObject({ name: 'AbortError' });
   await expect(rpc.batch([])).resolves.toEqual([]);
   await expect(rpc.batch(Array(33).fill(batchCalls[0]))).rejects.toThrow(RangeError);
   await expect(rpc.getBlockCount()).resolves.toBe(42);

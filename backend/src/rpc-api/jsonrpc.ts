@@ -19,9 +19,16 @@ export interface RpcBatchCall {
   params: unknown[];
 }
 
+export interface RpcBatchOptions {
+  signal?: AbortSignal;
+  /** Scale the total deadline by the number of calls in the batch. */
+  timeoutPerCall?: boolean;
+}
+
 export type RpcBatchOutcome = { ok: true; result: unknown } | { ok: false; error: Error & { code: number } };
 
 const MAX_RPC_BATCH_CALLS = 32;
+const MAX_TIMER_MS = 2_147_483_647;
 
 function invalidResponse() {
   return Object.assign(new Error('Invalid JSON-RPC response'), { code: -32603 });
@@ -74,13 +81,14 @@ export class JsonRPC {
   }
 
   call(method: string, params: unknown[]): Promise<any>;
-  call(calls: readonly RpcBatchCall[], params?: undefined, signal?: AbortSignal): Promise<RpcBatchOutcome[]>;
-  call(method: string | readonly RpcBatchCall[], params?: unknown[], signal?: AbortSignal): Promise<any> {
+  call(calls: readonly RpcBatchCall[], params?: undefined, options?: RpcBatchOptions): Promise<RpcBatchOutcome[]>;
+  call(method: string | readonly RpcBatchCall[], params?: unknown[], options?: RpcBatchOptions): Promise<any> {
     return new Promise((resolve, reject) => {
       if (this.destroyed) {
         reject(new Error('RPC client destroyed'));
         return;
       }
+      const { signal, timeoutPerCall } = options ?? {};
       const abortError = () => Object.assign(new Error('RPC batch aborted'), { name: 'AbortError' });
       if (signal?.aborted) {
         reject(abortError());
@@ -110,6 +118,8 @@ export class JsonRPC {
         batchIds = payload.map(({ id }) => id);
       }
       const requestJSON = JSON.stringify(payload);
+      const timeoutMs = this.opts.timeout || 30000;
+      const deadlineMs = timeoutPerCall && batchIds ? Math.min(MAX_TIMER_MS, timeoutMs * batchIds.length) : timeoutMs;
 
       // prepare request options
       const requestOptions: https.RequestOptions = {
@@ -164,11 +174,8 @@ export class JsonRPC {
       this.pending.add(cancel);
 
       // Include agent queueing and the entire response body in the deadline.
-      const reqTimeout = setTimeout(
-        () => timeout('ETIMEDOUT'),
-        Math.max(1, (this.opts.timeout || 30000) - (Date.now() - time))
-      );
-      request.setTimeout(this.opts.timeout || 30000, () => timeout('ESOCKETTIMEDOUT'));
+      const reqTimeout = setTimeout(() => timeout('ETIMEDOUT'), Math.max(1, deadlineMs - (Date.now() - time)));
+      request.setTimeout(deadlineMs, () => timeout('ESOCKETTIMEDOUT'));
       request.on('error', (err) => finish(err));
 
       request.on('response', (response) => {
