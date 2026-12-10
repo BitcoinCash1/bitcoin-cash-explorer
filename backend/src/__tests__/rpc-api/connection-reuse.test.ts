@@ -5,8 +5,14 @@ import { AddressInfo } from 'net';
 import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'fs';
 import { tmpdir } from 'os';
 import { join } from 'path';
-const { JsonRPC } = require('../../rpc-api/jsonrpc');
-const { Client } = require('../../rpc-api/index');
+import { JsonRPC } from '../../rpc-api/jsonrpc';
+import { Client } from '../../rpc-api';
+
+const batchCalls = [
+  { method: 'first', params: ['é'] },
+  { method: 'second', params: [2] },
+  { method: 'third', params: [3] },
+];
 
 const pause = (ms: number) => new Promise((resolve) => realSetTimeout(resolve, ms));
 let servers: (http.Server | https.Server)[];
@@ -107,7 +113,7 @@ test('concurrency is capped at sixteen sockets and queued calls proceed', async 
   expect(peak).toBeLessThanOrEqual(16);
 });
 
-test('absolute deadline expires queued requests without sending them', async () => {
+test('queued batches expire or abort without sending requests and the pool recovers', async () => {
   const responses: http.ServerResponse[] = [];
   const server = await serve((req, res) => {
     req.resume();
@@ -117,7 +123,13 @@ test('absolute deadline expires queued requests without sending them', async () 
   const busy = Array.from({ length: 16 }, () => rpc.call('busy', []));
   for (let turns = 0; turns < 100 && responses.length < 16; turns++) await pause(5);
   rpc.opts.timeout = 50;
-  const queued = rpc.call('expired', []);
+  const queued = rpc.call(batchCalls);
+  const controller = new AbortController();
+  const canceled = expect(rpc.call(batchCalls, undefined, controller.signal)).rejects.toMatchObject({
+    name: 'AbortError',
+  });
+  controller.abort();
+  await canceled;
   await expect(queued).rejects.toMatchObject({ code: 'ETIMEDOUT' });
   responses.forEach((res) => res.end('{"result":42}'));
   await Promise.all(busy);
@@ -139,7 +151,7 @@ test('deadline covers a slowly arriving body after headers', async () => {
   });
   const rpc = client(server, { timeout: 80 });
   const started = Date.now();
-  await expect(rpc.call('slow', [])).rejects.toMatchObject({ code: 'ETIMEDOUT' });
+  await expect(rpc.call(batchCalls)).rejects.toMatchObject({ code: 'ETIMEDOUT' });
   expect(Date.now() - started).toBeLessThan(500);
   expect(rpc.pending.size).toBe(0);
 });
@@ -225,7 +237,7 @@ test('cookie authentication reloads after rejection without retrying the failed 
 
 test('client destroy is idempotent, closes sockets and rejects active, queued and future calls', async () => {
   const server = await serve((req) => req.resume());
-  const wrapped = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port });
+  const wrapped: any = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port });
   clients.push(wrapped);
   const calls = Array.from({ length: 20 }, () => wrapped.getBlockCount());
   const results = Promise.allSettled(calls);
@@ -253,27 +265,117 @@ test('transport resets reject once without retries and the next call reconnects'
   await expect(rpc.call('recovery', [])).resolves.toBe(42);
 });
 
-test('batch payload and first-result behavior remain unchanged', async () => {
-  let payload;
+test('typed client returns every outcome in request order and shares the authenticated socket with cmd', async () => {
+  let connections = 0;
   const server = await serve(async (req, res) => {
+    expect(req.headers.authorization).toBe('Basic ' + Buffer.from('rpc:secret').toString('base64'));
     let body = '';
-    for await (const chunk of req) body += chunk;
-    payload = JSON.parse(body);
-    res.end(JSON.stringify([{ result: 'first' }, { result: 'second' }]));
+    for await (const chunk of req) {
+      body += chunk;
+    }
+    const payload = JSON.parse(body);
+    if (!Array.isArray(payload)) {
+      res.end(JSON.stringify({ result: payload.method }));
+      return;
+    }
+    expect(payload).toMatchObject(batchCalls);
+    const reply = Buffer.from(
+      JSON.stringify([
+        { id: payload[2].id, result: null, error: null },
+        { id: payload[0].id, result: 'première', error: null },
+        { id: payload[1].id, result: null, error: { code: -8, message: 'bad parameter' } },
+      ])
+    );
+    const split = reply.indexOf('è') + 1;
+    res.write(reply.subarray(0, split));
+    res.end(reply.subarray(split));
   });
-  const rpc = client(server);
-  await expect(
-    rpc.call([
-      { method: 'one', params: [1] },
-      { method: 'two', params: [2] },
-    ])
-  ).resolves.toBe('first');
-  expect(payload).toMatchObject([
-    { method: 'one', params: [1] },
-    { method: 'two', params: [2] },
+  server.on('connection', () => connections++);
+  const rpc = new Client({
+    host: '127.0.0.1',
+    port: (server.address() as AddressInfo).port,
+    user: 'rpc',
+    pass: 'secret',
+  });
+  clients.push(rpc);
+  await expect(rpc.cmd('getblockcount')).resolves.toBe('getblockcount');
+  await expect(rpc.batch(batchCalls)).resolves.toEqual([
+    { ok: true, result: 'première' },
+    { ok: false, error: expect.objectContaining({ code: -8, message: 'bad parameter' }) },
+    { ok: true, result: null },
   ]);
-  expect(payload[0].id).toMatch(/-0$/);
-  expect(payload[1].id).toMatch(/-1$/);
+  await expect(rpc.cmd(batchCalls)).resolves.toHaveLength(3);
+  expect(connections).toBe(1);
+});
+
+test.each(['missing reply', 'missing ID', 'duplicate ID', 'unexpected ID', 'missing result', 'malformed error'])(
+  'rejects a malformed batch with %s and permits another RPC',
+  async (defect) => {
+    const server = await serve(async (req, res) => {
+      let body = '';
+      for await (const chunk of req) {
+        body += chunk;
+      }
+      const payload = JSON.parse(body);
+      if (!Array.isArray(payload)) {
+        res.end('{"result":42}');
+        return;
+      }
+
+      const replies = payload.map(({ id }) => ({ id, result: null }));
+      switch (defect) {
+        case 'missing reply':
+          replies.pop();
+          break;
+        case 'missing ID':
+          delete replies[1].id;
+          break;
+        case 'duplicate ID':
+          replies[1].id = replies[0].id;
+          break;
+        case 'unexpected ID':
+          replies[1].id = 'unexpected';
+          break;
+        case 'missing result':
+          delete replies[1].result;
+          break;
+        case 'malformed error':
+          replies[1].error = { code: 'bad', message: 'bad' };
+          break;
+      }
+      res.end(JSON.stringify(replies));
+    });
+    const rpc = client(server);
+    await expect(rpc.call(batchCalls)).rejects.toMatchObject({ code: -32603 });
+    await expect(rpc.call('recovery', [])).resolves.toBe(42);
+  }
+);
+
+test('aborting an active batch closes its request without a retry and allows another RPC', async () => {
+  let requests = 0;
+  let notifyBatchStarted!: () => void;
+  const batchStarted = new Promise<void>((resolve) => (notifyBatchStarted = resolve));
+  const server = await serve((req, res) => {
+    if (++requests === 1) {
+      req.resume();
+      res.write('[');
+      notifyBatchStarted();
+    } else {
+      success(req, res);
+    }
+  });
+  const rpc = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port });
+  clients.push(rpc);
+  const controller = new AbortController();
+  const pending = expect(rpc.batch(batchCalls, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+  await batchStarted;
+  controller.abort();
+  await pending;
+  await expect(rpc.batch(batchCalls, controller.signal)).rejects.toMatchObject({ name: 'AbortError' });
+  await expect(rpc.batch([])).resolves.toEqual([]);
+  await expect(rpc.batch(Array(33).fill(batchCalls[0]))).rejects.toThrow(RangeError);
+  await expect(rpc.getBlockCount()).resolves.toBe(42);
+  expect(requests).toBe(2);
 });
 
 test('destroy also closes retained idle sockets', async () => {

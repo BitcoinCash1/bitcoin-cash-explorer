@@ -1,70 +1,41 @@
-const commands = require('./commands');
-const rpc = require('./jsonrpc');
+import commands from './commands';
+import { JsonRPC, RpcBatchCall, RpcBatchOutcome, RpcClientOptions } from './jsonrpc';
 
-// ===----------------------------------------------------------------------===//
-// JsonRPC
-// ===----------------------------------------------------------------------===//
-function Client(opts) {
-  // @ts-ignore
-  this.rpc = new rpc.JsonRPC(opts);
-}
+class RpcClient {
+  private readonly rpc: JsonRPC;
 
-Client.prototype.destroy = function () {
-  this.rpc.destroy();
-};
-
-// ===----------------------------------------------------------------------===//
-// cmd
-// ===----------------------------------------------------------------------===//
-Client.prototype.cmd = function () {
-  const args = [].slice.call(arguments);
-  const cmd = args.shift();
-
-  callRpc(cmd, args, this.rpc);
-};
-
-// ===----------------------------------------------------------------------===//
-// callRpc
-// ===----------------------------------------------------------------------===//
-function callRpc(cmd, args, rpc) {
-  let fn = args[args.length - 1];
-
-  // If the last argument is a callback, pop it from the args list
-  if (typeof fn === 'function') {
-    args.pop();
-  } else {
-    fn = function () {};
+  constructor(options?: RpcClientOptions) {
+    this.rpc = new JsonRPC(options);
   }
 
-  return rpc.call(
-    cmd,
-    args,
-    function () {
-      const args = [].slice.call(arguments);
-      // @ts-ignore
-      args.unshift(null);
-      // @ts-ignore
-      fn.apply(this, args);
-    },
-    function (err) {
-      fn(err);
+  destroy(): void {
+    this.rpc.destroy();
+  }
+
+  cmd(method: string, ...args: unknown[]): Promise<any>;
+  cmd(calls: readonly RpcBatchCall[]): Promise<RpcBatchOutcome[]>;
+  cmd(method: string | readonly RpcBatchCall[], ...args: unknown[]): Promise<any> {
+    if (typeof method !== 'string') {
+      return this.batch(method);
     }
-  );
+    if (typeof args.at(-1) === 'function') {
+      args.pop();
+    }
+    return this.rpc.call(method, args);
+  }
+
+  batch(calls: readonly RpcBatchCall[], signal?: AbortSignal): Promise<RpcBatchOutcome[]> {
+    return this.rpc.call(calls, undefined, signal);
+  }
 }
 
-// ===----------------------------------------------------------------------===//
-// Initialize wrappers
-// ===----------------------------------------------------------------------===//
-(function () {
-  for (const protoFn in commands) {
-    (function (protoFn) {
-      Client.prototype[protoFn] = function () {
-        const args = [].slice.call(arguments);
-        return callRpc(commands[protoFn], args, this.rpc);
-      };
-    })(protoFn);
-  }
-})();
+type CommandName = keyof typeof commands;
+export type Client = RpcClient & Record<CommandName, (...args: unknown[]) => Promise<any>>;
+export const Client = RpcClient as new (options?: RpcClientOptions) => Client;
 
-// Export!
-module.exports.Client = Client;
+const commandWrappers = RpcClient.prototype as Client;
+for (const name of Object.keys(commands) as CommandName[]) {
+  commandWrappers[name] = function (this: Client, ...args: unknown[]) {
+    return this.cmd(commands[name], ...args);
+  };
+}

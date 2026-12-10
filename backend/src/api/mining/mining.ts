@@ -18,6 +18,7 @@ import database from '../../database';
 import blocks from '../blocks';
 import valkeyCache from '../valkey-cache';
 import { getAsertAnchorHeight } from '../difficulty-adjustment';
+import type { IBitcoinApi } from '../bitcoin/bitcoin-api.interface';
 
 interface DifficultyBlock {
   timestamp: number;
@@ -1227,6 +1228,7 @@ class Mining {
   public async $indexCoinStatsIndex(): Promise<void> {
     let timer = new Date().getTime() / 1000;
     let totalIndexed = 0;
+    const statsBatchSize = 8;
 
     const blockchainInfo = await bitcoinClient.getBlockchainInfo();
     let currentBlockHeight = blockchainInfo.blocks;
@@ -1238,23 +1240,48 @@ class Mining {
         currentBlockHeight - 10000
       );
 
-      for (const block of indexedBlocks) {
+      for (let offset = 0; offset < indexedBlocks.length; offset += statsBatchSize) {
         if (shutdown.stopping) return;
-        const txoutset = await bitcoinClient.getTxoutSetinfo('none', block.height);
-        await BlocksRepository.$updateCoinStatsIndexData(
-          block.hash,
-          txoutset.txouts,
-          Math.round(txoutset.block_info.prevout_spent * 100000000)
+        const batch = indexedBlocks.slice(offset, offset + statsBatchSize);
+        const replies = await bitcoinClient.batch(
+          batch.map(({ height }) => ({ method: 'gettxoutsetinfo', params: ['none', height] }))
         );
-        ++totalIndexed;
 
-        const elapsedSeconds = Math.max(1, new Date().getTime() / 1000 - timer);
-        if (elapsedSeconds > 5) {
-          logger.info(
-            `Indexing coinstatsindex data for block #${block.height}. Indexed ${totalIndexed} blocks.`,
-            logger.tags.mining
+        for (const [index, reply] of replies.entries()) {
+          if (shutdown.stopping) return;
+          if (!reply.ok) {
+            throw reply.error;
+          }
+          const block = batch[index];
+          const txoutset = reply.result as IBitcoinApi.CoinStats | null;
+          if (
+            !txoutset ||
+            typeof txoutset.bestblock !== 'string' ||
+            txoutset.height !== block.height ||
+            !Number.isSafeInteger(txoutset.txouts) ||
+            !Number.isFinite(txoutset.block_info?.prevout_spent)
+          ) {
+            throw new Error(`Invalid gettxoutsetinfo result for height ${block.height}`);
+          }
+          // A reorg can change the active hash for a height while the backfill is running.
+          if (txoutset.bestblock !== block.hash) {
+            continue;
+          }
+          await BlocksRepository.$updateCoinStatsIndexData(
+            block.hash,
+            txoutset.txouts,
+            Math.round(txoutset.block_info.prevout_spent * 100000000)
           );
-          timer = new Date().getTime() / 1000;
+          ++totalIndexed;
+
+          const elapsedSeconds = Math.max(1, new Date().getTime() / 1000 - timer);
+          if (elapsedSeconds > 5) {
+            logger.info(
+              `Indexing coinstatsindex data for block #${block.height}. Indexed ${totalIndexed} blocks.`,
+              logger.tags.mining
+            );
+            timer = new Date().getTime() / 1000;
+          }
         }
       }
 

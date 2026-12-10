@@ -9,6 +9,9 @@ import transactionUtils from '../transaction-utils';
 import { Common } from '../common';
 
 import { PrevoutCache, PrevoutResolver } from './prevout-cache';
+import type { Client } from '../../rpc-api';
+
+const OUTSPENDS_BATCH_SIZE = 8;
 
 class BitcoinApi implements AbstractBitcoinApi {
   private rawMempoolCache: IBitcoinApi.RawMempool | null = null;
@@ -293,21 +296,32 @@ class BitcoinApi implements AbstractBitcoinApi {
   }
 
   async $getOutspends(txId: string, maxOutputs = Infinity): Promise<IPublicApi.Outspend[]> {
-    const outSpends: IPublicApi.Outspend[] = [];
     const tx = (await this.$getRawTransaction(txId, false, false)) as IPublicApi.Transaction;
-    if (tx.vout.length > maxOutputs) {
+    const outputCount = tx.vout.length;
+    if (outputCount > maxOutputs) {
       throw new Error('Too many outputs requested');
     }
-    for (let i = 0; i < tx.vout.length; i++) {
-      if (tx.status && tx.status.block_height === 0) {
-        outSpends.push({
-          spent: false,
-        });
-      } else {
-        const txOut = await this.bitcoindClient.getTxOut(txId, i);
-        outSpends.push({
-          spent: txOut === null,
-        });
+    if (tx.status?.block_height === 0) {
+      return Array.from({ length: outputCount }, () => ({ spent: false }));
+    }
+
+    const client: Pick<Client, 'getTxOut' | 'batch'> = this.bitcoindClient;
+    const outSpends: IPublicApi.Outspend[] = [];
+    for (let start = 0; start < outputCount; start += OUTSPENDS_BATCH_SIZE) {
+      const length = Math.min(OUTSPENDS_BATCH_SIZE, outputCount - start);
+      if (length === 1) {
+        const txOut = await client.getTxOut(txId, start);
+        outSpends.push({ spent: txOut === null });
+        continue;
+      }
+
+      const calls = Array.from({ length }, (_, i) => ({ method: 'gettxout', params: [txId, start + i] }));
+      const outcomes = await client.batch(calls);
+      for (const outcome of outcomes) {
+        if (!outcome.ok) {
+          throw outcome.error;
+        }
+        outSpends.push({ spent: outcome.result === null });
       }
     }
     return outSpends;

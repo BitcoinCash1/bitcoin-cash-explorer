@@ -339,13 +339,14 @@ class Blocks {
     extras.header = header;
 
     const coinStatsIndex = indexer.isBCHNIndexReady('coinstatsindex');
+    extras.utxoSetSize = null;
+    extras.totalInputAmt = null;
     if (coinStatsIndex !== null && coinStatsIndex.best_block_height >= block.height) {
-      const txoutset = await bitcoinClient.getTxoutSetinfo('none', block.height);
-      extras.utxoSetSize = txoutset.txouts;
-      extras.totalInputAmt = Math.round(txoutset.block_info.prevout_spent * 100000000);
-    } else {
-      extras.utxoSetSize = null;
-      extras.totalInputAmt = null;
+      const txoutset: IBitcoinApi.CoinStats = await bitcoinClient.getTxoutSetinfo('none', block.height);
+      if (txoutset.bestblock === block.id) {
+        extras.utxoSetSize = txoutset.txouts;
+        extras.totalInputAmt = Math.round(txoutset.block_info.prevout_spent * 100000000);
+      }
     }
 
     if (['mainnet', 'testnet4', 'chipnet', 'scalenet'].includes(config.EXPLORER.NETWORK)) {
@@ -1011,6 +1012,7 @@ class Blocks {
       loadingIndicators.setProgress('block-indexing', 0);
 
       const chunkSize = 10000;
+      const hashBatchSize = 8;
       let totalIndexed = await blocksRepository.$blockCountBetweenHeight(currentBlockHeight, lastBlockToIndex);
       let indexedThisRun = 0;
       let newlyIndexed = 0;
@@ -1035,45 +1037,76 @@ class Blocks {
           logger.tags.mining
         );
 
-        for (const blockHeight of missingBlockHeights) {
+        for (let offset = 0; offset < missingBlockHeights.length; offset += hashBatchSize) {
           if (shutdown.stopping) return false;
-          if (blockHeight < lastBlockToIndex) {
-            break;
-          }
-          ++indexedThisRun;
-          ++totalIndexed;
-          const elapsedSeconds = Date.now() / 1000 - timer;
-          if (elapsedSeconds > 5 || blockHeight === lastBlockToIndex) {
-            const runningFor = Date.now() / 1000 - startedAt;
-            const blockPerSeconds = indexedThisRun / elapsedSeconds;
-            const progress = Math.round((totalIndexed / indexingBlockAmount) * 10000) / 100;
-            logger.debug(
-              `Indexing block #${blockHeight} | ~${blockPerSeconds.toFixed(
-                2
-              )} blocks/sec | total: ${totalIndexed}/${indexingBlockAmount} (${progress.toFixed(
-                2
-              )}%) | elapsed: ${runningFor.toFixed(2)} seconds`,
-              logger.tags.mining
-            );
-            timer = Date.now() / 1000;
-            indexedThisRun = 0;
-            loadingIndicators.setProgress('block-indexing', progress, false);
-          }
-          const blockHash = await bitcoinApi.$getBlockHash(blockHeight);
-          const block: IPublicApi.Block = await bitcoinApi.$getBlock(blockHash);
-          const transactions = await this.$getTransactionsExtended(
-            blockHash,
-            block.height,
-            block.timestamp,
-            !block.stale,
-            null,
-            true,
-            block.stale
+          const heights = missingBlockHeights.slice(offset, offset + hashBatchSize);
+          const hashes = await bitcoinClient.batch(
+            heights.map((height) => ({ method: 'getblockhash', params: [height] }))
           );
-          const blockExtended = await this.$getBlockExtended(block, transactions);
 
-          newlyIndexed++;
-          await blocksRepository.$saveBlockInDatabase(blockExtended);
+          for (const [index, reply] of hashes.entries()) {
+            if (shutdown.stopping) return false;
+            if (!reply.ok) {
+              throw reply.error;
+            }
+            const blockHeight = heights[index];
+            const blockHash = reply.result;
+            if (typeof blockHash !== 'string') {
+              throw new Error(`Invalid getblockhash result for height ${blockHeight}`);
+            }
+
+            // A prefetched hash may already be stale. Use a fresh verbosity-1 read
+            // for confirmation status and reuse the transaction IDs it returns.
+            const rpcBlock: IBitcoinApi.Block = await bitcoinClient.getBlock(blockHash, 1);
+            if (rpcBlock.hash !== blockHash || rpcBlock.height !== blockHeight || rpcBlock.confirmations <= 0) {
+              logger.debug(
+                `Active chain changed while indexing block #${blockHeight} (${blockHash})`,
+                logger.tags.mining
+              );
+              return false;
+            }
+            if (shutdown.stopping) return false;
+            ++indexedThisRun;
+            ++totalIndexed;
+            const elapsedSeconds = Date.now() / 1000 - timer;
+            if (elapsedSeconds > 5 || blockHeight === lastBlockToIndex) {
+              const runningFor = Date.now() / 1000 - startedAt;
+              const blockPerSeconds = indexedThisRun / elapsedSeconds;
+              const progress = Math.round((totalIndexed / indexingBlockAmount) * 10000) / 100;
+              logger.debug(
+                `Indexing block #${blockHeight} | ~${blockPerSeconds.toFixed(
+                  2
+                )} blocks/sec | total: ${totalIndexed}/${indexingBlockAmount} (${progress.toFixed(
+                  2
+                )}%) | elapsed: ${runningFor.toFixed(2)} seconds`,
+                logger.tags.mining
+              );
+              timer = Date.now() / 1000;
+              indexedThisRun = 0;
+              loadingIndicators.setProgress('block-indexing', progress, false);
+            }
+            const block = BitcoinApi.convertBlock(rpcBlock);
+            const transactions = await this.$getTransactionsExtended(
+              blockHash,
+              block.height,
+              block.timestamp,
+              true,
+              rpcBlock.tx,
+              true
+            );
+            const blockExtended = await this.$getBlockExtended(block, transactions);
+
+            // Metadata takes additional RPCs to prepare, so check the active hash again before writing.
+            if ((await bitcoinClient.getBlockHash(blockHeight)) !== blockHash) {
+              logger.debug(
+                `Active chain changed before saving block #${blockHeight} (${blockHash})`,
+                logger.tags.mining
+              );
+              return false;
+            }
+            await blocksRepository.$saveBlockInDatabase(blockExtended);
+            newlyIndexed++;
+          }
         }
 
         currentBlockHeight -= chunkSize;

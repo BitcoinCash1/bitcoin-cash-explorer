@@ -1227,9 +1227,12 @@ class BlocksRepository {
   }
 
   /**
-   * Get all indexed blocsk with missing coinstatsindex data
+   * Get all indexed blocks with missing coinstatsindex data
    */
-  public async $getBlocksMissingCoinStatsIndex(maxHeight: number, minHeight: number): Promise<any> {
+  public async $getBlocksMissingCoinStatsIndex(
+    maxHeight: number,
+    minHeight: number
+  ): Promise<{ height: number; hash: string }[]> {
     try {
       const [blocks] = await DB.query(`
         SELECT height, hash
@@ -1237,7 +1240,7 @@ class BlocksRepository {
         WHERE height >= ${minHeight} AND height <= ${maxHeight} AND
           (utxoset_size IS NULL OR total_input_amt IS NULL) AND stale = 0
       `);
-      return blocks;
+      return blocks as { height: number; hash: string }[];
     } catch (e) {
       logger.err(`Cannot get blocks with missing coinstatsindex. Reason: ` + (e instanceof Error ? e.message : e));
       return [];
