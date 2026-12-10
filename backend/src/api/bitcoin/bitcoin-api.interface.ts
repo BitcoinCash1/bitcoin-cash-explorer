@@ -47,7 +47,7 @@ export namespace IBitcoinApi {
     version: number; //  (numeric) The block version
     versionHex: string; //  (string) The block version formatted in hexadecimal
     merkleroot: string; //  (string) The merkle root
-    tx: string[]; // Transaction IDs returned at verbosity 1
+    tx: string[]; //  (array of string) The transaction IDs returned at verbosity 1
     time: number; //  (numeric) The block time expressed in UNIX epoch time
     mediantime: number; //  (numeric) The median block time expressed in UNIX epoch time
     nonce: number; //  (numeric) The nonce
