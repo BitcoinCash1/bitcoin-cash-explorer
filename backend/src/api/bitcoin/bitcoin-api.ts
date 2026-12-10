@@ -296,6 +296,11 @@ class BitcoinApi implements AbstractBitcoinApi {
     return this.bitcoindClient.submitPackage(rawTransactions, allowhighfees);
   }
 
+  /**
+   * Return the spent status of each output in transaction order.
+   * @param maxOutputs - Remaining request budget, checked before any output lookup.
+   * @throws If the transaction exceeds the budget or any required RPC fails.
+   */
   async $getOutspends(txId: string, maxOutputs = Infinity): Promise<IPublicApi.Outspend[]> {
     const tx = (await this.$getRawTransaction(txId, false, false)) as IPublicApi.Transaction;
     const outputCount = tx.vout.length;

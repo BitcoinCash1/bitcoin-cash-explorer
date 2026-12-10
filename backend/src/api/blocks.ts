@@ -994,7 +994,10 @@ class Blocks {
   }
 
   /**
-   * [INDEXING] Index all blocks metadata for the mining dashboard
+   * Backfill missing canonical block metadata for the mining dashboard.
+   * Resolve hashes in bounded batches and process blocks in the repository's order.
+   * @returns Whether chain validation passed. Returns false if shutdown starts
+   * or a block leaves the active chain while it is being indexed.
    */
   public async $generateBlockDatabase(): Promise<boolean> {
     try {

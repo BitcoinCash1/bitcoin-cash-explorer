@@ -34,6 +34,11 @@ function invalidResponse() {
   return Object.assign(new Error('Invalid JSON-RPC response'), { code: -32603 });
 }
 
+/**
+ * Validate that each request ID has exactly one reply and restore request order.
+ * A successful null result and an RPC error are both valid outcomes.
+ * @throws If any reply is malformed or has a missing, duplicate, or unexpected ID.
+ */
 function decodeBatch(decoded: unknown, ids: string[]): RpcBatchOutcome[] {
   if (!Array.isArray(decoded) || decoded.length !== ids.length) {
     throw invalidResponse();
@@ -80,7 +85,13 @@ export class JsonRPC {
     this.agent = new this.http.Agent({ keepAlive: true, maxSockets: 16, maxFreeSockets: 4, scheduling: 'lifo' });
   }
 
+  /** Resolve with one RPC result or reject on an RPC or transport error. */
   call(method: string, params: unknown[]): Promise<any>;
+  /**
+   * Send a batch through the shared connection pool under one deadline covering
+   * socket queueing and the complete response. Reject on a transport failure or
+   * malformed batch response and return individual RPC errors as outcomes.
+   */
   call(calls: readonly RpcBatchCall[], params?: undefined, options?: RpcBatchOptions): Promise<RpcBatchOutcome[]>;
   call(method: string | readonly RpcBatchCall[], params?: unknown[], options?: RpcBatchOptions): Promise<any> {
     return new Promise((resolve, reject) => {

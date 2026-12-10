@@ -1223,7 +1223,9 @@ class Mining {
   }
 
   /**
-   * Index core coinstatsindex
+   * Backfill missing coin statistics from BCHN's coinstatsindex.
+   * Write each result by block hash after checking that it matches the database row.
+   * Shutdown cancels the in-flight RPC batch and preserves completed writes.
    */
   public async $indexCoinStatsIndex(): Promise<void> {
     const signal = shutdown.signal;
