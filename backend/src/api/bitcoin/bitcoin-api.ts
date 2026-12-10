@@ -10,6 +10,7 @@ import { Common } from '../common';
 
 import { PrevoutCache, PrevoutResolver } from './prevout-cache';
 import type { Client } from '../../rpc-api';
+import shutdown from '../../utils/shutdown';
 
 // In regtest, eight cut outspends latency while limiting the impact on other RPCs under saturation.
 const OUTSPENDS_BATCH_SIZE = 8;
@@ -322,7 +323,8 @@ class BitcoinApi implements AbstractBitcoinApi {
       }
 
       const calls = Array.from({ length }, (_, i) => ({ method: 'gettxout', params: [txId, start + i] }));
-      const outcomes = await client.batch(calls);
+      // BCHN runs the output lookups serially within the batch.
+      const outcomes = await client.batch(calls, { timeoutPerCall: true, signal: shutdown.signal });
       for (const outcome of outcomes) {
         if (!outcome.ok) {
           throw outcome.error;

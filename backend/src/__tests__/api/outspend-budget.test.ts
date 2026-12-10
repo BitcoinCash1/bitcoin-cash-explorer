@@ -1,10 +1,15 @@
 jest.mock('../../api/blocks', () => ({ __esModule: true, default: {} }));
 jest.mock('../../api/bitcoin/bitcoin-api-factory', () => ({ __esModule: true, default: {} }));
+import express from 'express';
+import { createServer, Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { setTimeout as delay } from 'node:timers/promises';
 import BitcoinApi from '../../api/bitcoin/bitcoin-api';
 import ElectrumApi from '../../api/bitcoin/electrum-api';
 import bitcoinApi from '../../api/bitcoin/bitcoin-api-factory';
 import routes from '../../api/bitcoin/bitcoin.routes';
 import config from '../../config';
+import { Client } from '../../rpc-api';
 import type { RpcBatchCall, RpcBatchOutcome } from '../../rpc-api/jsonrpc';
 
 function fixture(outputs: Record<string, number>) {
@@ -139,6 +144,61 @@ test('both public routes preserve output order and return 500 for a failed item 
     await (routes as any)[method](request, res);
     expect(res.status).toHaveBeenCalledWith(500);
     expect(res.json.mock.calls).toEqual([[{ error: expect.stringMatching(/^Failed to get /) }]]);
+  }
+});
+
+test('both public outspends routes allow eight serial BCHN replies to exceed the single-call timeout', async () => {
+  const txid = '1'.repeat(64);
+  const calls = Array.from({ length: 8 }, (_, vout) => ({ method: 'gettxout', params: [txid, vout] }));
+  const rpcServer = createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) {
+      body += chunk;
+    }
+    const request = JSON.parse(body);
+    const batch = Array.isArray(request) ? request : [request];
+    await delay(batch.length * 50);
+    const replies = batch.map(({ id, params: [, vout] }) => ({ id, result: vout % 2 ? null : { confirmations: 1 } }));
+    res.end(JSON.stringify(Array.isArray(request) ? replies : replies[0]));
+  });
+  const app = express();
+  routes.initRoutes(app);
+  const apiServer = createServer(app);
+  const servers = [rpcServer, apiServer];
+  await Promise.all(servers.map((server) => new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))));
+  const port = (server: Server) => (server.address() as AddressInfo).port;
+  const rpc = new Client({ host: '127.0.0.1', port: port(rpcServer), timeout: 200 });
+  try {
+    const actual = new BitcoinApi(rpc);
+    jest.spyOn(actual, '$getRawTransaction').mockResolvedValue({
+      vout: Array.from({ length: calls.length }, () => ({})),
+      status: { block_height: 1 },
+    } as any);
+    Object.assign(bitcoinApi, {
+      $getOutspends: actual.$getOutspends.bind(actual),
+      $getBatchedOutspends: actual.$getBatchedOutspends.bind(actual),
+    });
+
+    await expect(rpc.batch(calls)).rejects.toMatchObject({ code: 'ETIMEDOUT' });
+    const base = `http://127.0.0.1:${port(apiServer)}${config.EXPLORER.API_URL_PREFIX}`;
+    const expected = calls.map(({ params: [, vout] }) => ({ spent: Number(vout) % 2 === 1 }));
+    const responses = await Promise.all([
+      fetch(`${base}tx/${txid}/outspends`),
+      fetch(`${base}txs/outspends?txids=${txid}`),
+    ]);
+    expect(responses.map(({ status }) => status)).toEqual([200, 200]);
+    await expect(Promise.all(responses.map((response) => response.json()))).resolves.toEqual([expected, [expected]]);
+  } finally {
+    rpc.destroy();
+    await Promise.all(
+      servers.map(
+        (server) =>
+          new Promise<void>((resolve) => {
+            server.close(() => resolve());
+            server.closeAllConnections();
+          })
+      )
+    );
   }
 });
 
