@@ -21,7 +21,7 @@ export class Hex2asciiPipe implements PipeTransform {
 
   transform(
     input: string,
-    mode: ScriptPreviewMode = 'compact',
+    mode: ScriptPreviewMode = 'readable',
     limit = Infinity
   ): string {
     if (mode === 'readable') {

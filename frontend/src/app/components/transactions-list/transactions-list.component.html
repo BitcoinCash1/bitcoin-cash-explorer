@@ -280,10 +280,7 @@
                             toggleScriptBytes(tx.txid + '-vin-' + vindex)
                           "
                         >
-                          {{
-                            (vin.scriptsig | hex2ascii: "readable") ||
-                              viewBytesLabel
-                          }}
+                          {{ (vin.scriptsig | hex2ascii) || viewBytesLabel }}
                         </button></ng-container
                       >
                       <ng-container
@@ -745,7 +742,7 @@
                           "
                         >
                           {{
-                            (vout.scriptpubkey_asm | hex2ascii: "readable") ||
+                            (vout.scriptpubkey_asm | hex2ascii) ||
                               viewBytesLabel
                           }}
                         </button>
