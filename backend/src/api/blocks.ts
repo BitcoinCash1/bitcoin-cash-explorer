@@ -1000,6 +1000,8 @@ class Blocks {
    * or a block leaves the active chain while it is being indexed.
    */
   public async $generateBlockDatabase(): Promise<boolean> {
+    const signal = shutdown.signal;
+    if (signal.aborted) return false;
     try {
       const blockchainInfo = await bitcoinClient.getBlockchainInfo();
       let currentBlockHeight = blockchainInfo.blocks;
@@ -1044,7 +1046,8 @@ class Blocks {
           if (shutdown.stopping) return false;
           const heights = missingBlockHeights.slice(offset, offset + hashBatchSize);
           const hashes = await bitcoinClient.batch(
-            heights.map((height) => ({ method: 'getblockhash', params: [height] }))
+            heights.map((height) => ({ method: 'getblockhash', params: [height] })),
+            { timeoutPerCall: true, signal }
           );
 
           for (const [index, reply] of hashes.entries()) {
@@ -1121,6 +1124,7 @@ class Blocks {
       }
       loadingIndicators.setProgress('block-indexing', 100);
     } catch (e) {
+      if (signal.aborted) return false;
       logger.err(
         'Block indexing failed. Trying again in 10 seconds. Reason: ' + (e instanceof Error ? e.message : e),
         logger.tags.mining

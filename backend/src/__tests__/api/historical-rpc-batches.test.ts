@@ -14,6 +14,34 @@ const hashAt = (height: number) => height.toString(16).padStart(64, '0');
 const heights = Array.from({ length: 10 }, (_, i) => i + 1);
 const txids = ['coinbase', 'transaction'];
 
+async function serveSerialRpc(resultFor: (params: unknown[]) => unknown, onRequest?: () => void) {
+  const server = createServer(async (req, res) => {
+    let body = '';
+    for await (const chunk of req) {
+      body += chunk;
+    }
+    const request = JSON.parse(body);
+    onRequest?.();
+    const calls = Array.isArray(request) ? request : [request];
+    await delay(calls.length * 50);
+    if (res.destroyed) return;
+    const replies = calls.map(({ id, params }) => ({ id, result: resultFor(params) }));
+    res.end(JSON.stringify(Array.isArray(request) ? replies : replies[0]));
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const rpc = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port, timeout: 200 });
+  return {
+    rpc,
+    close: async () => {
+      rpc.destroy();
+      await new Promise<void>((resolve) => {
+        server.close(() => resolve());
+        server.closeAllConnections();
+      });
+    },
+  };
+}
+
 function blockIndexingFixture(staleHeight?: number) {
   jest.spyOn(repository, '$blockCountBetweenHeight').mockResolvedValue(0);
   jest.spyOn(repository, '$getMissingBlocksBetweenHeights').mockResolvedValue(heights);
@@ -92,6 +120,35 @@ test('block indexing stops at a prefetched hash that left the active chain', asy
   expect(save.mock.calls.map(([block]) => block.id)).toEqual([hashAt(1)]);
 });
 
+test('block indexing budgets time for eight serial hash lookups and cancels in-flight work on shutdown', async () => {
+  const batchHeights = heights.slice(0, 8);
+  const { hashes, save } = blockIndexingFixture();
+  jest.mocked(repository.$getMissingBlocksBetweenHeights).mockResolvedValue(batchHeights);
+  let onBatch: (() => void) | undefined;
+  const { rpc, close } = await serveSerialRpc(
+    ([height]) => hashAt(Number(height)),
+    () => onBatch?.()
+  );
+  hashes.mockImplementation(rpc.batch.bind(rpc));
+  try {
+    for (const height of batchHeights) {
+      await expect(rpc.getBlockHash(height)).resolves.toBe(hashAt(height));
+    }
+    const calls = batchHeights.map((height) => ({ method: 'getblockhash', params: [height] }));
+    await expect(rpc.batch(calls)).rejects.toMatchObject({ code: 'ETIMEDOUT' });
+    await expect(blocks.$generateBlockDatabase()).resolves.toBe(true);
+    expect(save.mock.calls.map(([block]) => block.id)).toEqual(batchHeights.map(hashAt));
+
+    save.mockClear();
+    onBatch = () => shutdown.stop();
+    await expect(blocks.$generateBlockDatabase()).resolves.toBe(false);
+    await expect(hashes.mock.results.at(-1)?.value).rejects.toMatchObject({ name: 'AbortError' });
+    expect(save).not.toHaveBeenCalled();
+  } finally {
+    await close();
+  }
+});
+
 test('block indexing checks that a prepared block is still canonical before saving it', async () => {
   const { activeHash, transactions, save } = blockIndexingFixture();
   activeHash.mockResolvedValueOnce(hashAt(99));
@@ -117,29 +174,10 @@ test('coinstats backfill budgets time for eight serial BCHN replies and cancels 
   jest.spyOn(repository, '$getBlocksMissingCoinStatsIndex').mockResolvedValue(rows);
   const update = jest.spyOn(repository, '$updateCoinStatsIndexData').mockResolvedValue(undefined);
   let onBatch: (() => void) | undefined;
-  const server = createServer(async (req, res) => {
-    let body = '';
-    for await (const chunk of req) {
-      body += chunk;
-    }
-    const calls = JSON.parse(body);
-    onBatch?.();
-    const replies = [];
-    for (const {
-      id,
-      params: [, height],
-    } of calls) {
-      await delay(50);
-      if (res.destroyed) return;
-      replies.push({
-        id,
-        result: { height, bestblock: hashAt(height), txouts: height, block_info: { prevout_spent: 0 } },
-      });
-    }
-    res.end(JSON.stringify(replies));
-  });
-  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const rpc = new Client({ host: '127.0.0.1', port: (server.address() as AddressInfo).port, timeout: 200 });
+  const { rpc, close } = await serveSerialRpc(
+    ([, height]) => ({ height, bestblock: hashAt(Number(height)), txouts: height, block_info: { prevout_spent: 0 } }),
+    () => onBatch?.()
+  );
   const batch = jest.spyOn(bitcoinClient, 'batch').mockImplementation(rpc.batch.bind(rpc));
   try {
     const calls = rows.map(({ height }) => ({ method: 'gettxoutsetinfo', params: ['none', height] }));
@@ -153,11 +191,7 @@ test('coinstats backfill budgets time for eight serial BCHN replies and cancels 
     await expect(batch.mock.results.at(-1)?.value).rejects.toMatchObject({ name: 'AbortError' });
     expect(update).not.toHaveBeenCalled();
   } finally {
-    rpc.destroy();
-    await new Promise<void>((resolve) => {
-      server.close(() => resolve());
-      server.closeAllConnections();
-    });
+    await close();
   }
 });
 
