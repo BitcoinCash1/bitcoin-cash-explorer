@@ -114,6 +114,9 @@ export class WebsocketService implements OnDestroy {
         this.stateService.resetChainTip();
 
         this.reconnectWebsocket();
+        if (this.lastWant && !this.goneOffline) {
+          this.want(JSON.parse(this.lastWant), true);
+        }
       });
     }
   }

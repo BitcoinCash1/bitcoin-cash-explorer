@@ -38,7 +38,10 @@ import {
 import { ElectrsApiService } from '@app/services/backend-api.service';
 import { RelativeUrlPipe } from '@app/shared/pipes/relative-url/relative-url.pipe';
 import { ApiService } from '@app/services/api.service';
-import { normalizeBchAddress } from '@app/shared/address-utils';
+import {
+  isValidSearchAddress,
+  normalizeBchAddress,
+} from '@app/shared/address-utils';
 import { SearchResultsComponent } from '@components/search-form/search-results/search-results.component';
 import {
   Network,
@@ -228,13 +231,16 @@ export class SearchFormComponent implements OnInit {
           !this.regexBlockhash.test(searchText);
         const matchesTokenCategory = matchesTxId;
         const matchesBlockHash = this.regexBlockhash.test(searchText);
+        const addressLike = !matchesTxId && this.regexAddress.test(searchText);
         const matchesAddress =
-          !matchesTxId && this.regexAddress.test(searchText);
+          addressLike && isValidSearchAddress(searchText, this.network);
         const publicKey = matchesAddress && searchText.startsWith('0');
         const otherNetworks = findOtherNetworks(
           searchText,
           (this.network as any) || 'mainnet',
           this.env
+        ).filter(({ address, network }) =>
+          isValidSearchAddress(address, network)
         );
         const pools = this.pools
           .filter((pool) =>
@@ -267,6 +273,7 @@ export class SearchFormComponent implements OnInit {
           tokenCategory: matchesTokenCategory,
           blockHash: matchesBlockHash,
           address: matchesAddress,
+          invalidAddress: addressLike && !matchesAddress,
           publicKey: publicKey,
           addresses:
             matchesAddress &&
@@ -331,6 +338,10 @@ export class SearchFormComponent implements OnInit {
         !this.regexTransaction.test(searchText) &&
         this.regexAddress.test(searchText)
       ) {
+        if (!isValidSearchAddress(searchText, this.network)) {
+          this.isSearching = false;
+          return;
+        }
         const normalizedAddress = normalizeBchAddress(searchText);
         this.navigate('/address/', normalizedAddress);
       } else if (this.regexBlockhash.test(searchText)) {
