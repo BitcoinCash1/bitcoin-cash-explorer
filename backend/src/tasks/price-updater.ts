@@ -12,6 +12,8 @@ import FreeCurrencyApi from './price-feeds/free-currency-api';
 
 export interface PriceFeed {
   name: string;
+  url: string;
+  urlHist: string;
   currencies: string[];
 
   $fetchPrice(currency): Promise<number>;
