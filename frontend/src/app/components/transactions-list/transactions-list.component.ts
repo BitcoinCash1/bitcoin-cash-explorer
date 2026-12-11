@@ -195,28 +195,38 @@ export class TransactionsListComponent implements OnInit, OnChanges, OnDestroy {
                   batch
                 );
               })
+            ).pipe(
+              map((results) =>
+                results
+                  .flat(1)
+                  .map((outspend, i) => [txIds[i], outspend] as const)
+              ),
+              catchError(() => of([]))
             );
-          } else {
-            return of([]);
           }
+          return of([]);
         }),
-        tap((batchedOutspends: Outspend[][][]) => {
-          // flatten batched results back into a single array
-          const outspends = batchedOutspends.flat(1);
-          if (!this.transactions) {
+        tap((outspends) => {
+          if (!this.transactions || !outspends.length) {
             return;
           }
-          const transactions = this.transactions.filter((tx) => !tx._outspends);
-          outspends.forEach((outspend, i) => {
-            transactions[i]._outspends = outspend;
-          });
+          const byTxid = new Map<string, Outspend[]>(outspends);
+          for (const tx of this.transactions) {
+            if (!tx._outspends && byTxid.has(tx.txid)) {
+              tx._outspends = byTxid.get(tx.txid);
+            }
+          }
           this.ref.markForCheck();
         })
       ),
       this.stateService.utxoSpent$.pipe(
         tap((utxoSpent) => {
+          const outspends = this.transactions?.[0]?._outspends;
+          if (!outspends) {
+            return;
+          }
           for (const i in utxoSpent) {
-            this.transactions[0]._outspends[i] = {
+            outspends[i] = {
               spent: true,
               txid: utxoSpent[i].txid,
               vin: utxoSpent[i].vin,

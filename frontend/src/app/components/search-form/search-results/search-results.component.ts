@@ -37,7 +37,7 @@ export class SearchResultsComponent implements OnChanges, OnInit {
   }
 
   ngOnChanges() {
-    this.activeIdx = 0;
+    this.activeIdx = this.results?.invalidAddress ? -1 : 0;
     if (this.results) {
       this.resultsFlattened = [
         ...(this.results.hashQuickMatch ? [this.results.searchText] : []),
@@ -77,8 +77,10 @@ export class SearchResultsComponent implements OnChanges, OnInit {
         }
         if (this.resultsFlattened[this.activeIdx]) {
           this.selectedResult.emit(this.resultsFlattened[this.activeIdx]);
-        } else {
+        } else if (this.results && !this.results.invalidAddress) {
           this.selectedResult.emit(this.results.searchText);
+        } else {
+          return;
         }
         this.results = null;
         break;

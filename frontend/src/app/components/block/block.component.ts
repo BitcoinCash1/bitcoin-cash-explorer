@@ -17,6 +17,7 @@ import {
   switchMap,
   tap,
   throttleTime,
+  filter,
   catchError,
   map,
   shareReplay,
@@ -121,6 +122,7 @@ export class BlockComponent implements OnInit, OnDestroy, AfterViewInit {
   currentQueryParams: Params;
 
   transactionSubscription: Subscription;
+  private transactionPageSubscription?: Subscription;
   overviewSubscription: Subscription;
   canonicalSubscription: Subscription;
   keyNavigationSubscription: Subscription;
@@ -396,14 +398,19 @@ export class BlockComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.transactionSubscription = this.block$
       .pipe(
-        switchMap((block) =>
-          this.electrsApiService.getBlockTransactions$(block.id).pipe(
+        switchMap((block) => {
+          this.transactionPageSubscription?.unsubscribe();
+          this.transactionsError = null;
+          return this.electrsApiService.getBlockTransactions$(block.id).pipe(
             catchError((err) => {
-              this.transactionsError = err;
+              if (this.block?.id === block.id) {
+                this.transactionsError = err;
+              }
               return of([]);
-            })
-          )
-        )
+            }),
+            filter(() => this.block?.id === block.id)
+          );
+        })
       )
       .subscribe(
         (transactions: Transaction[]) => {
@@ -637,6 +644,7 @@ export class BlockComponent implements OnInit, OnDestroy, AfterViewInit {
 
     this.stateService.markBlock$.next({});
     this.transactionSubscription?.unsubscribe();
+    this.transactionPageSubscription?.unsubscribe();
     this.overviewSubscription?.unsubscribe();
     this.canonicalSubscription?.unsubscribe();
     this.keyNavigationSubscription?.unsubscribe();
@@ -1120,13 +1128,18 @@ export class BlockComponent implements OnInit, OnDestroy, AfterViewInit {
     // Scroll to target with header offset
     this.scrollToTopTarget(target);
 
-    this.electrsApiService
-      .getBlockTransactions$(this.block.id, start)
+    this.transactionPageSubscription?.unsubscribe();
+    const blockId = this.block.id;
+    this.transactionPageSubscription = this.electrsApiService
+      .getBlockTransactions$(blockId, start)
       .pipe(
         catchError((err) => {
-          this.transactionsError = err;
+          if (this.block?.id === blockId) {
+            this.transactionsError = err;
+          }
           return of([]);
-        })
+        }),
+        filter(() => this.block?.id === blockId)
       )
       .subscribe((transactions) => {
         this.transactions = transactions;
