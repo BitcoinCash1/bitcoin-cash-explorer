@@ -28,6 +28,7 @@ import { decodeStaleHistoryCursor } from '../stale-history';
 
 const TXID_REGEX = /^[a-f0-9]{64}$/i;
 const BLOCK_HASH_REGEX = /^[a-f0-9]{64}$/i;
+const MAX_PSBT_INPUTS = 100;
 const ADDRESS_REGEX_MAINNET = /^(?:bitcoincash:)?[a-z0-9]{2,120}$/i;
 const ADDRESS_REGEX_TESTNET = /^(?:bchtest:)?[a-z0-9]{2,120}$/i;
 
@@ -357,22 +358,33 @@ class BitcoinRoutes {
    */
   private async postPsbtCompletion(req: Request, res: Response): Promise<void> {
     res.setHeader('content-type', 'text/plain');
+    if (typeof req.body !== 'string') {
+      handleError(req, res, 400, 'Invalid PSBT format');
+      return;
+    }
+    const raw = req.body.trim();
+    const isHex = /^70736274ff/i.test(raw) && raw.length % 2 === 0 && !/[^0-9a-f]/i.test(raw);
+    const base64 = raw.replace(/\s/g, '');
+    const isBase64 = /^cHNidP[A-Za-z0-9+/]*={0,2}$/.test(base64);
+    if (!isHex && !isBase64) {
+      handleError(req, res, 400, 'Unable to parse PSBT');
+      return;
+    }
+    let psbt: bitcoinjs.Psbt;
+    try {
+      psbt = isHex ? bitcoinjs.Psbt.fromHex(raw) : bitcoinjs.Psbt.fromBase64(base64);
+    } catch {
+      handleError(req, res, 400, 'Unable to parse PSBT');
+      return;
+    }
+    if (psbt.data.inputs.length > MAX_PSBT_INPUTS) {
+      handleError(req, res, 400, 'Too many PSBT inputs');
+      return;
+    }
+
     const notFoundError = `Couldn't get transaction hex for parent of input`;
     try {
-      let psbt: bitcoinjs.Psbt;
-      let format: 'hex' | 'base64';
       let isModified = false;
-      try {
-        psbt = bitcoinjs.Psbt.fromBase64(req.body);
-        format = 'base64';
-      } catch (e1) {
-        try {
-          psbt = bitcoinjs.Psbt.fromHex(req.body);
-          format = 'hex';
-        } catch (e2) {
-          throw new Error(`Unable to parse PSBT`);
-        }
-      }
       for (const [index, input] of psbt.data.inputs.entries()) {
         if (!input.nonWitnessUtxo) {
           // Buffer.from ensures it won't be modified in place by reverse()
@@ -398,7 +410,7 @@ class BitcoinRoutes {
         }
       }
       if (isModified) {
-        res.send(format === 'hex' ? psbt.toHex() : psbt.toBase64());
+        res.send(isHex ? psbt.toHex() : psbt.toBase64());
       } else {
         // Not modified
         // 422 Unprocessable Entity
