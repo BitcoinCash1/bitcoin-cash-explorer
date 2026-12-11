@@ -169,8 +169,6 @@ type Currency = Exclude<keyof ApiPrice, 'time'>;
 export type StoredWeeklyPrice = { time: number } & Record<Currency, string | null>;
 
 const PRICE_CURRENCIES = Object.keys(MAX_PRICES) as Currency[];
-const KRAKEN_CURRENCIES = new Set<Currency>(['USD', 'EUR', 'GBP', 'AUD', 'JPY']);
-const OTHER_PRICE_CURRENCIES = PRICE_CURRENCIES.filter((currency) => !KRAKEN_CURRENCIES.has(currency));
 
 class PricesRepository {
   public async $savePrices(time: number, prices: ApiPrice): Promise<void> {
@@ -365,9 +363,9 @@ class PricesRepository {
   ): Promise<boolean> {
     const changes = new Map(openings);
     if (changes.has('USD')) {
-      const derived = OTHER_PRICE_CURRENCIES.concat(
-        [...KRAKEN_CURRENCIES].filter((currency) => !directCurrencies.has(currency))
-      ).filter((currency) => Number(row[currency]) > 0);
+      const derived = PRICE_CURRENCIES.filter(
+        (currency) => !directCurrencies.has(currency) && Number(row[currency]) > 0
+      );
 
       if (derived.length && !config.FIAT_PRICE.API_KEY) {
         changes.delete('USD');
