@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { EChartsOption, PieSeriesOption } from '@app/graphs/echarts';
+import { EChartsOption, PieSeriesOption, echarts } from '@app/graphs/echarts';
 import { merge, Observable } from 'rxjs';
 import { map, shareReplay, startWith, switchMap, tap } from 'rxjs/operators';
 import { SeoService } from '@app/services/seo.service';
@@ -209,7 +209,7 @@ export class PoolRankingComponent implements OnInit {
                 hashrate = pool.lastEstimatedHashrate1w;
               }
               return (
-                `<b style="color: var(--fg)">${pool.name} (${pool.share}%)</b><br>` +
+                `<b style="color: var(--fg)">${echarts.format.encodeHTML(pool.name)} (${pool.share}%)</b><br>` +
                 hashrate.toFixed(2) +
                 ' ' +
                 miningStats.miningUnits.hashrateUnit +
@@ -218,7 +218,7 @@ export class PoolRankingComponent implements OnInit {
               );
             } else {
               return (
-                `<b style="color: var(--fg)">${pool.name} (${pool.share}%)</b><br>` +
+                `<b style="color: var(--fg)">${echarts.format.encodeHTML(pool.name)} (${pool.share}%)</b><br>` +
                 $localize`${i}:INTERPOLATION: blocks`
               );
             }

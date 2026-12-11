@@ -514,6 +514,10 @@ export class BlockFeeRatesGraphComponent implements OnInit {
     });
 
     this.chartInstance.on('legendselectchanged', (e) => {
+      const legend = this.chartOptions.legend;
+      if (legend && !Array.isArray(legend)) {
+        legend.selected = { ...e.selected };
+      }
       this.storageService.setValue(
         'fee_rates_legend',
         JSON.stringify(e.selected)
