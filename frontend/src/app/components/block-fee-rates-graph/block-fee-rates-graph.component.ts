@@ -514,7 +514,8 @@ export class BlockFeeRatesGraphComponent implements OnInit {
     });
 
     this.chartInstance.on('legendselectchanged', (e) => {
-      const legend = this.chartOptions.legend;
+      const legend = this.chartOptions['legend'] as
+        { selected?: Record<string, boolean> } | undefined;
       if (legend && !Array.isArray(legend)) {
         legend.selected = { ...e.selected };
       }
