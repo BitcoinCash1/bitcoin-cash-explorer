@@ -550,6 +550,11 @@ export class HashrateChartComponent implements OnInit {
     this.chartInstance = ec;
 
     this.chartInstance.on('legendselectchanged', (e) => {
+      const legend = this.chartOptions['legend'] as
+        { selected?: Record<string, boolean> } | undefined;
+      if (legend && !Array.isArray(legend)) {
+        legend.selected = { ...e.selected };
+      }
       this.storageService.setValue(
         'hashrate_difficulty_legend',
         JSON.stringify(e.selected)

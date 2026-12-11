@@ -56,7 +56,7 @@ it('checks numeric membership in both Kraken BTC and BCH history loops', async (
       result: {
         XXBTZUSD: [
           [String(before), 0, 0, 0, 1],
-          [String(before + 1), 0, 0, 0, 2],
+          [String(before + 1), 2, 0, 0, 20],
           [String(after), 0, 0, 0, 3],
         ],
       },
@@ -66,7 +66,7 @@ it('checks numeric membership in both Kraken BTC and BCH history loops', async (
         BCHUSD: [
           [String(before), 0, 0, 0, 1],
           [String(after), 0, 0, 0, 3],
-          [String(after + 1), 0, 0, 0, 4],
+          [String(after + 1), 4, 0, 0, 40],
         ],
       },
     });
