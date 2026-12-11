@@ -4,11 +4,14 @@ import KrakenApi from '../../tasks/price-feeds/kraken-api';
 import { query } from '../../utils/axios-query';
 jest.mock('../../repositories/PricesRepository', () => ({
   __esModule: true,
-  default: { $getPricesTimes: jest.fn(), $savePrices: jest.fn() },
+  default: { $getPricesTimes: jest.fn(), $savePrices: jest.fn(), $getWeeklyPriceRows: jest.fn() },
   MAX_PRICES: { USD: 10000000, EUR: 10000000 },
 }));
 jest.mock('../../utils/axios-query', () => ({ query: jest.fn() }));
-beforeEach(() => jest.resetAllMocks());
+beforeEach(() => {
+  jest.resetAllMocks();
+  jest.mocked(prices.$getWeeklyPriceRows).mockResolvedValue([]);
+});
 afterEach(() => jest.restoreAllMocks());
 
 it('skips existing MtGox timestamps using the Set and keeps importing new timestamps', async () => {
@@ -44,9 +47,10 @@ it.each(['day', 'hour'])(
     }
   }
 );
-it('checks numeric membership in both Kraken BTC and BCH history loops', async () => {
-  const before = 1500000000,
-    after = 1502000000;
+it('uses BTC history for shared-chain timestamps and BCH history after the split', async () => {
+  // The new BTC row lands at the last shared block's timestamp.
+  const before = 1501593373;
+  const after = 1501593375;
   jest.mocked(prices.$getPricesTimes).mockResolvedValue(new Set([before, after]));
   const kraken = new KrakenApi();
   kraken.currencies = ['USD'];
@@ -54,18 +58,18 @@ it('checks numeric membership in both Kraken BTC and BCH history loops', async (
     .mocked(query)
     .mockResolvedValueOnce({
       result: {
-        XXBTZUSD: [
-          [String(before), 0, 0, 0, 1],
+        'BTC/USD': [
+          [String(before), 1, 0, 0, 10],
           [String(before + 1), 2, 0, 0, 20],
-          [String(after), 0, 0, 0, 3],
+          [String(after + 1), 100, 0, 0, 101],
         ],
       },
     })
     .mockResolvedValueOnce({
       result: {
-        BCHUSD: [
-          [String(before), 0, 0, 0, 1],
-          [String(after), 0, 0, 0, 3],
+        'BCH/USD': [
+          [String(before + 1), 100, 0, 0, 101],
+          [String(after), 3, 0, 0, 30],
           [String(after + 1), 4, 0, 0, 40],
         ],
       },
@@ -74,6 +78,30 @@ it('checks numeric membership in both Kraken BTC and BCH history loops', async (
   expect(prices.$savePrices).toHaveBeenCalledTimes(2);
   expect(prices.$savePrices).toHaveBeenCalledWith(before + 1, expect.objectContaining({ USD: 2 }));
   expect(prices.$savePrices).toHaveBeenCalledWith(after + 1, expect.objectContaining({ USD: 4 }));
+  expect(jest.mocked(query).mock.calls.map(([url]) => new URL(url).search)).toEqual([
+    '?interval=10080&assetVersion=1&pair=BTCUSD',
+    '?interval=10080&assetVersion=1&pair=BCHUSD',
+  ]);
+});
+
+it('can repair completed BCH weeks when the shared-chain feed fails', async () => {
+  const bchWeek = 1501718400;
+  const kraken = new KrakenApi();
+  kraken.currencies = ['USD'];
+  jest
+    .mocked(query)
+    .mockResolvedValueOnce({ error: ['temporary exchange error'] })
+    .mockResolvedValueOnce({
+      result: {
+        'BCH/USD': [
+          [bchWeek, 300, 0, 0, 310],
+          [bchWeek + 604800, 310, 0, 0, 320],
+        ],
+      },
+    });
+
+  await kraken.$insertHistoricalPrice(new Set([1501113600, bchWeek]));
+  expect(prices.$getWeeklyPriceRows).toHaveBeenCalledWith([bchWeek]);
 });
 
 it('reads timestamps once for a full refresh and shares successful writes across all four phases', async () => {
@@ -87,16 +115,16 @@ it('reads timestamps once for a full refresh and shares successful writes across
   ]);
   jest.mocked(query).mockImplementation(async (url: string) => {
     const currency = url.slice(-3);
-    const btc = url.includes('pair=XBT');
-    const ticker = btc ? (['AUD', 'CHF'].includes(currency) ? 'XBT' + currency : 'XXBTZ' + currency) : 'BCH' + currency;
+    const btc = url.includes('pair=BTC');
+    const ticker = `${btc ? 'BTC' : 'BCH'}/${currency}`;
     return {
       result: {
         [ticker]: btc
           ? [
-              ['200', 0, 0, 0, 2],
-              ['300', 0, 0, 0, 3],
+              ['200', 2, 0, 0, 3],
+              ['300', 3, 0, 0, 4],
             ]
-          : [['1502000000', 0, 0, 0, 4]],
+          : [['1502000000', 4, 0, 0, 5]],
       },
     };
   });
@@ -150,8 +178,8 @@ it('does not mark a failed Kraken write as present', async () => {
   kraken.currencies = ['USD'];
   jest
     .mocked(query)
-    .mockResolvedValueOnce({ result: { XXBTZUSD: [['100', 0, 0, 0, 2]] } })
-    .mockResolvedValueOnce({ result: { BCHUSD: [] } });
+    .mockResolvedValueOnce({ result: { 'BTC/USD': [['100', 2, 0, 0, 3]] } })
+    .mockResolvedValueOnce({ result: { 'BCH/USD': [] } });
   jest.mocked(prices.$savePrices).mockRejectedValueOnce(new Error('write failed'));
   await expect(kraken.$insertHistoricalPrice(existing)).rejects.toThrow('write failed');
   expect(existing.size).toBe(0);

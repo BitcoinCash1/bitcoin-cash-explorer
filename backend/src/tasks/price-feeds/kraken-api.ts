@@ -5,10 +5,13 @@ import priceUpdater, { PriceFeed, PriceHistory } from '../price-updater';
 
 type Currency = Exclude<keyof ApiPrice, 'time'>;
 type WeeklyPrices = Map<Currency, { open: number; close: number }>;
+type KrakenAsset = 'BCH' | 'BTC';
 type KrakenHistory = { result?: Record<string, (number | string)[][]>; error?: string[] };
 
 const WEEK_SECONDS = 7 * 24 * 60 * 60;
-const BCH_FORK_TIME = 1501603920;
+// Timestamp of block 478558, the last block shared by BCH and BTC.
+const LAST_SHARED_BLOCK_TIME = 1501593374;
+const KRAKEN_API = 'https://api.kraken.com/0/public';
 const ADJACENT_BACKFILL_OFFSETS = [-86400, -3600, 3600, 86400];
 
 function matchesPrice(stored: number, price: number): boolean {
@@ -20,24 +23,20 @@ class KrakenApi implements PriceFeed {
   public name = 'Kraken';
   public currencies: Currency[] = ['USD', 'EUR', 'GBP', 'AUD', 'JPY'];
 
-  public url = 'https://api.kraken.com/0/public/Ticker?pair=BCH';
-  public urlHistBtc = 'https://api.kraken.com/0/public/OHLC?interval={GRANULARITY}&pair=XBT';
-  public urlHist = 'https://api.kraken.com/0/public/OHLC?interval={GRANULARITY}&pair=BCH';
-  private getTickerBtc(currency) {
-    let ticker = `XXBTZ${currency}`;
-    if (['CHF', 'AUD'].includes(currency)) {
-      ticker = `XBT${currency}`;
-    }
-    return ticker;
-  }
-
-  private getTicker(currency) {
-    return `BCH${currency}`;
+  private async $fetchCandles(
+    asset: KrakenAsset,
+    currency: Currency,
+    interval: number
+  ): Promise<(number | string)[][] | undefined> {
+    const url = `${KRAKEN_API}/OHLC?interval=${interval}&assetVersion=1&pair=${asset}${currency}`;
+    const response = (await query(url)) as KrakenHistory | undefined;
+    const rows = response?.result?.[`${asset}/${currency}`];
+    return !response?.error?.length && Array.isArray(rows) && rows.length ? rows : undefined;
   }
 
   public async $fetchPrice(currency): Promise<number> {
-    const response = await query(this.url + currency);
-    const ticker = this.getTicker(currency);
+    const ticker = `BCH${currency}`;
+    const response = await query(`${KRAKEN_API}/Ticker?pair=${ticker}`);
     if (
       response &&
       response['result'] &&
@@ -54,13 +53,12 @@ class KrakenApi implements PriceFeed {
   public async $fetchRecentPrice(currencies: string[], type: 'hour' | 'day'): Promise<PriceHistory> {
     const priceHistory: PriceHistory = {};
 
-    for (const currency of currencies) {
-      if (this.currencies.includes(currency as Currency) === false) {
+    for (const currency of this.currencies) {
+      if (!currencies.includes(currency)) {
         continue;
       }
 
-      const response = await query(this.urlHist.replace('{GRANULARITY}', '60') + currency);
-      const pricesRaw = response ? response['result'][this.getTicker(currency)] : [];
+      const pricesRaw = (await this.$fetchCandles('BCH', currency, 60)) ?? [];
 
       for (const price of pricesRaw) {
         if (priceHistory[price[0]] === undefined) {
@@ -80,61 +78,10 @@ class KrakenApi implements PriceFeed {
     existingPriceTimes ??= await PricesRepository.$getPricesTimes();
 
     const priceHistory: PriceHistory = {};
-    const repairCandidates = new Map<number, WeeklyPrices>();
-    let complete = true;
-
-    for (const currency of this.currencies) {
-      const btc = (await query(this.urlHistBtc.replace('{GRANULARITY}', '10080') + currency)) as KrakenHistory;
-      const bch = (await query(this.urlHist.replace('{GRANULARITY}', '10080') + currency)) as KrakenHistory;
-      const feeds = [
-        { rows: btc?.result?.[this.getTickerBtc(currency)], beforeFork: true, errors: btc?.error },
-        { rows: bch?.result?.[this.getTicker(currency)], beforeFork: false, errors: bch?.error },
-      ];
-
-      for (const { rows, beforeFork, errors } of feeds) {
-        if (!Array.isArray(rows) || !rows.length || errors?.length) {
-          complete = false;
-          continue;
-        }
-        for (const [index, candle] of rows.entries()) {
-          const time = Number(candle?.[0]);
-          if (!Number.isSafeInteger(time) || time <= 0) {
-            complete = false;
-            continue;
-          }
-          if (time <= BCH_FORK_TIME !== beforeFork) {
-            continue;
-          }
-
-          if (!existingPriceTimes.has(time)) {
-            priceHistory[time] ??= priceUpdater.getEmptyPricesObj();
-            priceHistory[time][currency] = Number(candle[1]);
-            continue;
-          }
-
-          // Use completed, unambiguous weeks and keep adjacent daily/hourly history intact.
-          if (
-            index === rows.length - 1 ||
-            (beforeFork && time + WEEK_SECONDS > BCH_FORK_TIME) ||
-            ADJACENT_BACKFILL_OFFSETS.some((offset) => existingPriceTimes.has(time + offset))
-          ) {
-            continue;
-          }
-          const open = Number(candle[1]);
-          const close = Number(candle[4]);
-          if (!(open > 0 && open <= MAX_PRICES[currency] && close > 0 && close <= MAX_PRICES[currency])) {
-            complete = false;
-            continue;
-          }
-          let prices = repairCandidates.get(time);
-          if (!prices) {
-            prices = new Map();
-            repairCandidates.set(time, prices);
-          }
-          prices.set(currency, { open, close });
-        }
-      }
-    }
+    // BTC provides the historical fiat value of the shared chain before the split.
+    // Incomplete BTC data can only defer repairs to that part of the history.
+    const sharedChainRepairs = await this.$collectWeeklyHistory('BTC', existingPriceTimes, priceHistory);
+    const bchRepairs = await this.$collectWeeklyHistory('BCH', existingPriceTimes, priceHistory);
 
     for (const time in priceHistory) {
       if (priceHistory[time].USD === -1) {
@@ -147,17 +94,79 @@ class KrakenApi implements PriceFeed {
     }
 
     if (Object.keys(priceHistory).length > 0) {
-      logger.info(
-        `Inserted ${
-          Object.keys(priceHistory).length
-        } Kraken EUR, USD, GBP, JPY, CAD, CHF and AUD weekly price history into db`,
-        logger.tags.mining
-      );
+      logger.info(`Inserted ${Object.keys(priceHistory).length} Kraken weekly price rows into db`, logger.tags.mining);
     }
 
-    if (complete && repairCandidates.size) {
-      await this.$repairWeeklyPrices(repairCandidates);
+    const repairs = new Map([...sharedChainRepairs, ...bchRepairs]);
+    if (repairs.size) {
+      await this.$repairWeeklyPrices(repairs);
     }
+  }
+
+  private async $collectWeeklyHistory(
+    asset: KrakenAsset,
+    existingPriceTimes: ReadonlySet<number>,
+    priceHistory: PriceHistory
+  ): Promise<Map<number, WeeklyPrices>> {
+    const repairs = new Map<number, WeeklyPrices>();
+    const sharedChain = asset === 'BTC';
+    let complete = true;
+
+    for (const currency of this.currencies) {
+      const rows = await this.$fetchCandles(asset, currency, 10080);
+      if (!rows) {
+        complete = false;
+        continue;
+      }
+
+      for (const [index, candle] of rows.entries()) {
+        const time = Number(candle?.[0]);
+        if (!Number.isSafeInteger(time) || time <= 0) {
+          complete = false;
+          continue;
+        }
+        // The first BCH market candle may have a bucket timestamp before the split.
+        const belongsToAsset = sharedChain ? time <= LAST_SHARED_BLOCK_TIME : time > LAST_SHARED_BLOCK_TIME;
+        if (!belongsToAsset) {
+          continue;
+        }
+
+        if (!existingPriceTimes.has(time)) {
+          const open = Number(candle[1]);
+          if (!(open > 0 && open <= MAX_PRICES[currency])) {
+            complete = false;
+            continue;
+          }
+          priceHistory[time] ??= priceUpdater.getEmptyPricesObj();
+          priceHistory[time][currency] = open;
+          continue;
+        }
+
+        // Skip in-progress candles, BTC closes after the split, and finer-grained history.
+        if (
+          index === rows.length - 1 ||
+          (sharedChain && time + WEEK_SECONDS > LAST_SHARED_BLOCK_TIME) ||
+          ADJACENT_BACKFILL_OFFSETS.some((offset) => existingPriceTimes.has(time + offset))
+        ) {
+          continue;
+        }
+        const open = Number(candle[1]);
+        const close = Number(candle[4]);
+        if (!(open > 0 && open <= MAX_PRICES[currency] && close > 0 && close <= MAX_PRICES[currency])) {
+          complete = false;
+          continue;
+        }
+
+        let prices = repairs.get(time);
+        if (!prices) {
+          prices = new Map();
+          repairs.set(time, prices);
+        }
+        prices.set(currency, { open, close });
+      }
+    }
+
+    return complete ? repairs : new Map();
   }
 
   private async $repairWeeklyPrices(candidates: Map<number, WeeklyPrices>): Promise<void> {
