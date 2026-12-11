@@ -53,7 +53,7 @@ class KrakenApi implements PriceFeed {
         if (priceHistory[price[0]] === undefined) {
           priceHistory[price[0]] = priceUpdater.getEmptyPricesObj();
         }
-        priceHistory[price[0]][currency] = price[4];
+        priceHistory[price[0]][currency] = price[1];
       }
     }
 
@@ -93,11 +93,11 @@ class KrakenApi implements PriceFeed {
         }
 
         // prices[0] = kraken price timestamp
-        // prices[4] = closing price
+        // prices[1] = opening price at the candle timestamp
         if (priceHistory[price[0]] === undefined) {
           priceHistory[price[0]] = priceUpdater.getEmptyPricesObj();
         }
-        priceHistory[price[0]][currency] = price[4];
+        priceHistory[price[0]][currency] = price[1];
       }
 
       for (const price of priceHistoryRawBch) {
@@ -109,11 +109,11 @@ class KrakenApi implements PriceFeed {
         }
 
         // prices[0] = kraken price timestamp
-        // prices[4] = closing price
+        // prices[1] = opening price at the candle timestamp
         if (priceHistory[price[0]] === undefined) {
           priceHistory[price[0]] = priceUpdater.getEmptyPricesObj();
         }
-        priceHistory[price[0]][currency] = price[4];
+        priceHistory[price[0]][currency] = price[1];
       }
     }
 
