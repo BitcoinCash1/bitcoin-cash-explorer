@@ -4838,7 +4838,7 @@ export const restApiDocsData = [
     title: 'GET Reward Stats',
     description: {
       default:
-        'Returns block reward and total transactions confirmed for the past <code>:blockCount</code> blocks.',
+        'Returns block reward and total transactions confirmed for the past <code>:blockCount</code> blocks. The count must be between 1 and 52,560 blocks.',
     },
     urlString: '/v1/mining/reward-stats/:blockCount',
     showConditions: bitcoinNetworks,

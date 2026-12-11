@@ -13,6 +13,7 @@ import { handleError } from '../../utils/api';
 import { getAsertAnchorHeight } from '../difficulty-adjustment';
 
 class MiningRoutes {
+  private static readonly MAX_REWARD_BLOCKS = 52_560;
   private static readonly VALID_INTERVALS = ['24h', '3d', '1w', '1m', '3m', '6m', '1y', '2y', '3y', '4y', 'all'];
 
   public initRoutes(app: Application) {
@@ -121,11 +122,13 @@ class MiningRoutes {
   }
 
   private async $getPoolBlocks(req: Request, res: Response) {
+    const height = req.params.height === undefined ? undefined : MiningRoutes.parseBlockHeight(req.params.height);
+    if (height === null) {
+      handleError(req, res, 400, 'Invalid block height');
+      return;
+    }
     try {
-      const poolBlocks = await BlocksRepository.$getBlocksByPool(
-        req.params.slug,
-        req.params.height === undefined ? undefined : parseInt(req.params.height, 10)
-      );
+      const poolBlocks = await BlocksRepository.$getBlocksByPool(req.params.slug, height);
       res.header('Pragma', 'public');
       res.header('Cache-control', 'public');
       res.setHeader('Expires', new Date(Date.now() + 1000 * 60).toUTCString());
@@ -461,8 +464,13 @@ class MiningRoutes {
   }
 
   private async $getRewardStats(req: Request, res: Response) {
+    const blockCount = parseNonnegativeInteger(req.params.blockCount, MiningRoutes.MAX_REWARD_BLOCKS);
+    if (!blockCount) {
+      handleError(req, res, 400, `Block count must be an integer from 1 through ${MiningRoutes.MAX_REWARD_BLOCKS}`);
+      return;
+    }
     try {
-      const response = await mining.$getRewardStats(parseInt(req.params.blockCount, 10));
+      const response = await mining.$getRewardStats(blockCount);
       res.setHeader('Expires', new Date(Date.now() + 1000 * 60).toUTCString());
       res.json(response);
     } catch (e) {
@@ -529,12 +537,19 @@ class MiningRoutes {
     }
   }
 
+  private static parseBlockHeight(height: string): number | null {
+    return height.length <= 10 ? parseNonnegativeInteger(height) : null;
+  }
+
   private async $getBlockAuditScores(req: Request, res: Response) {
+    const requestedHeight =
+      req.params.height === undefined ? undefined : MiningRoutes.parseBlockHeight(req.params.height);
+    if (requestedHeight === null) {
+      handleError(req, res, 400, 'Invalid block height');
+      return;
+    }
     try {
-      let height = req.params.height === undefined ? undefined : parseInt(req.params.height, 10);
-      if (height == null) {
-        height = await BlocksRepository.$mostRecentBlockHeight();
-      }
+      const height = requestedHeight ?? (await BlocksRepository.$mostRecentBlockHeight());
       res.setHeader('Expires', new Date(Date.now() + 1000 * 60).toUTCString());
       res.json(await BlocksAuditsRepository.$getBlockAuditScores(height, height - 15));
     } catch (e) {
